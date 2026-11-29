@@ -909,7 +909,7 @@ defmodule TexttileWeb.EditorLiveTest do
       assert has_element?(view, "#tile-#{a.id} .cov")
       refute has_element?(view, "#tile-#{b.id} .cov")
 
-      assert render(view) =~ "open a picture and tick"
+      assert has_element?(view, "#coverHint", "open a picture and tick")
       render_hook(view, "set_preview", %{"path" => b.path})
 
       assert Articles.get_article!(article.id).preview_path == b.path
