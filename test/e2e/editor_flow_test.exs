@@ -403,6 +403,89 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       end)
     end
 
+    # The body says when it has the caret, and it says it on the edge
+    # the title and the words stand on: the bar's rule and the caret
+    # turn violet, and the line with the caret stands on a wash that
+    # starts where the words start. Nothing of it is drawn at rest.
+    @focus_signal """
+    () => {
+      const probe = document.createElement("i")
+      probe.style.color = "var(--tt-accent)"
+      document.body.append(probe)
+      const accent = getComputedStyle(probe).color
+      probe.remove()
+      const content = document.querySelector(".ed-cm .cm-content")
+      const washed = [...content.querySelectorAll(".cm-line")].filter(
+        l => getComputedStyle(l).backgroundColor !== "rgba(0, 0, 0, 0)"
+      )
+      return {
+        accent,
+        washed: washed.length,
+        wash_left: washed[0] ? washed[0].getBoundingClientRect().left : null,
+        title_left: document.querySelector("#edTitle").getBoundingClientRect().left,
+        bar: getComputedStyle(document.querySelector("#mdBar")).borderBottomColor,
+        caret: getComputedStyle(content).caretColor,
+        top: content.getBoundingClientRect().top
+      }
+    }
+    """
+
+    defp focus_signal(conn) do
+      me = self()
+      evaluate(conn, @focus_signal, [is_function: true], &send(me, {:focus_signal, &1}))
+      assert_received {:focus_signal, signal}
+      signal
+    end
+
+    test "the body shows that it has the caret, and stops when it loses it", %{conn: conn, kb: kb} do
+      article = draft!(kb, "Doors", "The first paragraph.\n\nThe second paragraph.")
+      conn = conn |> sign_in() |> open_editor(article.id)
+
+      rest = focus_signal(conn)
+      assert rest["washed"] == 0
+      refute rest["bar"] == rest["accent"]
+
+      conn = click(conn, ".ed-cm .cm-content .cm-line:first-child")
+
+      focused =
+        eventually(fn ->
+          now = focus_signal(conn)
+          # the rule's colour arrives over a short transition
+          now["washed"] == 1 && now["bar"] == now["accent"] && now
+        end)
+
+      assert focused["caret"] == focused["accent"]
+      # on the edge of the title, and nothing under the bar has moved
+      assert_in_delta focused["wash_left"], focused["title_left"], 0.5
+      assert focused["top"] == rest["top"]
+
+      conn = press(conn, ".ed-cm .cm-content", "Escape")
+
+      eventually(fn ->
+        now = focus_signal(conn)
+        now["washed"] == 0 && now["bar"] == rest["bar"]
+      end)
+    end
+
+    # Violet means "you write here". The watcher's body is read-only,
+    # so a click into it draws none of it.
+    test "the watcher's body shows no caret signal", %{conn: conn, kb: kb} do
+      article = draft!(kb, "Doors", "The first paragraph.")
+      julia = user_fixture(%{display_name: "julia"})
+      Texttile.Articles.Lock.acquire(article.id, julia.id, self())
+
+      conn =
+        conn
+        |> sign_in()
+        |> open_editor(article.id)
+        |> assert_has("#bodyWrap.is-readonly")
+        |> click(".ed-cm .cm-content .cm-line:first-child")
+
+      now = focus_signal(conn)
+      assert now["washed"] == 0
+      refute now["bar"] == now["accent"]
+    end
+
     # Until the editor's chunk arrives, the server's textarea is the
     # surface. It drew a hairline of its own beside the host's and
     # stood its words elsewhere, so every load flashed two lines and a

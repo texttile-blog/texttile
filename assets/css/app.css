@@ -983,8 +983,9 @@
 
   /* THE WRITING SURFACE
      No ground under either half. The title stands on its own two-pixel
-     rule; the body carries a hairline at the left, which turns violet
-     when it has the caret. The field ends where the text ends. */
+     rule; the body says it has the caret through the bar's rule and
+     the line with the caret (THE BODY HAS THE CARET, further down).
+     The field ends where the text ends. */
   .ed-title {
     width: 100%; margin: 0;
     /* the reader's entry title, size for size (.f-h1): writing looks
@@ -2120,8 +2121,30 @@
   resize: none; field-sizing: content;
 }
 .ed-cm > textarea::placeholder { font-style: italic; color: var(--tt-faint); }
-.ed-cm .cm-content { padding: 0; caret-color: var(--tt-ink); min-height: 96px; }
+.ed-cm .cm-content { padding: 0; caret-color: var(--tt-accent); min-height: 96px; }
 .ed-cm .cm-line { padding: 0; }
+/* THE BODY HAS THE CARET
+   Three marks, all on the edge the title and the words stand on, and
+   none of them moves a thing. The caret is violet. The bar's rule
+   turns violet and grows to two pixels through a shadow, the way the
+   title's rule answers. The line with the caret stands on a wash that
+   starts where the words start, with a little room above and below
+   and none at the sides; it is the mark that is left when a phone has
+   scrolled the bar away. Only the writer gets them: the watcher's
+   body is read-only and takes no focus. The boxed editor of Settings
+   has its own frame for this and keeps it. */
+.mdbar { transition: border-color .15s ease, box-shadow .15s ease; }
+#bodyWrap:not(.is-readonly):has(.cm-content:focus) ~ .mdbar {
+  border-bottom-color: var(--tt-accent);
+  box-shadow: 0 1px 0 var(--tt-accent);
+}
+.ed-cm:not(.boxed-cm) .cm-focused .cm-caretline {
+  --wash: color-mix(in srgb, var(--tt-accentline) 40%, var(--tt-page));
+  background: var(--wash);
+  box-shadow: 0 -4px 0 var(--wash), 0 4px 0 var(--wash);
+}
+/* marked words stay readable on the wash */
+.ed-cm ::selection { background: var(--tt-accentline); }
 .ed-cm .cm-cursor { border-left: 1.5px solid var(--tt-ink); }
 /* out of the line's flow: a wrapping placeholder would make the empty
    first line two rows tall, and the cursor grows to the whole line box */
