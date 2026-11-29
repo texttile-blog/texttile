@@ -909,19 +909,15 @@ defmodule TexttileWeb.EditorLiveTest do
       assert has_element?(view, "#tile-#{a.id} .cov")
       refute has_element?(view, "#tile-#{b.id} .cov")
 
-      view |> element("#changePreview") |> render_click()
-      assert has_element?(view, "#coverPickBar")
-      view |> element("#tile-#{b.id}") |> render_click()
+      assert has_element?(view, "#coverHint", "open a picture and tick")
+      render_hook(view, "set_preview", %{"path" => b.path})
 
       assert Articles.get_article!(article.id).preview_path == b.path
       assert has_element?(view, "#tile-#{b.id} .cov")
-      refute has_element?(view, "#coverPickBar")
       assert has_element?(other, "#tile-#{b.id} .cov")
 
-      # picking the chosen cover again (or clicking Use first) returns to the first image
-      view |> element("#changePreview") |> render_click()
-      assert has_element?(view, "#resetPreview")
-      view |> element("#tile-#{b.id}") |> render_click()
+      # choosing the chosen cover again returns to the first image
+      render_hook(view, "set_preview", %{"path" => b.path})
 
       assert Articles.get_article!(article.id).preview_path == nil
       assert has_element?(view, "#tile-#{a.id} .cov")
@@ -931,34 +927,7 @@ defmodule TexttileWeb.EditorLiveTest do
       {:ok, view, _html} = live(conn, ~p"/admin/texts/#{draft(user)}")
 
       refute has_element?(view, "#previewRow")
-      refute has_element?(view, "#changePreview")
-    end
-
-    test "the cover picker offers every gallery tile and inline body images", %{
-      conn: conn,
-      user: user
-    } do
-      article = draft(user)
-
-      tiles =
-        for n <- 1..9 do
-          gallery_image(article, "p#{n}.jpg", "2024:05:01 1#{n}:00:00")
-        end
-
-      {:ok, view, _html} = live(conn, ~p"/admin/texts/#{article}")
-
-      ninth = List.last(tiles)
-      view |> element("#changePreview") |> render_click()
-      view |> element("#tile-#{ninth.id}") |> render_click()
-
-      assert Articles.get_article!(article.id).preview_path == ninth.path
-      assert has_element?(view, "#tile-#{ninth.id} .cov")
-
-      # Use first resets custom cover back to automatic first tile
-      view |> element("#changePreview") |> render_click()
-      view |> element("#resetPreview") |> render_click()
-      assert Articles.get_article!(article.id).preview_path == nil
-      assert has_element?(view, "#tile-#{hd(tiles).id} .cov")
+      refute has_element?(view, "#coverHint")
     end
 
     test "a forged preview path changes nothing", %{conn: conn, user: user} do
