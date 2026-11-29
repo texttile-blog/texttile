@@ -139,6 +139,9 @@ function buildDeco(view, resolveImage) {
   if (!ro) for (const r of state.selection.ranges)
     active.push([doc.lineAt(r.from).from, doc.lineAt(r.to).to])
   const showRaw = (from, to) => active.some(a => from <= a[1] && to >= a[0])
+  /* the line with the caret wears a class, and the stylesheet washes
+     it while the body has the focus: "you are writing here" */
+  if (!ro) deco.push(Decoration.line({class: "cm-caretline"}).range(doc.lineAt(state.selection.main.head).from))
   const lineCls = (pos, cls) => deco.push(Decoration.line({class: cls}).range(doc.lineAt(pos).from))
   const eachLine = (from, to, cls) => {
     for (let i = doc.lineAt(from).number, last = doc.lineAt(to).number; i <= last; i++)
