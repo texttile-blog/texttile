@@ -7,13 +7,16 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
     test "a new text: title and body autosave, the live preview renders", %{conn: conn} do
       conn
       |> sign_in()
-      |> click_button("New entry")
-      |> assert_has("#edTitle")
-      |> fill_in("Title", with: "Fourteen doors")
-      |> type(".ed-cm .cm-content", "## The doors\n\nSome are **wooden**, some are not.")
+      |> click(by_role(:button, name: "New entry"))
+      |> assert_has(by_css("#edTitle"))
+      |> fill(by_label("Title", exact: true), "Fourteen doors")
+      |> press_sequentially(
+        by_css(".ed-cm .cm-content"),
+        "## The doors\n\nSome are **wooden**, some are not."
+      )
       # the live preview: the heading line is styled, the caret's line
       # stays raw, and the finished bold line hides its asterisks
-      |> assert_has(".cm-mdh2", text: "The doors")
+      |> assert(contain_text(by_css(".cm-mdh2"), "The doors"))
 
       article =
         eventually(fn ->
@@ -30,25 +33,21 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       # everything is still there after a full reload
       conn
       |> open_editor(article.id)
-      |> evaluate(
-        "() => document.getElementById('edTitle').value",
-        [is_function: true],
-        &assert(&1 == "Fourteen doors")
-      )
-      |> assert_has(".ed-cm", text: "The doors")
+      |> assert(value(by_label("Title", exact: true), "Fourteen doors"))
+      |> assert(contain_text(by_css(".ed-cm"), "The doors"))
     end
 
     test "the formatting bar writes markdown through the same commands", %{conn: conn} do
       conn =
         conn
         |> sign_in()
-        |> click_button("New entry")
-        |> type(".ed-cm .cm-content", "strong words")
+        |> click(by_role(:button, name: "New entry"))
+        |> press_sequentially(by_css(".ed-cm .cm-content"), "strong words")
 
       # select the line, then bold it from the bar
       conn
-      |> press(".ed-cm .cm-content", "ControlOrMeta+a")
-      |> click("[data-cmd=bold]")
+      |> press(by_css(".ed-cm .cm-content"), "ControlOrMeta+a")
+      |> click(by_css("[data-cmd=bold]"))
 
       eventually(fn ->
         match?([%{body: "**strong words**"}], Articles.list_articles())
@@ -65,21 +64,21 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
         conn
         |> sign_in()
         |> open_editor(article.id)
-        |> click("#edSlug")
-        |> press("#edSlug", "ControlOrMeta+a")
-        |> press("#edSlug", "Backspace")
-        |> click("#slugSet")
-        |> assert_has("#dialog", text: "no address of its own")
-        |> click("#dialog-ok")
+        |> click(by_css("#edSlug"))
+        |> press(by_css("#edSlug"), "ControlOrMeta+a")
+        |> press(by_css("#edSlug"), "Backspace")
+        |> click(by_css("#slugSet"))
+        |> assert(contain_text(by_css("#dialog"), "no address of its own"))
+        |> click(by_css("#dialog-ok"))
 
       eventually(fn -> Articles.get_article!(article.id).slug == nil end)
 
       conn
       |> open_editor(article.id)
-      |> type("#edSlug", "restored-doors")
-      |> click("#slugSet")
-      |> click("#dialog-ok")
-      |> assert_has(~s(#openEntryLink[href$="/restored-doors"]))
+      |> press_sequentially(by_css("#edSlug"), "restored-doors")
+      |> click(by_css("#slugSet"))
+      |> click(by_css("#dialog-ok"))
+      |> assert_has(by_css(~s(#openEntryLink[href$="/restored-doors"])))
 
       assert Articles.get_article!(article.id).slug == "restored-doors"
     end
@@ -88,18 +87,18 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       conn =
         conn
         |> sign_in()
-        |> click_button("New entry")
-        |> fill_in("Title", with: "Going live")
-        |> click_button("#stateBtn .main", "Publish")
-        |> assert_has("#stateWord", text: "Live")
-        |> assert_has("#openEntryLink")
+        |> click(by_role(:button, name: "New entry"))
+        |> fill(by_label("Title", exact: true), "Going live")
+        |> click(by_css("#stateBtn .main") |> filter(has_text: "Publish"))
+        |> assert(contain_text(by_css("#stateWord"), "Live"))
+        |> assert_has(by_css("#openEntryLink"))
 
       assert [%{status: "published", slug: "going-live"}] = Articles.list_articles()
 
       conn
-      |> click("#stateChev")
-      |> click_button("Unpublish")
-      |> assert_has("#stateWord", text: "Draft")
+      |> click(by_css("#stateChev"))
+      |> click(by_role(:button, name: "Unpublish"))
+      |> assert(contain_text(by_css("#stateWord"), "Draft"))
 
       assert [%{status: "draft"}] = Articles.list_articles()
     end
@@ -110,28 +109,30 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       conn =
         conn
         |> sign_in()
-        |> click_button("New entry")
+        |> click(by_role(:button, name: "New entry"))
         # a draft with no slug has no address of its own yet, and the
         # door is still there: it opens the same page by id, from the
         # one menu the bar carries
-        |> click("#stateChev")
-        |> assert_has("a#viewRow[href^='/preview/']", text: "Open the entry")
-        |> click("#stateChev")
-        |> fill_in("Title", with: "Going live")
-        |> click_button("#stateBtn .main", "Publish")
-        |> assert_has("#stateWord", text: "Live", exact: true)
+        |> click(by_css("#stateChev"))
+        |> assert(contain_text(by_css("a#viewRow[href^='/preview/']"), "Open the entry"))
+        |> click(by_css("#stateChev"))
+        |> fill(by_label("Title", exact: true), "Going live")
+        |> click(by_css("#stateBtn .main") |> filter(has_text: "Publish"))
+        |> assert(text(by_css("#stateWord b"), "Live"))
 
       address =
         "/#{today.year}/#{String.pad_leading("#{today.month}", 2, "0")}/" <>
           "#{String.pad_leading("#{today.day}", 2, "0")}/going-live"
 
       conn
-      |> assert_has("#stateBtn a#stateMain[href='#{address}']", text: "View")
+      |> assert(contain_text(by_css("#stateBtn a#stateMain[href='#{address}']"), "View"))
       |> visit(address)
-      |> assert_has("h1", text: "Going live")
+      |> assert_has(by_role(:heading, level: 1, name: "Going live"))
 
       # the bare slug is not an address of the text
-      conn |> visit("/going-live") |> assert_has("h1", text: "Nothing here")
+      conn
+      |> visit("/going-live")
+      |> assert_has(by_role(:heading, level: 1, name: "Nothing here"))
     end
   end
 
@@ -157,11 +158,11 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
     test "the open menu stands over the formatting glyphs", %{conn: conn} do
       conn
       |> sign_in()
-      |> click_button("New entry")
-      |> assert_has(".mdbar")
-      |> click("#wmBtn")
-      |> assert_has("#navMenu", text: "View site")
-      |> evaluate(@stacking, [is_function: true], &assert(&1 == "menu"))
+      |> click(by_role(:button, name: "New entry"))
+      |> assert_has(by_css(".mdbar"))
+      |> click(by_css("#wmBtn"))
+      |> assert(contain_text(by_css("#navMenu"), "View site"))
+      |> assert_script(@stacking, &assert(&1 == "menu"))
     end
 
     # The chevron used to be a toggle, and a click on an open menu is
@@ -170,21 +171,24 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
     test "a second click on the chevron closes the menu again", %{conn: conn} do
       conn
       |> sign_in()
-      |> click_button("New entry")
-      |> click("#stateChev")
-      |> assert_has("#stateMenu", text: "Save version")
-      |> click("#stateChev")
-      |> refute_has("#stateMenu")
-      |> click("#stateChev")
-      |> assert_has("#stateMenu", text: "Save version")
+      |> click(by_role(:button, name: "New entry"))
+      |> click(by_css("#stateChev"))
+      |> assert(contain_text(by_css("#stateMenu"), "Save version"))
+      |> click(by_css("#stateChev"))
+      |> refute_has(by_css("#stateMenu"))
+      |> click(by_css("#stateChev"))
+      |> assert(contain_text(by_css("#stateMenu"), "Save version"))
     end
 
     test "the site opens beside the admin area, in its own tab", %{conn: conn} do
       conn
       |> sign_in()
-      |> click("#wmBtn")
-      |> assert_has(~s(#navMenu a[href="/"][target="_blank"][rel="noopener"]),
-        text: "View site"
+      |> click(by_css("#wmBtn"))
+      |> assert(
+        contain_text(
+          by_css(~s(#navMenu a[href="/"][target="_blank"][rel="noopener"])),
+          "View site"
+        )
       )
     end
   end
@@ -197,14 +201,14 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
 
       conn
       |> sign_in()
-      |> click_button("New entry")
-      |> fill_in("Title", with: "Tagged by hand")
-      |> click("#tagchip-sea")
-      |> assert_has("#edTags[value='sea']")
-      |> refute_has("#tagchip-sea")
-      |> click("#tagchip-fog")
-      |> assert_has("#edTags[value='sea, fog']")
-      |> refute_has("#tagchip-fog")
+      |> click(by_role(:button, name: "New entry"))
+      |> fill(by_label("Title", exact: true), "Tagged by hand")
+      |> click(by_css("#tagchip-sea"))
+      |> assert_has(by_css("#edTags[value='sea']"))
+      |> refute_has(by_css("#tagchip-sea"))
+      |> click(by_css("#tagchip-fog"))
+      |> assert_has(by_css("#edTags[value='sea, fog']"))
+      |> refute_has(by_css("#tagchip-fog"))
     end
 
     test "a half-written word is no tag until a comma or the way out",
@@ -212,47 +216,41 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       session =
         conn
         |> sign_in()
-        |> click_button("New entry")
-        |> fill_in("Title", with: "Half a tag")
-        |> type("#edTags", "har")
+        |> click(by_role(:button, name: "New entry"))
+        |> fill(by_label("Title", exact: true), "Half a tag")
+        |> press_sequentially(by_css("#edTags"), "har")
 
       # "har" is three letters on the way to "harbor" and nothing else.
       Process.sleep(600)
 
       session
-      |> refute_has("#tagchip-har")
-      |> refute_has("#tagPick")
+      |> refute_has(by_css("#tagchip-har"))
+      |> refute_has(by_css("#tagPick"))
 
       assert Enum.all?(Articles.list_articles(), &(&1.tags == ""))
 
       # the comma ends the word, and only then is it a tag
-      session = type(session, "#edTags", "bor,")
+      session = press_sequentially(session, by_css("#edTags"), "bor,")
 
       eventually(fn -> Enum.any?(Articles.list_articles(), &(&1.tags == "harbor")) end)
 
       # what stands in the field after the comma follows on the way out
-      session = type(session, "#edTags", " pier")
+      session = press_sequentially(session, by_css("#edTags"), " pier")
       Process.sleep(600)
       assert Enum.any?(Articles.list_articles(), &(&1.tags == "harbor"))
 
-      click(session, "#edTitle")
+      click(session, by_css("#edTitle"))
       eventually(fn -> Enum.any?(Articles.list_articles(), &(&1.tags == "harbor, pier")) end)
     end
 
     test "Enter finishes the word the same way a comma does", %{conn: conn} do
       conn
       |> sign_in()
-      |> click_button("New entry")
-      |> fill_in("Title", with: "Tagged with Enter")
-      |> type("#edTags", "harbor")
-      |> press("#edTags", "Enter")
-      |> evaluate(
-        "() => document.getElementById('edTags').value",
-        [is_function: true],
-        fn value ->
-          assert value == "harbor, "
-        end
-      )
+      |> click(by_role(:button, name: "New entry"))
+      |> fill(by_label("Title", exact: true), "Tagged with Enter")
+      |> press_sequentially(by_css("#edTags"), "harbor")
+      |> press(by_css("#edTags"), "Enter")
+      |> assert(value(by_css("#edTags"), "harbor, "))
 
       eventually(fn -> Enum.any?(Articles.list_articles(), &(&1.tags == "harbor")) end)
     end
@@ -265,14 +263,14 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       session =
         conn
         |> sign_in()
-        |> click_button("New entry")
-        |> fill_in("Title", with: "A tag of its own")
-        |> type("#edTags", "estuary")
-        |> assert_has(~s(#tagMenu li.fresh[data-tag="estuary"]))
-        |> assert_has("#tagMenu li", count: 1)
+        |> click(by_role(:button, name: "New entry"))
+        |> fill(by_label("Title", exact: true), "A tag of its own")
+        |> press_sequentially(by_css("#edTags"), "estuary")
+        |> assert_has(by_css(~s(#tagMenu li.fresh[data-tag="estuary"])))
+        |> assert(count(by_css("#tagMenu li"), 1))
 
       # and the marked row is the one Enter takes
-      press(session, "#edTags", "Enter")
+      press(session, by_css("#edTags"), "Enter")
       eventually(fn -> Enum.any?(Articles.list_articles(), &(&1.tags == "estuary")) end)
     end
 
@@ -280,16 +278,16 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
          %{conn: conn} do
       conn
       |> sign_in()
-      |> click_button("New entry")
-      |> fill_in("Title", with: "Only tag")
-      |> type("#edTags", "lonely,")
+      |> click(by_role(:button, name: "New entry"))
+      |> fill(by_label("Title", exact: true), "Only tag")
+      |> press_sequentially(by_css("#edTags"), "lonely,")
 
       eventually(fn -> "lonely" in Articles.known_tags() end)
 
       conn
-      |> press("#edTags", "ControlOrMeta+a")
-      |> press("#edTags", "Backspace")
-      |> click("#edTitle")
+      |> press(by_css("#edTags"), "ControlOrMeta+a")
+      |> press(by_css("#edTags"), "Backspace")
+      |> click(by_css("#edTitle"))
 
       eventually(fn -> "lonely" not in Articles.known_tags() end)
     end
@@ -301,30 +299,33 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       conn =
         conn
         |> sign_in()
-        |> click_button("New entry")
-        |> fill_in("Title", with: "Versioned")
-        |> type(".ed-cm .cm-content", "First words.")
+        |> click(by_role(:button, name: "New entry"))
+        |> fill(by_label("Title", exact: true), "Versioned")
+        |> press_sequentially(by_css(".ed-cm .cm-content"), "First words.")
         # the toast is the save itself answering
-        |> assert_has("#toast", text: "Saved")
-        |> click("#stateChev")
-        |> click_button("#saveVersionRow", "Save version")
-        |> assert_has("#stateLine", text: "Version saved")
+        |> assert(contain_text(by_css("#toast"), "Saved"))
+        |> click(by_css("#stateChev"))
+        |> click(by_css("#saveVersionRow"))
+        |> assert(contain_text(by_css("#stateLine"), "Version saved"))
 
       conn =
         conn
-        |> press(".ed-cm .cm-content", "ControlOrMeta+a")
-        |> type(".ed-cm .cm-content", "Second words.")
-        |> click("#stateChev")
-        |> click_button("#saveVersionRow", "Save version")
-        |> click_button(".tab", "Versions")
-        |> assert_has("#versionsList .dif-add", text: "Second")
-        |> assert_has("#versionsList .dif-del", text: "First")
+        |> press(by_css(".ed-cm .cm-content"), "ControlOrMeta+a")
+        |> press_sequentially(by_css(".ed-cm .cm-content"), "Second words.")
+        |> click(by_css("#stateChev"))
+        |> click(by_css("#saveVersionRow"))
+        |> click(by_css(".tab") |> filter(has_text: "Versions"))
+        |> assert_has(by_css("#versionsList .dif-add") |> filter(has_text: "Second"))
+        |> assert_has(by_css("#versionsList .dif-del") |> filter(has_text: "First"))
 
       # the older version's restore puts the first text back; the
       # pre-restore state is snapshotted first, so nothing is lost
       conn
-      |> click("#versionsList > div:nth-of-type(2) button", "Restore this version")
-      |> assert_has("#toast", text: "restored")
+      |> click(
+        by_css("#versionsList > div:nth-of-type(2) button")
+        |> filter(has_text: "Restore this version")
+      )
+      |> assert(contain_text(by_css("#toast"), "restored"))
 
       assert [article] = Articles.list_articles()
       assert article.body == "First words."
@@ -334,10 +335,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
 
   describe "the author" do
     # A closed select shows its options to nobody, Playwright included,
-    # so the name the field stands on is read from the field itself.
-    @author_field """
-    () => document.querySelector("#edAuthor").selectedOptions[0].textContent.trim()
-    """
+    # so the name the field stands on is read from its chosen option.
 
     test "the field hands the entry to another admin, and the page says so",
          %{conn: conn, kb: kb} do
@@ -348,9 +346,9 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
         conn
         |> sign_in()
         |> open_editor(article.id)
-        |> evaluate(@author_field, [is_function: true], &assert(&1 == "kb"))
-        |> select("Author", option: "Anna Berger")
-        |> assert_has("#state", text: "Saved")
+        |> assert(text(by_css("#edAuthor option:checked"), "kb"))
+        |> select_option(by_label("Author"), %{label: "Anna Berger"})
+        |> assert(contain_text(by_css("#state"), "Saved"))
 
       moved =
         eventually(fn ->
@@ -361,10 +359,10 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
 
       # the move is the entry's own story, and the reader gets the name
       conn
-      |> click_button(".tab", "Log")
-      |> assert_has("#logList", text: "named Anna Berger as the author")
+      |> click(by_css(".tab") |> filter(has_text: "Log"))
+      |> assert(contain_text(by_css("#logList"), "named Anna Berger as the author"))
       |> open_page(Articles.public_path(article))
-      |> assert_has("#by", text: "Anna Berger")
+      |> assert(contain_text(by_css("#by"), "Anna Berger"))
     end
   end
 
@@ -372,12 +370,12 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
     test "the Log tab tells the story of the text", %{conn: conn} do
       conn
       |> sign_in()
-      |> click_button("New entry")
-      |> fill_in("Title", with: "Logged")
-      |> click_button("#stateBtn .main", "Publish")
-      |> click_button(".tab", "Log")
-      |> assert_has("#logList", text: "published the entry")
-      |> assert_has("#logList", text: "started the entry")
+      |> click(by_role(:button, name: "New entry"))
+      |> fill(by_label("Title", exact: true), "Logged")
+      |> click(by_css("#stateBtn .main") |> filter(has_text: "Publish"))
+      |> click(by_css(".tab") |> filter(has_text: "Log"))
+      |> assert(contain_text(by_css("#logList"), "published the entry"))
+      |> assert(contain_text(by_css("#logList"), "started the entry"))
     end
   end
 
@@ -396,9 +394,9 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
     test "the formatting bar belongs to the body, not to the title", %{conn: conn} do
       conn
       |> sign_in()
-      |> click_button("New entry")
-      |> assert_has(".mdbar")
-      |> evaluate(@bar_gaps, [is_function: true], fn [over, under] ->
+      |> click(by_role(:button, name: "New entry"))
+      |> assert_has(by_css(".mdbar"))
+      |> assert_script(@bar_gaps, fn [over, under] ->
         assert under < over
       end)
     end
@@ -430,26 +428,19 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
     }
     """
 
-    defp focus_signal(conn) do
-      me = self()
-      evaluate(conn, @focus_signal, [is_function: true], &send(me, {:focus_signal, &1}))
-      assert_received {:focus_signal, signal}
-      signal
-    end
-
     test "the body shows that it has the caret, and stops when it loses it", %{conn: conn, kb: kb} do
       article = draft!(kb, "Doors", "The first paragraph.\n\nThe second paragraph.")
       conn = conn |> sign_in() |> open_editor(article.id)
 
-      rest = focus_signal(conn)
+      rest = evaluate(conn, @focus_signal)
       assert rest["washed"] == 0
       refute rest["bar"] == rest["accent"]
 
-      conn = click(conn, ".ed-cm .cm-content .cm-line:first-child")
+      conn = click(conn, by_css(".ed-cm .cm-content .cm-line:first-child"))
 
       focused =
         eventually(fn ->
-          now = focus_signal(conn)
+          now = evaluate(conn, @focus_signal)
           # the rule's colour arrives over a short transition
           now["washed"] == 1 && now["bar"] == now["accent"] && now
         end)
@@ -459,10 +450,10 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       assert_in_delta focused["wash_left"], focused["title_left"], 0.5
       assert focused["top"] == rest["top"]
 
-      conn = press(conn, ".ed-cm .cm-content", "Escape")
+      conn = press(conn, by_css(".ed-cm .cm-content"), "Escape")
 
       eventually(fn ->
-        now = focus_signal(conn)
+        now = evaluate(conn, @focus_signal)
         now["washed"] == 0 && now["bar"] == rest["bar"]
       end)
     end
@@ -474,14 +465,14 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       julia = user_fixture(%{display_name: "julia"})
       Texttile.Articles.Lock.acquire(article.id, julia.id, self())
 
-      conn =
+      now =
         conn
         |> sign_in()
         |> open_editor(article.id)
-        |> assert_has("#bodyWrap.is-readonly")
-        |> click(".ed-cm .cm-content .cm-line:first-child")
+        |> assert_has(by_css("#bodyWrap.is-readonly"))
+        |> click(by_css(".ed-cm .cm-content .cm-line:first-child"))
+        |> evaluate(@focus_signal)
 
-      now = focus_signal(conn)
       assert now["washed"] == 0
       refute now["bar"] == now["accent"]
     end
@@ -537,12 +528,14 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
             path -> open(conn, path)
           end
 
-        conn
-        |> assert_has("#{unquote(host)} .cm-content")
-        |> evaluate(@seed_surface, [arg: unquote(host), is_function: true], fn result ->
-          assert result["lines"] == unquote(lines)
-          assert Enum.all?(result["shift"], &(&1 < 1))
-        end)
+        # the script puts the server's markup in place, so it runs once
+        result =
+          conn
+          |> assert_has(by_css("#{unquote(host)} .cm-content"))
+          |> evaluate(@seed_surface, unquote(host))
+
+        assert result["lines"] == unquote(lines)
+        assert Enum.all?(result["shift"], &(&1 < 1))
       end
     end
 
@@ -551,11 +544,11 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
     test "Escape leaves the body", %{conn: conn} do
       conn
       |> sign_in()
-      |> click_button("New entry")
-      |> type(".ed-cm .cm-content", "Words.")
-      |> assert_has(".cm-editor.cm-focused")
-      |> press(".ed-cm .cm-content", "Escape")
-      |> refute_has(".cm-editor.cm-focused")
+      |> click(by_role(:button, name: "New entry"))
+      |> press_sequentially(by_css(".ed-cm .cm-content"), "Words.")
+      |> assert_has(by_css(".cm-editor.cm-focused"))
+      |> press(by_css(".ed-cm .cm-content"), "Escape")
+      |> refute_has(by_css(".cm-editor.cm-focused"))
     end
 
     # The body had no roof of its own: an oversize paste put a token in
@@ -571,14 +564,14 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
 
       conn
       |> sign_in()
-      |> click_button("New entry")
+      |> click(by_role(:button, name: "New entry"))
       # The picker is in the markup before the editor's chunk has
       # loaded, and a file picked before that is lost in silence. The
       # surface and the picker's listener come up in the same step.
-      |> assert_has(".ed-cm .cm-content")
-      |> upload("Put pictures and videos in the text", huge)
-      |> assert_has("#toast", text: "over the 10 MB roof")
-      |> refute_has(".cm-content", text: "Uploading")
+      |> assert_has(by_css(".ed-cm .cm-content"))
+      |> set_input_files(by_label("Put pictures and videos in the text"), huge)
+      |> assert(contain_text(by_css("#toast"), "over the 10 MB roof"))
+      |> refute_has(by_css(".cm-content") |> filter(has_text: "Uploading"))
     end
 
     # The line drops, both pictures fail, the line comes back: one
@@ -594,34 +587,29 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
 
       conn
       |> sign_in()
-      |> click_button("New entry")
+      |> click(by_role(:button, name: "New entry"))
       # the picker listens once the surface stands, see the roof test
-      |> assert_has(".ed-cm .cm-content")
-      |> evaluate(
-        """
-        () => {
-          window.realSend = XMLHttpRequest.prototype.send
-          XMLHttpRequest.prototype.send = function () {
-            setTimeout(() => this.dispatchEvent(new Event("error")))
-          }
-          return true
+      |> assert_has(by_css(".ed-cm .cm-content"))
+      |> run_script("""
+      () => {
+        window.realSend = XMLHttpRequest.prototype.send
+        XMLHttpRequest.prototype.send = function () {
+          setTimeout(() => this.dispatchEvent(new Event("error")))
         }
-        """,
-        is_function: true
-      )
-      |> upload("Put pictures and videos in the text", picture.(40))
-      |> assert_has("#inlineCount", text: "1 failed")
-      |> refute_has("#inlineResume")
-      |> upload("Put pictures and videos in the text", picture.(41))
-      |> assert_has("#inlineCount", text: "2 failed")
-      |> evaluate("() => { XMLHttpRequest.prototype.send = window.realSend; return true }",
-        is_function: true
-      )
-      |> assert_has("#inlineResume", text: "2 uploads did not arrive")
-      |> click_button("#inlineResume button", "Resume all")
-      |> assert_has("#inlineCount", text: "2 files")
-      |> refute_has("#inlineCount", text: "failed")
-      |> refute_has("#inlineResume")
+        return true
+      }
+      """)
+      |> set_input_files(by_label("Put pictures and videos in the text"), picture.(40))
+      |> assert(contain_text(by_css("#inlineCount"), "1 failed"))
+      |> refute_has(by_css("#inlineResume"))
+      |> set_input_files(by_label("Put pictures and videos in the text"), picture.(41))
+      |> assert(contain_text(by_css("#inlineCount"), "2 failed"))
+      |> run_script("() => { XMLHttpRequest.prototype.send = window.realSend; return true }")
+      |> assert(contain_text(by_css("#inlineResume"), "2 uploads did not arrive"))
+      |> click(by_css("#inlineResume button") |> filter(has_text: "Resume all"))
+      |> assert(contain_text(by_css("#inlineCount"), "2 files"))
+      |> refute_has(by_css("#inlineCount") |> filter(has_text: "failed"))
+      |> refute_has(by_css("#inlineResume"))
     end
 
     # The same two can also leave at once: their markers go out of the
@@ -636,27 +624,24 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
 
       conn
       |> sign_in()
-      |> click_button("New entry")
-      |> assert_has(".ed-cm .cm-content")
-      |> evaluate(
-        """
-        () => {
-          XMLHttpRequest.prototype.send = function () {
-            setTimeout(() => this.dispatchEvent(new Event("error")))
-          }
-          return true
+      |> click(by_role(:button, name: "New entry"))
+      |> assert_has(by_css(".ed-cm .cm-content"))
+      |> run_script("""
+      () => {
+        XMLHttpRequest.prototype.send = function () {
+          setTimeout(() => this.dispatchEvent(new Event("error")))
         }
-        """,
-        is_function: true
-      )
-      |> upload("Put pictures and videos in the text", picture.(40))
-      |> assert_has("#inlineCount", text: "1 failed")
-      |> upload("Put pictures and videos in the text", picture.(41))
-      |> assert_has("#inlineCount", text: "2 failed")
-      |> click_button("#inlineResume button", "Remove all")
-      |> refute_has("#inlineResume")
-      |> refute_has("#inlineImgs [data-img-action=retry]")
-      |> refute_has(".ed-cm .cm-content", text: "Upload failed")
+        return true
+      }
+      """)
+      |> set_input_files(by_label("Put pictures and videos in the text"), picture.(40))
+      |> assert(contain_text(by_css("#inlineCount"), "1 failed"))
+      |> set_input_files(by_label("Put pictures and videos in the text"), picture.(41))
+      |> assert(contain_text(by_css("#inlineCount"), "2 failed"))
+      |> click(by_css("#inlineResume button") |> filter(has_text: "Remove all"))
+      |> refute_has(by_css("#inlineResume"))
+      |> refute_has(by_css("#inlineImgs [data-img-action=retry]"))
+      |> refute_has(by_css(".ed-cm .cm-content") |> filter(has_text: "Upload failed"))
     end
 
     # The word for the state used to blink, because the rule that makes
@@ -682,8 +667,8 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       conn
       |> sign_in()
       |> open_editor(article.id)
-      |> assert_has("#stateWord", text: "Live", exact: true)
-      |> evaluate(@state_motion, [is_function: true], fn [word, dot] ->
+      |> assert(text(by_css("#stateWord b"), "Live"))
+      |> assert_script(@state_motion, fn [word, dot] ->
         assert word == "none"
         assert dot == "pulse"
       end)
@@ -715,8 +700,8 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       conn
       |> sign_in()
       |> open_editor(id)
-      |> assert_has("#inlineCount", text: "2")
-      |> evaluate(@inline_columns, [is_function: true], fn [names, raws] ->
+      |> assert(contain_text(by_css("#inlineCount"), "2"))
+      |> assert_script(@inline_columns, fn [names, raws] ->
         assert length(names) == 2
         assert length(raws) == 2
         assert Enum.uniq(names) == [hd(names)]
@@ -739,7 +724,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
     }
     """
 
-    @tag browser_context_opts: [viewport: %{width: 390, height: 844}]
+    @tag Playwright.Test.use(viewport: %{width: 390, height: 844})
     test "the way out of a stopped upload is on the screen of a phone", %{conn: conn} do
       %{id: id} =
         Texttile.ArticlesFixtures.published_post(
@@ -750,8 +735,8 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       conn
       |> sign_in()
       |> open_editor(id)
-      |> assert_has("#inlineImgs", text: "pier.jpg")
-      |> evaluate(@stopped_actions, [is_function: true], fn [width, left, right, screen] ->
+      |> assert(contain_text(by_css("#inlineImgs"), "pier.jpg"))
+      |> assert_script(@stopped_actions, fn [width, left, right, screen] ->
         assert width > 100
         assert left >= 0
         assert right <= screen
@@ -764,20 +749,16 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       conn
       |> sign_in()
       |> open_editor(article.id)
-      |> assert_has("#copyShare", text: "Copy link")
-      |> evaluate(
-        "() => document.querySelector('#shareLines')?.value || ''",
-        [is_function: true],
-        fn value ->
-          assert value =~ "Handed on"
-          assert value =~ Articles.public_path(article)
-        end
-      )
+      |> assert(contain_text(by_css("#copyShare"), "Copy link"))
+      |> assert_script("() => document.querySelector('#shareLines')?.value || ''", fn value ->
+        assert value =~ "Handed on"
+        assert value =~ Articles.public_path(article)
+      end)
     end
   end
 
   describe "the phone's row of places" do
-    @tag browser_context_opts: [viewport: %{width: 390, height: 844}]
+    @tag Playwright.Test.use(viewport: %{width: 390, height: 844})
     test "Text takes the writer back from Details", %{conn: conn} do
       body = Enum.map_join(1..40, "\n\n", &"Paragraph #{&1} of a long walk.")
       %{id: id} = Texttile.ArticlesFixtures.published_post(title: "Long", body: body)
@@ -785,12 +766,12 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       conn
       |> sign_in()
       |> open_editor(id)
-      |> click("#jumpSettings")
-      |> assert_has("#editorGrid[data-mpanel='settings']")
-      |> assert_has("#edSlug")
-      |> click("#ptabText")
-      |> assert_has("#editorGrid[data-mpanel='text']")
-      |> assert_has("#edTitle")
+      |> click(by_css("#jumpSettings"))
+      |> assert_has(by_css("#editorGrid[data-mpanel='settings']"))
+      |> assert_has(by_css("#edSlug"))
+      |> click(by_css("#ptabText"))
+      |> assert_has(by_css("#editorGrid[data-mpanel='text']"))
+      |> assert_has(by_css("#edTitle"))
     end
   end
 end
