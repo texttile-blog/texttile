@@ -77,10 +77,10 @@ defmodule TexttileWeb.E2E.SettingsFlowTest do
       conn
       |> open("/admin/profile")
       |> click(by_css("#sign-out"))
-      |> assert_has(by_text("Admin sign-in"))
+      |> assert_has(heading("Admin sign-in", level: 1))
       |> fill(by_label("Email address"), "julia@example.org")
       |> fill(by_label("Password"), "not her password")
-      |> click(by_role(:button, name: "Sign in"))
+      |> click(button("Sign in"))
       |> assert(contain_text(by_css("#login-error"), "do not match"))
 
       # she opens the link and chooses a password
@@ -90,8 +90,8 @@ defmodule TexttileWeb.E2E.SettingsFlowTest do
       |> fill(by_label("Your password"), "julias own password")
       |> fill(by_label("Repeat the password"), "julias own password")
       |> fill(by_label("Display name"), "Julia")
-      |> click(by_role(:button, name: "Open the account and sign in"))
-      |> assert(contain_text(by_css("h1.page-h"), "Entries"))
+      |> click(button("Open the account and sign in"))
+      |> assert_has(heading("Entries", level: 1))
 
       # julia is a full admin now, equal to kb. Her own row cannot go
       # (another admin removes it, not you), but she can delete kb,
@@ -103,7 +103,7 @@ defmodule TexttileWeb.E2E.SettingsFlowTest do
       |> assert(contain_text(by_css("#user-#{julia.id}"), "you"))
       |> refute_has(by_css("#delete-user-#{julia.id}"))
       |> click(by_css("#delete-user-#{kb.id}"))
-      |> assert_has(by_role(:heading, name: "Delete the account of kb?"))
+      |> assert_has(heading("Delete the account of kb?"))
       |> click(by_css("#dialog-ok"))
       |> refute_has(by_css("#usersList") |> filter(has_text: kb.email))
     end

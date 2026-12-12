@@ -7,7 +7,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
     test "a new text: title and body autosave, the live preview renders", %{conn: conn} do
       conn
       |> sign_in()
-      |> click(by_role(:button, name: "New entry"))
+      |> click(button("New entry"))
       |> assert_has(by_css("#edTitle"))
       |> fill(by_label("Title", exact: true), "Fourteen doors")
       |> press_sequentially(
@@ -41,7 +41,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       conn =
         conn
         |> sign_in()
-        |> click(by_role(:button, name: "New entry"))
+        |> click(button("New entry"))
         |> press_sequentially(by_css(".ed-cm .cm-content"), "strong words")
 
       # select the line, then bold it from the bar
@@ -87,7 +87,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       conn =
         conn
         |> sign_in()
-        |> click(by_role(:button, name: "New entry"))
+        |> click(button("New entry"))
         |> fill(by_label("Title", exact: true), "Going live")
         |> click(by_css("#stateBtn .main") |> filter(has_text: "Publish"))
         |> assert(contain_text(by_css("#stateWord"), "Live"))
@@ -97,7 +97,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
 
       conn
       |> click(by_css("#stateChev"))
-      |> click(by_role(:button, name: "Unpublish"))
+      |> click(button("Unpublish"))
       |> assert(contain_text(by_css("#stateWord"), "Draft"))
 
       assert [%{status: "draft"}] = Articles.list_articles()
@@ -109,7 +109,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       conn =
         conn
         |> sign_in()
-        |> click(by_role(:button, name: "New entry"))
+        |> click(button("New entry"))
         # a draft with no slug has no address of its own yet, and the
         # door is still there: it opens the same page by id, from the
         # one menu the bar carries
@@ -127,12 +127,12 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       conn
       |> assert(contain_text(by_css("#stateBtn a#stateMain[href='#{address}']"), "View"))
       |> visit(address)
-      |> assert_has(by_role(:heading, level: 1, name: "Going live"))
+      |> assert_has(heading("Going live", level: 1))
 
       # the bare slug is not an address of the text
       conn
       |> visit("/going-live")
-      |> assert_has(by_role(:heading, level: 1, name: "Nothing here"))
+      |> assert_has(heading("Nothing here", level: 1))
     end
   end
 
@@ -158,7 +158,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
     test "the open menu stands over the formatting glyphs", %{conn: conn} do
       conn
       |> sign_in()
-      |> click(by_role(:button, name: "New entry"))
+      |> click(button("New entry"))
       |> assert_has(by_css(".mdbar"))
       |> click(by_css("#wmBtn"))
       |> assert(contain_text(by_css("#navMenu"), "View site"))
@@ -171,7 +171,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
     test "a second click on the chevron closes the menu again", %{conn: conn} do
       conn
       |> sign_in()
-      |> click(by_role(:button, name: "New entry"))
+      |> click(button("New entry"))
       |> click(by_css("#stateChev"))
       |> assert(contain_text(by_css("#stateMenu"), "Save version"))
       |> click(by_css("#stateChev"))
@@ -201,7 +201,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
 
       conn
       |> sign_in()
-      |> click(by_role(:button, name: "New entry"))
+      |> click(button("New entry"))
       |> fill(by_label("Title", exact: true), "Tagged by hand")
       |> click(by_css("#tagchip-sea"))
       |> assert_has(by_css("#edTags[value='sea']"))
@@ -216,7 +216,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       session =
         conn
         |> sign_in()
-        |> click(by_role(:button, name: "New entry"))
+        |> click(button("New entry"))
         |> fill(by_label("Title", exact: true), "Half a tag")
         |> press_sequentially(by_css("#edTags"), "har")
 
@@ -246,7 +246,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
     test "Enter finishes the word the same way a comma does", %{conn: conn} do
       conn
       |> sign_in()
-      |> click(by_role(:button, name: "New entry"))
+      |> click(button("New entry"))
       |> fill(by_label("Title", exact: true), "Tagged with Enter")
       |> press_sequentially(by_css("#edTags"), "harbor")
       |> press(by_css("#edTags"), "Enter")
@@ -263,7 +263,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       session =
         conn
         |> sign_in()
-        |> click(by_role(:button, name: "New entry"))
+        |> click(button("New entry"))
         |> fill(by_label("Title", exact: true), "A tag of its own")
         |> press_sequentially(by_css("#edTags"), "estuary")
         |> assert_has(by_css(~s(#tagMenu li.fresh[data-tag="estuary"])))
@@ -278,7 +278,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
          %{conn: conn} do
       conn
       |> sign_in()
-      |> click(by_role(:button, name: "New entry"))
+      |> click(button("New entry"))
       |> fill(by_label("Title", exact: true), "Only tag")
       |> press_sequentially(by_css("#edTags"), "lonely,")
 
@@ -299,7 +299,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       conn =
         conn
         |> sign_in()
-        |> click(by_role(:button, name: "New entry"))
+        |> click(button("New entry"))
         |> fill(by_label("Title", exact: true), "Versioned")
         |> press_sequentially(by_css(".ed-cm .cm-content"), "First words.")
         # the toast is the save itself answering
@@ -370,7 +370,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
     test "the Log tab tells the story of the text", %{conn: conn} do
       conn
       |> sign_in()
-      |> click(by_role(:button, name: "New entry"))
+      |> click(button("New entry"))
       |> fill(by_label("Title", exact: true), "Logged")
       |> click(by_css("#stateBtn .main") |> filter(has_text: "Publish"))
       |> click(by_css(".tab") |> filter(has_text: "Log"))
@@ -394,7 +394,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
     test "the formatting bar belongs to the body, not to the title", %{conn: conn} do
       conn
       |> sign_in()
-      |> click(by_role(:button, name: "New entry"))
+      |> click(button("New entry"))
       |> assert_has(by_css(".mdbar"))
       |> assert_script(@bar_gaps, fn [over, under] ->
         assert under < over
@@ -544,7 +544,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
     test "Escape leaves the body", %{conn: conn} do
       conn
       |> sign_in()
-      |> click(by_role(:button, name: "New entry"))
+      |> click(button("New entry"))
       |> press_sequentially(by_css(".ed-cm .cm-content"), "Words.")
       |> assert_has(by_css(".cm-editor.cm-focused"))
       |> press(by_css(".ed-cm .cm-content"), "Escape")
@@ -564,7 +564,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
 
       conn
       |> sign_in()
-      |> click(by_role(:button, name: "New entry"))
+      |> click(button("New entry"))
       # The picker is in the markup before the editor's chunk has
       # loaded, and a file picked before that is lost in silence. The
       # surface and the picker's listener come up in the same step.
@@ -587,7 +587,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
 
       conn
       |> sign_in()
-      |> click(by_role(:button, name: "New entry"))
+      |> click(button("New entry"))
       # the picker listens once the surface stands, see the roof test
       |> assert_has(by_css(".ed-cm .cm-content"))
       |> run_script("""
@@ -624,7 +624,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
 
       conn
       |> sign_in()
-      |> click(by_role(:button, name: "New entry"))
+      |> click(button("New entry"))
       |> assert_has(by_css(".ed-cm .cm-content"))
       |> run_script("""
       () => {

@@ -130,7 +130,7 @@ defmodule TexttileWeb.E2E.VideoFlowTest do
         center = fn box -> (box["left"] + box["right"]) / 2 end
         assert_in_delta center.(film), center.(room), 1
       end)
-      |> click(by_role(:button, name: "Close"))
+      |> click(button("Close"))
       |> refute_has(by_css("#lbRoot"))
     end
   end

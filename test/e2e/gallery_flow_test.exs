@@ -472,7 +472,7 @@ defmodule TexttileWeb.E2E.GalleryFlowTest do
       # the first picture is the preview whether ticked or not: the box
       # stays with the server and does not unstick
       conn
-      |> click(by_role(:button, name: "Previous tile"))
+      |> click(button("Previous tile"))
       |> assert(contain_text(by_css("#lbName"), "pier.jpg"))
       |> assert(checked(by_css("#lbPreview")))
       |> click(by_label("Preview image", exact: true))
@@ -503,7 +503,7 @@ defmodule TexttileWeb.E2E.GalleryFlowTest do
       session
       |> assert(value(by_css("#lbDescription"), "A gull above the pier."))
       |> fill(by_label("Description"), "")
-      |> click(by_role(:button, name: "Close"))
+      |> click(button("Close"))
       |> refute_has(by_css("#lbRoot"))
 
       eventually(fn -> Gallery.get!(article.id, image.id).description == "" end)
@@ -519,7 +519,7 @@ defmodule TexttileWeb.E2E.GalleryFlowTest do
       |> open_editor(article.id)
       |> click(by_css("#tile-#{a.id}"))
       |> fill(by_label("Description"), "The pier.")
-      |> click(by_role(:button, name: "Next tile"))
+      |> click(button("Next tile"))
       |> assert(contain_text(by_css("#lbName"), "gull.jpg"))
       |> assert(value(by_css("#lbDescription"), ""))
 
@@ -593,7 +593,7 @@ defmodule TexttileWeb.E2E.GalleryFlowTest do
       |> assert(contain_text(by_css("#undoBar"), "pier.jpg"))
       |> assert(contain_text(by_css("#tileCount"), "1 tile"))
       |> assert(contain_text(by_css("#lbName"), "gull.jpg"))
-      |> click(by_role(:button, name: "Undo"))
+      |> click(button("Undo"))
       |> assert(contain_text(by_css("#tileCount"), "2 tiles"))
       |> assert_has(by_css("#tileServer [data-id='#{a.id}']"))
 

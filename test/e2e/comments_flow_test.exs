@@ -19,7 +19,7 @@ defmodule TexttileWeb.E2E.CommentsFlowTest do
     # no age_form here: this one send goes the way a reader's does, the
     # page's script draws the stamp and holds the send until the time
     # trap is satisfied
-    |> click(by_role(:button, name: "Post comment"))
+    |> click(button("Post comment"))
     |> assert(contain_text(by_css("#comment-note"), "Sent. Follow the link in your mail"),
       timeout: 8000
     )
@@ -46,12 +46,12 @@ defmodule TexttileWeb.E2E.CommentsFlowTest do
     # nothing waits any more, so the filter for it leaves the row
     |> refute_has(by_css("#commentFilter a[data-f='waiting']"))
     |> assert(contain_text(by_css("#commentsList"), "Grandma Christel"))
-    |> click(by_role(:link, name: "Harbor mornings"))
+    |> click(link("Harbor mornings"))
     |> assert(contain_text(by_css("#tp-comments"), "More of the dog, please."))
     |> click(by_css(".cmt-more-btn"))
-    |> click(by_role(:button, name: "Delete"))
+    |> click(button("Delete"))
     |> assert(contain_text(by_css("#dialog"), "Delete the comment of Grandma Christel?"))
-    |> click(by_role(:button, name: "Delete the comment"))
+    |> click(button("Delete the comment"))
     |> assert(contain_text(by_css("#tp-comments"), "No comments yet."))
 
     assert Texttile.Comments.status_counts()["all"] == 0
@@ -94,7 +94,7 @@ defmodule TexttileWeb.E2E.CommentsFlowTest do
         "() => getComputedStyle(document.querySelector('#commentsList a.cmt-web'), '::before').content",
         &assert(&1 == "none", "website link carries ::before #{inspect(&1)}")
       )
-      |> click(by_role(:button, name: "Approve"))
+      |> click(button("Approve"))
       |> assert(contain_text(by_css("#commentsList"), "Approved"))
       |> refute_has(by_css("#commentsList .wait"))
       |> open_page(Articles.public_path(article))
@@ -106,9 +106,9 @@ defmodule TexttileWeb.E2E.CommentsFlowTest do
       session
       |> open("/admin/comments")
       |> click(by_css(".cmt-more-btn"))
-      |> click(by_role(:button, name: "Edit"))
+      |> click(button("Edit"))
       |> fill(by_label("The words of the comment"), "Less of the dog, please.")
-      |> click(by_role(:button, name: "Save"))
+      |> click(button("Save"))
       |> assert(contain_text(by_css("#commentsList"), "Less of the dog, please."))
       |> assert(contain_text(by_css("#commentsList"), "edited"))
       |> open_page(Articles.public_path(article))
@@ -121,7 +121,7 @@ defmodule TexttileWeb.E2E.CommentsFlowTest do
       |> open("/admin/comments")
       |> click(by_css(".cmt-more-btn"))
       |> click(by_css("#commentsList button") |> filter(has_text: "Delete"))
-      |> click(by_role(:button, name: "Delete the comment"))
+      |> click(button("Delete the comment"))
       |> refute_has(by_css("#commentsList") |> filter(has_text: "Less of the dog, please."))
       |> open_page(Articles.public_path(article))
       |> refute_has(by_css("#comments") |> filter(has_text: "Less of the dog, please."))
@@ -184,7 +184,7 @@ defmodule TexttileWeb.E2E.CommentsFlowTest do
     |> assert(count(by_css("#commentsList .cmt.on"), 24))
     |> refute(checked(by_css("#commentsList .cmt:first-child input")))
     |> refute(checked(by_css("#selectAll")))
-    |> click(by_role(:button, name: "Delete 29"))
+    |> click(button("Delete 29"))
     |> assert(contain_text(by_css("#dialog"), "Delete 29 comments?"))
     |> click(by_css("#dialog-ok"))
     |> assert(contain_text(by_css("#commentFilter a[data-f='trash']"), "29"))
@@ -207,7 +207,7 @@ defmodule TexttileWeb.E2E.CommentsFlowTest do
     |> refute_has(by_css("#comment-name"))
     |> assert(contain_text(by_css("#comments"), "You are signed in"))
     |> fill(by_label("Comment", exact: true), "Writing under my own name.")
-    |> click(by_role(:button, name: "Post comment"))
+    |> click(button("Post comment"))
     # No link to follow: it stands under the text at once.
     |> assert(contain_text(by_css("#comment-count"), "1 comment"))
     |> assert(contain_text(by_css("#comments"), "Writing under my own name."))
@@ -236,7 +236,7 @@ defmodule TexttileWeb.E2E.CommentsFlowTest do
       |> fill(by_label("Comment", exact: true), "More of the dog, please.")
       |> check(by_label("Remember me on this device"))
       |> age_form({:comment, one.id})
-      |> click(by_role(:button, name: "Post comment"))
+      |> click(button("Post comment"))
       |> assert(contain_text(by_css("#comment-note"), "Sent."))
 
     session

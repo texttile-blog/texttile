@@ -11,9 +11,9 @@ defmodule TexttileWeb.E2E.PublicSiteFlowTest do
 
       conn
       |> open_page("/")
-      |> assert_has(by_role(:link, name: "Harbor mornings"))
-      |> click(by_role(:link, name: "Harbor mornings"))
-      |> assert_has(by_role(:heading, level: 1, name: "Harbor mornings"))
+      |> assert_has(link("Harbor mornings"))
+      |> click(link("Harbor mornings"))
+      |> assert_has(heading("Harbor mornings", level: 1))
       |> assert(contain_text(by_css(".prose"), "Fog over the pier."))
     end
 
@@ -26,8 +26,8 @@ defmodule TexttileWeb.E2E.PublicSiteFlowTest do
       |> press(by_css("body"), "/")
       |> press_sequentially(by_css("input:focus"), "harbor")
       |> press(by_css("#q"), "Enter")
-      |> assert_has(by_role(:link, name: "Harbor mornings"))
-      |> refute_has(by_role(:link, name: "Desert nights"))
+      |> assert_has(link("Harbor mornings"))
+      |> refute_has(link("Desert nights"))
     end
 
     # An empty field used to leave the list exactly as the deleted word
@@ -39,10 +39,10 @@ defmodule TexttileWeb.E2E.PublicSiteFlowTest do
 
       conn
       |> open_page("/blog?q=harbor")
-      |> refute_has(by_role(:link, name: "Desert nights"))
+      |> refute_has(link("Desert nights"))
       |> fill(by_label("Search the entries"), "")
-      |> assert_has(by_role(:link, name: "Desert nights"), timeout: 5_000)
-      |> assert_has(by_role(:link, name: "Harbor mornings"))
+      |> assert_has(link("Desert nights"), timeout: 5_000)
+      |> assert_has(link("Harbor mornings"))
     end
 
     # The year narrows what the field found, so with no term there is
@@ -53,10 +53,10 @@ defmodule TexttileWeb.E2E.PublicSiteFlowTest do
 
       conn
       |> open_page("/blog?q=harbor&y=2023")
-      |> refute_has(by_role(:link, name: "Desert nights"))
+      |> refute_has(link("Desert nights"))
       |> click(by_css("#q"))
       |> press(by_css("#q"), "Escape")
-      |> assert_has(by_role(:link, name: "Desert nights"), timeout: 5_000)
+      |> assert_has(link("Desert nights"), timeout: 5_000)
       |> assert_has(by_css("#q[value='']"))
     end
 
@@ -83,13 +83,13 @@ defmodule TexttileWeb.E2E.PublicSiteFlowTest do
 
       conn
       |> open_page("/blog?q=harbor")
-      |> refute_has(by_role(:link, name: "Desert nights"))
+      |> refute_has(link("Desert nights"))
       |> select_option(by_label("Year"), %{label: "2023 (1)"})
       |> assert(contain_text(by_css("#narrowed"), "Entries matching “harbor” from 2023."),
         timeout: 5_000
       )
-      |> assert_has(by_role(:link, name: "Harbor nights"))
-      |> refute_has(by_role(:link, name: "Harbor mornings"))
+      |> assert_has(link("Harbor nights"))
+      |> refute_has(link("Harbor mornings"))
       |> assert_has(by_css("#q[value='harbor']"))
     end
 
@@ -100,10 +100,10 @@ defmodule TexttileWeb.E2E.PublicSiteFlowTest do
 
       conn
       |> open_page("/blog?y=2025&m=5")
-      |> refute_has(by_role(:link, name: "June 2024"))
+      |> refute_has(link("June 2024"))
       |> select_option(by_label("Year"), %{label: "2024 (2)"})
       |> assert(contain_text(by_css("#narrowed"), "Entries from 2024."), timeout: 5_000)
-      |> assert_has(by_role(:link, name: "June 2024"))
+      |> assert_has(link("June 2024"))
     end
   end
 
@@ -117,10 +117,10 @@ defmodule TexttileWeb.E2E.PublicSiteFlowTest do
       |> open_page(Articles.public_path(article))
       |> assert_has(by_css("#unlock"))
       |> fill(by_label("Password"), "sesame")
-      |> click(by_role(:button, name: "To the blog"))
-      |> assert_has(by_role(:heading, level: 1, name: "Behind the wall"))
+      |> click(button("To the blog"))
+      |> assert_has(heading("Behind the wall", level: 1))
       |> open_page("/")
-      |> assert_has(by_role(:link, name: "Behind the wall"))
+      |> assert_has(link("Behind the wall"))
     end
 
     # Two things. The card stands in the middle of the page: the same
@@ -344,17 +344,17 @@ defmodule TexttileWeb.E2E.PublicSiteFlowTest do
 
       conn
       |> open_page("/")
-      |> assert_has(by_role(:link, name: "Text 3"))
-      |> refute_has(by_role(:link, name: "Text 1"))
+      |> assert_has(link("Text 3"))
+      |> refute_has(link("Text 1"))
       |> click(by_css("#next-page"))
-      |> assert_has(by_role(:link, name: "Text 1"))
+      |> assert_has(link("Text 1"))
       |> click(by_css("#prev-page"))
-      |> assert_has(by_role(:link, name: "Text 3"))
-      |> click(by_role(:link, name: "Text 2"))
-      |> assert_has(by_role(:heading, level: 1, name: "Text 2"))
+      |> assert_has(link("Text 3"))
+      |> click(link("Text 2"))
+      |> assert_has(heading("Text 2", level: 1))
       |> assert(contain_text(by_css("#prev-post"), "Text 1"))
       |> click(by_css("#next-post"))
-      |> assert_has(by_role(:heading, level: 1, name: "Text 3"))
+      |> assert_has(heading("Text 3", level: 1))
       |> refute_has(by_css("#next-post"))
     end
   end
@@ -543,7 +543,7 @@ defmodule TexttileWeb.E2E.PublicSiteFlowTest do
       |> open_page("/")
       |> assert_has(by_css("#unlock"))
       |> fill(by_label("Password"), "sesame")
-      |> click(by_role(:button, name: "To the blog"))
+      |> click(button("To the blog"))
       |> assert_has(by_css("#foot-signin"))
       |> assert_script(@foot_separators, fn seps ->
         assert seps == ["none"]

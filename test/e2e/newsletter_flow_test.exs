@@ -30,7 +30,7 @@ defmodule TexttileWeb.E2E.NewsletterFlowTest do
     # the test types faster than a person; the time trap must not read
     # that as a script
     |> age_form(:newsletter)
-    |> click(by_role(:button, name: "Subscribe"))
+    |> click(button("Subscribe"))
     |> assert(contain_text(by_css("main"), "Now check your mail."))
 
     assert_receive {:email, %Swoosh.Email{} = mail}, 2000
@@ -49,14 +49,14 @@ defmodule TexttileWeb.E2E.NewsletterFlowTest do
     |> assert(contain_text(by_css("#newsletterSub"), "1"))
     |> assert(contain_text(by_css("#subList"), "christel@example.org"))
     |> fill(by_label("Email address"), "jens@example.org")
-    |> click(by_role(:button, name: "Add subscriber"))
+    |> click(button("Add subscriber"))
     |> assert(contain_text(by_css("#subList"), "jens@example.org"))
     |> assert(contain_text(by_css("#newsletterSub"), "2"))
 
     # A publish click sends the text to both.
     conn
     |> open("/admin/texts")
-    |> click(by_role(:button, name: "New entry"))
+    |> click(button("New entry"))
     |> fill(by_label("Title", exact: true), "Harbor mornings")
     |> click(by_css("#stateBtn .main") |> filter(has_text: "Publish"))
     # the mail cannot be called back, so the click asks first and names
@@ -86,7 +86,7 @@ defmodule TexttileWeb.E2E.NewsletterFlowTest do
     |> visit(leave)
     |> assert(contain_text(by_css("main"), "Leave the list?"))
     |> assert_script(@card_in_room, &assert(&1 < 1.5))
-    |> click(by_role(:button, name: "Take me off the list"))
+    |> click(button("Take me off the list"))
     |> assert(contain_text(by_css("main"), "You are off the list."))
 
     assert [%{email: "jens@example.org"}] = Newsletter.list()

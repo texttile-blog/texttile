@@ -18,7 +18,7 @@ defmodule TexttileWeb.E2E.ImportFlowTest do
     |> click(by_css("#navMenu a") |> filter(has_text: "Settings"))
     |> click(by_css("#installationPanel > summary"))
     |> click(by_css("#open-import"))
-    |> assert(contain_text(by_css("h1.page-h"), "Import"))
+    |> assert_has(heading("Import", level: 1))
     |> set_input_files(by_css("#import-upload input[type=file]"), zip)
     |> assert(contain_text(by_css("#import-report"), "The report"))
     |> assert(contain_text(by_css("#bundle-beach"), "will import"))
@@ -43,7 +43,7 @@ defmodule TexttileWeb.E2E.ImportFlowTest do
     # the imported entry stands in the grid
     conn
     |> open_page("/")
-    |> assert_has(by_role(:link, name: "Beach days"))
+    |> assert_has(link("Beach days"))
 
     # and its comments stand under it, the answer behind the comment it
     # answers, the name carrying the address its author gave back then
@@ -81,9 +81,9 @@ defmodule TexttileWeb.E2E.ImportFlowTest do
     |> assert(contain_text(by_css("#import-summary"), "1 updated"))
     |> click(by_css("#wmBtn"))
     |> assert(contain_text(by_css("#navMenu"), "Sign out"))
-    |> click(by_role(:link, name: "Sign out"))
+    |> click(link("Sign out"))
     |> open_page(Texttile.Articles.public_path(article))
-    |> assert_has(by_role(:heading, level: 1, name: "Beach days", exact: true))
+    |> assert_has(heading("Beach days", level: 1, exact: true))
     |> assert_has(by_text(by_css("#body"), "of the trip."))
     |> assert(count(by_text("Old public words."), 0))
     |> refute_has(by_css("#unpublished"))

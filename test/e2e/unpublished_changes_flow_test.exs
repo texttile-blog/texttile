@@ -47,7 +47,7 @@ defmodule TexttileWeb.E2E.UnpublishedChangesFlowTest do
       |> assert(contain_text(by_css("#stateWord"), "Working copy saved"))
       |> click(by_css("#stateChev"))
       |> click(by_css("#discardChangesRow"))
-      |> click(by_role(:button, name: "Discard the changes"))
+      |> click(button("Discard the changes"))
       |> assert(contain_text(by_css("#stateWord"), "Live"))
       |> assert(value(by_label("Title", exact: true), "Harbor mornings"))
     end
@@ -80,7 +80,7 @@ defmodule TexttileWeb.E2E.UnpublishedChangesFlowTest do
       # signed in, the site shows the working copy and says so
       conn
       |> open_page(Articles.public_path(article))
-      |> assert_has(by_role(:heading, level: 1, name: "Harbor evenings"))
+      |> assert_has(heading("Harbor evenings", level: 1))
       |> assert(contain_text(by_css("#unpublished"), "Working copy"))
     end
 
@@ -91,13 +91,13 @@ defmodule TexttileWeb.E2E.UnpublishedChangesFlowTest do
       # this browser never signs in
       conn
       |> open_page(Articles.public_path(article))
-      |> assert_has(by_role(:heading, level: 1, name: "Harbor mornings"))
+      |> assert_has(heading("Harbor mornings", level: 1))
       |> refute_has(by_css("#unpublished"))
 
       conn
       |> open_page("/blog")
-      |> assert_has(by_role(:link, name: "Harbor mornings"))
-      |> refute_has(by_role(:link, name: "Harbor evenings"))
+      |> assert_has(link("Harbor mornings"))
+      |> refute_has(link("Harbor evenings"))
     end
   end
 

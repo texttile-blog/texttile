@@ -28,6 +28,7 @@ defmodule TexttileWeb.E2E do
   import Fluffy
   import Fluffy.Assert, only: [assert_has: 2, attached: 1, poll: 2]
   import Fluffy.Locator
+  import Fluffy.Locator.Roles
 
   # Not async, the default: SQLite serializes writers, concurrent
   # sandbox owners flake.
@@ -38,6 +39,7 @@ defmodule TexttileWeb.E2E do
 
       import Fluffy
       import Fluffy.Locator
+      import Fluffy.Locator.Roles
       import Fluffy.Playwright
       import Texttile.AccountsFixtures
       import Texttile.ArticlesFixtures
@@ -166,7 +168,7 @@ defmodule TexttileWeb.E2E do
     |> visit("/login")
     |> fill(by_label("Email address"), "kb@example.org")
     |> fill(by_label("Password"), Texttile.AccountsFixtures.valid_password())
-    |> click(by_role(:button, name: "Sign in"))
+    |> click(button("Sign in"))
     |> assert_has(by_css("#new-text"))
   end
 

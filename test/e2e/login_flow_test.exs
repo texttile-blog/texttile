@@ -22,9 +22,9 @@ defmodule TexttileWeb.E2E.LoginFlowTest do
       |> fill(by_label("Your password"), "a long password")
       |> fill(by_label("Repeat the password"), "a long password")
       |> fill(by_label("Display name"), "KB")
-      |> click(by_role(:button, name: "Open the account and sign in"))
+      |> click(button("Open the account and sign in"))
       |> assert(contain_text(by_css("#crumb"), "Entries"))
-      |> assert_has(by_role(:heading, level: 1, name: "Entries"))
+      |> assert_has(heading("Entries", level: 1))
       |> click(by_css("#wmBtn"))
       |> assert(contain_text(by_css("#wmMe"), "KB"))
     end
@@ -43,19 +43,19 @@ defmodule TexttileWeb.E2E.LoginFlowTest do
       |> fill(by_label("Your password"), "a long password")
       |> fill(by_label("Repeat the password"), "a long passwort")
       |> fill(by_label("Display name"), "KB")
-      |> click(by_role(:button, name: "Open the account and sign in"))
+      |> click(button("Open the account and sign in"))
       |> assert_has(by_text("does not match the password"))
       # the name that was typed is still there after a refused answer
       |> assert_has(by_css("#link-display-name[value='KB']"))
       |> fill(by_label("Your password"), "a long password")
       |> fill(by_label("Repeat the password"), "a long password")
       |> fill(by_label("Display name"), "")
-      |> click(by_role(:button, name: "Open the account and sign in"))
+      |> click(button("Open the account and sign in"))
       |> assert_has(by_text("cannot be empty"))
       |> fill(by_label("Your password"), "a long password")
       |> fill(by_label("Repeat the password"), "a long password")
       |> fill(by_label("Display name"), "KB")
-      |> click(by_role(:button, name: "Open the account and sign in"))
+      |> click(button("Open the account and sign in"))
       |> assert(contain_text(by_css("#crumb"), "Entries"))
     end
 
@@ -70,7 +70,7 @@ defmodule TexttileWeb.E2E.LoginFlowTest do
       |> assert(contain_text(by_css("#login-nobody"), "No account here has a password yet"))
       |> fill(by_label("Email address"), "kb@example.org")
       |> fill(by_label("Password"), "let me in please")
-      |> click(by_role(:button, name: "Sign in"))
+      |> click(button("Sign in"))
       |> assert(contain_text(by_css("#login-error"), "do not match"))
     end
   end
@@ -79,9 +79,9 @@ defmodule TexttileWeb.E2E.LoginFlowTest do
     test "the link from the mail sets a new one and signs in", %{conn: conn, kb: user} do
       conn
       |> visit("/login")
-      |> click(by_role(:link, name: "Forgot your password?"))
+      |> click(link("Forgot your password?"))
       |> fill(by_label("Email address"), user.email)
-      |> click(by_role(:button, name: "Send the link"))
+      |> click(button("Send the link"))
       |> assert(contain_text(by_css("#forgot-sent"), "The mail is on its way"))
 
       assert_receive {:email, %Swoosh.Email{} = mail}, 2000
@@ -91,7 +91,7 @@ defmodule TexttileWeb.E2E.LoginFlowTest do
       |> visit(link)
       |> assert(contain_text(by_css("#link-who"), "belongs to the account kb@example.org"))
       |> fill(by_label("New password"), "a brand new password")
-      |> click(by_role(:button, name: "Set the password and sign in"))
+      |> click(button("Set the password and sign in"))
       |> assert(contain_text(by_css("#crumb"), "Entries"))
 
       assert {:ok, _} =
@@ -102,7 +102,7 @@ defmodule TexttileWeb.E2E.LoginFlowTest do
       conn
       |> visit("/forgot")
       |> fill(by_label("Email address"), "nobody@example.org")
-      |> click(by_role(:button, name: "Send the link"))
+      |> click(button("Send the link"))
       |> assert(contain_text(by_css("#forgot-sent"), "The mail is on its way"))
 
       refute_receive {:email, _}, 500
@@ -113,14 +113,14 @@ defmodule TexttileWeb.E2E.LoginFlowTest do
     test "wrong credentials leave a quiet line, right ones open the admin area", %{conn: conn} do
       conn
       |> visit("/admin")
-      |> assert_has(by_text("Admin sign-in"))
+      |> assert_has(heading("Admin sign-in", level: 1))
       |> fill(by_label("Email address"), "kb@example.org")
       |> fill(by_label("Password"), "wrong password!")
-      |> click(by_role(:button, name: "Sign in"))
+      |> click(button("Sign in"))
       |> assert(contain_text(by_css("#login-error"), "do not match"))
       |> fill(by_label("Password"), valid_password())
-      |> click(by_role(:button, name: "Sign in"))
-      |> assert(contain_text(by_css("h1.page-h"), "Entries"))
+      |> click(button("Sign in"))
+      |> assert_has(heading("Entries", level: 1))
     end
   end
 
@@ -144,7 +144,7 @@ defmodule TexttileWeb.E2E.LoginFlowTest do
       # the menu opens in the browser: wait for it, or the next click
       # races the script on a slow machine
       |> assert(contain_text(by_css("#navMenu"), "Your profile"))
-      |> click(by_role(:link, name: "Your profile"))
+      |> click(link("Your profile"))
       |> assert_has(by_css("#barMe[aria-current=page]"))
       |> assert(contain_text(by_css("#sessions"), "This browser"))
       |> refute_has(by_css("#sessions") |> filter(has_text: "Another browser"))

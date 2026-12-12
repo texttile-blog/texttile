@@ -62,12 +62,12 @@ defmodule TexttileWeb.E2E.GalleryDeliveryTest do
       assert result["current"] =~ "/renditions/1320/"
       assert result["large"] == []
     end)
-    |> click(by_role(:button, name: "Next tile"))
+    |> click(button("Next tile"))
     |> assert(contain_text(by_css("#lbCount"), "2 / 4"))
     |> assert_script(@fetched, fn result ->
       assert result["have"] == [true, true, true, true]
     end)
-    |> click(by_role(:button, name: "Close"))
+    |> click(button("Close"))
     |> refute_has(by_css("#lbRoot"))
   end
 
