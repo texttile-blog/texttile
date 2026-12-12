@@ -29,7 +29,9 @@ config :texttile, TexttileWeb.Endpoint,
 config :texttile, :sql_sandbox, Ecto.Adapters.SQL.Sandbox
 
 config :fluffy, endpoint: TexttileWeb.Endpoint, ecto_repos: [Texttile.Repo]
-config :fluffy, Fluffy.Sandbox, header: "user-agent"
+# LiveViews keep ordinary exit handling: with trap_exit the port exit of
+# System.cmd("df") in ImportLive and SettingsLive would reach handle_info.
+config :fluffy, Fluffy.Sandbox, header: "user-agent", trap_exit: false
 # The upload roof tests pick a file of 11 MB.
 config :fluffy, file_input_max_bytes: 20_000_000
 
