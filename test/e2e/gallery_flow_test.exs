@@ -341,16 +341,20 @@ defmodule TexttileWeb.E2E.GalleryFlowTest do
       })
       """
 
-      conn
-      |> sign_in()
-      |> open_editor(article.id)
-      |> run_script(long_line)
-      |> set_input_files(
-        by_label("Add pictures and videos to the gallery"),
-        jpg!("2024:05:01 12:00:00")
-      )
-      |> assert_has(by_css("#tileLocal .tile.uploading"))
-      |> assert_script(focus_then_look, &assert(&1 == "cancel"))
+      # A retry would restore focus and hide the failure.
+      focused_action =
+        conn
+        |> sign_in()
+        |> open_editor(article.id)
+        |> run_script(long_line)
+        |> set_input_files(
+          by_label("Add pictures and videos to the gallery"),
+          jpg!("2024:05:01 12:00:00")
+        )
+        |> assert_has(by_css("#tileLocal .tile.uploading"))
+        |> evaluate(focus_then_look)
+
+      assert focused_action == "cancel"
     end
 
     # The same pictures picked a second time fail as "already here".

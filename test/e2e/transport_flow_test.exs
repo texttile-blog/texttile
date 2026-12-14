@@ -111,7 +111,7 @@ defmodule TexttileWeb.E2E.TransportFlowTest do
       # LiveView says this much itself for a line that was there and
       # went. The mark below is the page's own, and it is the one that
       # covers a tab that was never live at all.
-      |> assert(contain_text(by_css("#stateOffline"), "Not saved"), timeout: 5_000)
+      |> assert_has(by_css("#stateOffline") |> filter(has_text: "Not saved"), timeout: 5_000)
       |> assert_has(by_css("html.phx-late"), timeout: 5_000)
       |> refute_has(by_css("#state"))
     end
@@ -165,7 +165,7 @@ defmodule TexttileWeb.E2E.TransportFlowTest do
       |> said_quiet()
       # nobody reloads and nobody clicks: the page takes the dead line
       # down and builds it again, and says so when it stands.
-      |> assert(contain_text(by_css("#state"), "Saved"), timeout: 10_000)
+      |> assert_has(by_css("#state") |> filter(has_text: ~r/Saved/), timeout: 10_000)
       |> refute_has(by_css("html.phx-late"))
       # the record names an answer, not a hopeful class: the new line
       # was asked and it replied.
@@ -196,7 +196,7 @@ defmodule TexttileWeb.E2E.TransportFlowTest do
       |> assert_script(@connected, &assert(&1 == true))
       |> press_sequentially(by_css(".ed-cm .cm-content"), " and after it went")
       |> said_quiet()
-      |> assert(contain_text(by_css("#state"), "Saved"), timeout: 10_000)
+      |> assert_has(by_css("#state") |> filter(has_text: ~r/Saved/), timeout: 10_000)
       |> assert(contain_text(by_css(".ed-cm"), "Before the line went and after it went"))
       # one more keystroke on the line that stands, and the words that
       # were written into the quiet are on the server too
@@ -249,7 +249,7 @@ defmodule TexttileWeb.E2E.TransportFlowTest do
       conn
       |> fill(by_label("Title", exact: true), "A tab that came back")
       |> assert(page_title(~r/A tab that came back/), timeout: 10_000)
-      |> assert(contain_text(by_css("#state"), "Saved"), timeout: 10_000)
+      |> assert_has(by_css("#state") |> filter(has_text: ~r/Saved/), timeout: 10_000)
     end
   end
 end

@@ -26,7 +26,7 @@ defmodule TexttileWeb.E2E.LoginFlowTest do
       |> assert(contain_text(by_css("#crumb"), "Entries"))
       |> assert_has(heading("Entries", level: 1))
       |> click(by_css("#wmBtn"))
-      |> assert(contain_text(by_css("#wmMe"), "KB"))
+      |> assert_has(by_css("#wmMe") |> filter(has_text: ~r/KB/))
     end
 
     # Nobody knows this password yet, and the name under the entries is
@@ -129,10 +129,11 @@ defmodule TexttileWeb.E2E.LoginFlowTest do
       conn
       |> sign_in()
       |> click(by_css("#wmBtn"))
+      |> assert_has(by_css("#navMenu"))
       |> assert(contain_text(by_css("#navMenu"), "New entry"))
       |> assert(contain_text(by_css("#navMenu"), "Here now"))
       |> assert(contain_text(by_css("#navMenu"), "No one else right now."))
-      |> assert(contain_text(by_css("#wmMe"), "kb"))
+      |> assert_has(by_css("#wmMe") |> filter(has_text: ~r/kb/))
     end
   end
 
@@ -143,7 +144,7 @@ defmodule TexttileWeb.E2E.LoginFlowTest do
       |> click(by_css("#wmBtn"))
       # the menu opens in the browser: wait for it, or the next click
       # races the script on a slow machine
-      |> assert(contain_text(by_css("#navMenu"), "Your profile"))
+      |> assert_has(by_css("#navMenu") |> filter(has_text: "Your profile"))
       |> click(link("Your profile"))
       |> assert_has(by_css("#barMe[aria-current=page]"))
       |> assert(contain_text(by_css("#sessions"), "This browser"))
@@ -151,7 +152,7 @@ defmodule TexttileWeb.E2E.LoginFlowTest do
       |> fill(by_label("Display name"), "Klaus")
       |> assert(contain_text(by_css("#barMe"), "Klaus"))
       |> click(by_css("#wmBtn"))
-      |> assert(contain_text(by_css("#wmMe"), "Klaus"))
+      |> assert_has(by_css("#wmMe") |> filter(has_text: ~r/Klaus/))
     end
   end
 end
