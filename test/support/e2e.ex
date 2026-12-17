@@ -193,11 +193,12 @@ defmodule TexttileWeb.E2E do
 
   @doc """
   Waits for a visible element that contains the expected text.
-  Fluffy's `contain_text` also matches hidden elements.
+  Read the rendered text so hidden children cannot satisfy the check.
   """
   def assert_visible_text(session, selector, expected, options \\ []) do
     locator = by_css(selector) |> filter(visible: true)
-    Fluffy.Assert.assert(session, Fluffy.Assert.contain_text(locator, expected), options)
+    check = Fluffy.Assert.contain_text(locator, expected, use_inner_text: true)
+    Fluffy.Assert.assert(session, check, options)
   end
 
   @doc """
