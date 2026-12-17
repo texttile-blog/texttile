@@ -29,13 +29,13 @@ defmodule TexttileWeb.E2E.GalleryFlowTest do
       conn
       |> sign_in()
       |> open_editor(article.id)
-      |> assert(contain_text(by_css("#tileCount"), "0 tiles"))
+      |> assert_visible_text("#tileCount", "0 tiles")
       |> set_input_files(
         by_label("Add pictures and videos to the gallery"),
         jpg!("2024:05:01 12:00:00")
       )
       |> assert_has(by_css("#tileServer [data-id]"))
-      |> assert(contain_text(by_css("#tileCount"), "1 tile"))
+      |> assert_visible_text("#tileCount", "1 tile")
 
       assert [%{filename: "e2e-" <> _}] = Gallery.list(article.id)
     end
@@ -56,11 +56,11 @@ defmodule TexttileWeb.E2E.GalleryFlowTest do
         |> set_input_files(by_label("Add pictures and videos to the gallery"), first)
         |> assert_has(by_css("#tileServer [data-id]"))
         |> set_input_files(by_label("Add pictures and videos to the gallery"), again)
-        |> assert(contain_text(by_css("#tileLocal .tile.failed"), "already here"))
+        |> assert_visible_text("#tileLocal .tile.failed", "already here")
 
       session
-      |> assert(contain_text(by_css("#tileNote"), "already in this entry"))
-      |> assert(contain_text(by_css("#tileCount"), "1 tile"))
+      |> assert_visible_text("#tileNote", "already in this entry")
+      |> assert_visible_text("#tileCount", "1 tile")
       |> refute_has(by_css("#tileLocal button") |> filter(has_text: "Retry"))
 
       assert [_only_one] = Gallery.list(article.id)
@@ -102,7 +102,7 @@ defmodule TexttileWeb.E2E.GalleryFlowTest do
       |> sign_in()
       |> open_editor(article.id)
       |> set_input_files(by_label("Add pictures and videos to the gallery"), huge)
-      |> assert(contain_text(by_css("#tileLocal .tile.failed"), "10 MB"))
+      |> assert_visible_text("#tileLocal .tile.failed", "10 MB")
       |> assert_has(by_css("#tileLocal button[data-act=remove]"))
       |> refute_has(by_css("#tileLocal button[data-act=retry]"))
 
@@ -151,13 +151,13 @@ defmodule TexttileWeb.E2E.GalleryFlowTest do
         by_label("Add pictures and videos to the gallery"),
         jpg!("2024:05:01 12:00:00")
       )
-      |> assert(contain_text(by_css("#tileLocal .tile.failed"), "upload failed"))
+      |> assert_visible_text("#tileLocal .tile.failed", "upload failed")
       |> assert_script(@kept_files, &assert(&1 == 1))
       |> open_editor(article.id)
-      |> assert(contain_text(by_css("#tileLocal .tile.failed"), "not uploaded"))
+      |> assert_visible_text("#tileLocal .tile.failed", "not uploaded")
       |> click(by_css("#tileLocal button[data-act=retry]") |> filter(has_text: "Retry"))
       |> assert_has(by_css("#tileServer [data-id]"))
-      |> assert(contain_text(by_css("#tileCount"), "1 tile"))
+      |> assert_visible_text("#tileCount", "1 tile")
       |> assert_script(@kept_files, &assert(&1 == 0))
       |> open_editor(article.id)
       |> assert_has(by_css("#tileServer [data-id]"))
@@ -191,7 +191,7 @@ defmodule TexttileWeb.E2E.GalleryFlowTest do
       |> assert_script(@kept_files, &assert(&1 == 2))
       |> open_editor(article.id)
       |> assert(count(by_css("#tileLocal .tile.failed") |> filter(has_text: "not uploaded"), 2))
-      |> assert(contain_text(by_css("#tileResume"), "2 uploads did not arrive"))
+      |> assert_visible_text("#tileResume", "2 uploads did not arrive")
       |> click(by_css("#tileResume button") |> filter(has_text: "Resume all"))
       |> assert(count(by_css("#tileServer [data-id]"), 2))
       |> refute_has(by_css("#tileLocal .tile"))
@@ -222,7 +222,7 @@ defmodule TexttileWeb.E2E.GalleryFlowTest do
       |> assert(count(by_css("#tileLocal .tile.failed"), 2))
       |> assert_script(@kept_files, &assert(&1 == 2))
       |> open_editor(article.id)
-      |> assert(contain_text(by_css("#tileResume"), "2 uploads did not arrive"))
+      |> assert_visible_text("#tileResume", "2 uploads did not arrive")
       |> click(by_css("#tileResume button") |> filter(has_text: "Remove all"))
       |> refute_has(by_css("#tileLocal .tile"))
       |> refute_has(by_css("#tileResume"))
@@ -262,11 +262,11 @@ defmodule TexttileWeb.E2E.GalleryFlowTest do
       |> open_editor(article.id)
       |> run_script(@broken_line)
       |> set_input_files(by_label("Add pictures and videos to the gallery"), photo)
-      |> assert(contain_text(by_css("#tileLocal .tile.failed"), "upload failed"))
+      |> assert_visible_text("#tileLocal .tile.failed", "upload failed")
       |> assert_script(@preview_size, &assert(&1 == [427, 320]))
       |> assert_script(@kept_files, &assert(&1 == 1))
       |> open_editor(article.id)
-      |> assert(contain_text(by_css("#tileLocal .tile.failed"), "not uploaded"))
+      |> assert_visible_text("#tileLocal .tile.failed", "not uploaded")
       |> assert_script(@preview_size, &assert(&1 == [427, 320]))
     end
 
@@ -378,7 +378,7 @@ defmodule TexttileWeb.E2E.GalleryFlowTest do
       |> assert(count(by_css("#tileLocal .tile.failed") |> filter(has_text: "already here"), 1))
       |> set_input_files(by_label("Add pictures and videos to the gallery"), again.())
       |> assert(count(by_css("#tileLocal .tile.failed") |> filter(has_text: "already here"), 2))
-      |> assert(contain_text(by_css("#tileResume"), "2 uploads did not arrive"))
+      |> assert_visible_text("#tileResume", "2 uploads did not arrive")
       |> refute_has(by_css("#tileResume button") |> filter(has_text: "Resume all"))
       |> click(by_css("#tileResume button") |> filter(has_text: "Remove all"))
       |> refute_has(by_css("#tileLocal .tile"))
@@ -398,7 +398,7 @@ defmodule TexttileWeb.E2E.GalleryFlowTest do
         by_label("Add pictures and videos to the gallery"),
         jpg!("2024:05:01 12:00:00")
       )
-      |> assert(contain_text(by_css("#tileLocal .tile.failed"), "upload failed"))
+      |> assert_visible_text("#tileLocal .tile.failed", "upload failed")
       |> click(by_css("#tileLocal button[data-act=remove]") |> filter(has_text: "Remove"))
       |> refute_has(by_css("#tileLocal .tile"))
       |> assert_script(@kept_files, &assert(&1 == 0))
@@ -417,7 +417,7 @@ defmodule TexttileWeb.E2E.GalleryFlowTest do
       conn
       |> sign_in()
       |> open_editor(article.id)
-      |> assert(contain_text(by_css("#tileCount"), "3 tiles"))
+      |> assert_visible_text("#tileCount", "3 tiles")
       |> drag_to(by_css("#tile-#{c.id}"), by_css("#tile-#{a.id}"))
 
       eventually(fn ->
@@ -425,7 +425,7 @@ defmodule TexttileWeb.E2E.GalleryFlowTest do
       end)
 
       # the numbers followed the drop
-      conn |> assert(contain_text(by_css("#tile-#{c.id} .n"), "01"))
+      conn |> assert_visible_text("#tile-#{c.id} .n", "01")
     end
   end
 
@@ -438,9 +438,9 @@ defmodule TexttileWeb.E2E.GalleryFlowTest do
       |> sign_in()
       |> open_editor(article.id)
       |> click(by_css("#tile-#{a.id}"))
-      |> assert(contain_text(by_css("#lbName"), "pier.jpg"))
-      |> assert(contain_text(by_css("#lbPixels"), "40 × 20 px"))
-      |> assert(contain_text(by_css("#lbWeight"), " KB"))
+      |> assert_visible_text("#lbName", "pier.jpg")
+      |> assert_visible_text("#lbPixels", "40 × 20 px")
+      |> assert_visible_text("#lbWeight", " KB")
     end
 
     test "the lightbox picks the preview image and lets it go again", %{conn: conn, kb: kb} do
@@ -477,7 +477,7 @@ defmodule TexttileWeb.E2E.GalleryFlowTest do
       # stays with the server and does not unstick
       conn
       |> click(button("Previous tile"))
-      |> assert(contain_text(by_css("#lbName"), "pier.jpg"))
+      |> assert_visible_text("#lbName", "pier.jpg")
       |> assert(checked(by_css("#lbPreview")))
       |> click(by_label("Preview image", exact: true))
       |> assert(checked(by_css("#lbPreview")))
@@ -524,7 +524,7 @@ defmodule TexttileWeb.E2E.GalleryFlowTest do
       |> click(by_css("#tile-#{a.id}"))
       |> fill(by_label("Description"), "The pier.")
       |> click(button("Next tile"))
-      |> assert(contain_text(by_css("#lbName"), "gull.jpg"))
+      |> assert_visible_text("#lbName", "gull.jpg")
       |> assert(value(by_css("#lbDescription"), ""))
 
       eventually(fn -> Gallery.get!(article.id, a.id).description == "The pier." end)
@@ -540,7 +540,7 @@ defmodule TexttileWeb.E2E.GalleryFlowTest do
       |> open_page(Texttile.Articles.public_path(article))
       |> assert_has(by_css("#gal img[alt='The pier in the morning.']"))
       |> click(by_css("#gal a"))
-      |> assert(contain_text(by_css("#lbCap"), "The pier in the morning."))
+      |> assert_visible_text("#lbCap", "The pier in the morning.")
     end
 
     test "opens on a tap, navigates, edits, and survives background changes",
@@ -553,21 +553,21 @@ defmodule TexttileWeb.E2E.GalleryFlowTest do
         conn
         |> sign_in()
         |> open_editor(article.id)
-        |> assert(contain_text(by_css("#tileCount"), "2 tiles"))
+        |> assert_visible_text("#tileCount", "2 tiles")
         |> click(by_css("#tileServer [data-id='#{a.id}']"))
         |> assert_has(by_css("#lbRoot"))
-        |> assert(contain_text(by_css("#lbName"), "pier.jpg"))
-        |> assert(contain_text(by_css("#lbCount"), "1 / 2"))
+        |> assert_visible_text("#lbName", "pier.jpg")
+        |> assert_visible_text("#lbCount", "1 / 2")
         |> press(by_css("#lbRoot"), "ArrowRight")
-        |> assert(contain_text(by_css("#lbName"), "gull.jpg"))
+        |> assert_visible_text("#lbName", "gull.jpg")
 
       # a picture added elsewhere: the count moves, the lightbox stays
       seed!(article, "fog.jpg", "2024:05:01 14:00:00")
 
       conn
-      |> assert(contain_text(by_css("#tileCount"), "3 tiles"))
+      |> assert_visible_text("#tileCount", "3 tiles")
       |> assert_has(by_css("#lbRoot"))
-      |> assert(contain_text(by_css("#lbName"), "gull.jpg"))
+      |> assert_visible_text("#lbName", "gull.jpg")
 
       # the date picker resorts the gallery at once
       conn = fill(conn, by_label("Date", exact: true), "2024-05-01T15:00")
@@ -594,11 +594,11 @@ defmodule TexttileWeb.E2E.GalleryFlowTest do
       |> click(by_css("#tileServer [data-id='#{a.id}']"))
       |> assert_has(by_css("#lbRoot"))
       |> click(by_css("#lbDelete"))
-      |> assert(contain_text(by_css("#undoBar"), "pier.jpg"))
-      |> assert(contain_text(by_css("#tileCount"), "1 tile"))
-      |> assert(contain_text(by_css("#lbName"), "gull.jpg"))
+      |> assert_visible_text("#undoBar", "pier.jpg")
+      |> assert_visible_text("#tileCount", "1 tile")
+      |> assert_visible_text("#lbName", "gull.jpg")
       |> click(button("Undo"))
-      |> assert(contain_text(by_css("#tileCount"), "2 tiles"))
+      |> assert_visible_text("#tileCount", "2 tiles")
       |> assert_has(by_css("#tileServer [data-id='#{a.id}']"))
 
       assert Enum.map(Gallery.list(article.id), & &1.filename) == ["pier.jpg", "gull.jpg"]

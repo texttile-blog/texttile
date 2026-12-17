@@ -29,11 +29,11 @@ defmodule TexttileWeb.E2E.BackupFlowTest do
       |> sign_in()
       |> open_backup_settings()
       |> assert_has(by_css("#backupSection") |> filter(has_text: "Backup"))
-      |> assert(contain_text(by_css("#setBackupNote"), "/backup is closed"))
+      |> assert_visible_text("#setBackupNote", "/backup is closed")
       # the token and the rest wait behind the switch
       |> refute_has(by_css("#backupLastAccess"))
       |> check(by_label("Enable backup downloads"))
-      |> assert(contain_text(by_css("#backupLastAccess"), "Nothing has been fetched yet"))
+      |> assert_visible_text("#backupLastAccess", "Nothing has been fetched yet")
       |> uncheck(by_label("Enable backup downloads"))
       |> refute_has(by_css("#backupLastAccess"))
 
@@ -48,7 +48,7 @@ defmodule TexttileWeb.E2E.BackupFlowTest do
         |> open_backup_settings()
         |> check(by_label("Enable backup downloads"))
         # the toast is the save answering
-        |> assert(contain_text(by_css("#toast"), "Saved"))
+        |> assert_visible_text("#toast", "Saved")
         |> click(by_css("#makeBackupToken"))
         |> assert_has(by_css("#backupToken"))
 
@@ -68,10 +68,10 @@ defmodule TexttileWeb.E2E.BackupFlowTest do
       # And the screen then says the backups run.
       session
       |> open_backup_settings()
-      |> assert(contain_text(by_css("#backupLastAccess"), "127.0.0.1"))
+      |> assert_visible_text("#backupLastAccess", "127.0.0.1")
       # The word itself is gone from the screen: it is kept as a hash.
       |> refute_has(by_css("#backupToken"))
-      |> assert(contain_text(by_css("#backupTokenState"), "A token is in service"))
+      |> assert_visible_text("#backupTokenState", "A token is in service")
     end
 
     # The word is shown once and has to reach a configuration file
@@ -94,7 +94,7 @@ defmodule TexttileWeb.E2E.BackupFlowTest do
       |> focus(by_css("#backupToken"))
       |> assert_script(@token_selected, &assert(&1 == true))
       |> click(by_css("#copyBackupToken"))
-      |> assert(contain_text(by_css("#copyBackupToken"), "Copied"))
+      |> assert_visible_text("#copyBackupToken", "Copied")
     end
 
     # A page with no clipboard object at all, which is what a browser
@@ -125,7 +125,7 @@ defmodule TexttileWeb.E2E.BackupFlowTest do
 
       session
       |> click(by_css("#copyBackupToken"))
-      |> assert(contain_text(by_css("#copyBackupToken"), "Copied"))
+      |> assert_visible_text("#copyBackupToken", "Copied")
       |> click(by_css("#setting-backup_allowed_ips"))
       |> press(by_css("#setting-backup_allowed_ips"), "ControlOrMeta+v")
       |> assert(value(by_css("#setting-backup_allowed_ips"), token))
@@ -156,11 +156,11 @@ defmodule TexttileWeb.E2E.BackupFlowTest do
       |> click(by_css("#makeBackupToken"))
       |> assert_has(by_css("#backupToken"))
       |> uncheck(by_label("Enable backup downloads"))
-      |> assert(contain_text(by_css("#setBackupNote"), "/backup is closed"))
+      |> assert_visible_text("#setBackupNote", "/backup is closed")
       |> check(by_label("Enable backup downloads"))
-      |> assert(contain_text(by_css("#setBackupNote"), "may fetch"))
+      |> assert_visible_text("#setBackupNote", "may fetch")
       |> click(by_css("#copyBackupToken"))
-      |> assert(contain_text(by_css("#copyBackupToken"), "Copied"))
+      |> assert_visible_text("#copyBackupToken", "Copied")
       |> assert_script(@writes, &assert(&1 == 1))
     end
 
@@ -178,7 +178,7 @@ defmodule TexttileWeb.E2E.BackupFlowTest do
       session =
         session
         |> click(by_css("#replaceBackupToken"))
-        |> assert(contain_text(by_css("#dlgH"), "Replace the backup token?"))
+        |> assert_visible_text("#dlgH", "Replace the backup token?")
         |> click(by_css("#dialog-ok"))
         |> assert_has(by_css("#backupToken"))
 
@@ -202,10 +202,10 @@ defmodule TexttileWeb.E2E.BackupFlowTest do
 
       session
       |> click(by_css("#replaceBackupToken"))
-      |> assert(contain_text(by_css("#dlgH"), "Replace the backup token?"))
+      |> assert_visible_text("#dlgH", "Replace the backup token?")
       |> click(by_css("#dialog-cancel"))
       |> refute_has(by_css("#dlgH"))
-      |> assert(contain_text(by_css("#backupTokenState"), "A token is in service"))
+      |> assert_visible_text("#backupTokenState", "A token is in service")
 
       assert {:ok, %{status: 200}} = fetch("/backup/manifest", token)
     end

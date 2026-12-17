@@ -14,7 +14,7 @@ defmodule TexttileWeb.E2E.PublicSiteFlowTest do
       |> assert_has(link("Harbor mornings"))
       |> click(link("Harbor mornings"))
       |> assert_has(heading("Harbor mornings", level: 1))
-      |> assert(contain_text(by_css(".prose"), "Fog over the pier."))
+      |> assert_visible_text(".prose", "Fog over the pier.")
     end
 
     test "/ jumps into the search and Enter filters the list", %{conn: conn} do
@@ -85,9 +85,7 @@ defmodule TexttileWeb.E2E.PublicSiteFlowTest do
       |> open_page("/blog?q=harbor")
       |> refute_has(link("Desert nights"))
       |> select_option(by_label("Year"), %{label: "2023 (1)"})
-      |> assert(contain_text(by_css("#narrowed"), "Entries matching “harbor” from 2023."),
-        timeout: 5_000
-      )
+      |> assert_visible_text("#narrowed", "Entries matching “harbor” from 2023.", timeout: 5_000)
       |> assert_has(link("Harbor nights"))
       |> refute_has(link("Harbor mornings"))
       |> assert_has(by_css("#q[value='harbor']"))
@@ -102,7 +100,7 @@ defmodule TexttileWeb.E2E.PublicSiteFlowTest do
       |> open_page("/blog?y=2025&m=5")
       |> refute_has(link("June 2024"))
       |> select_option(by_label("Year"), %{label: "2024 (2)"})
-      |> assert(contain_text(by_css("#narrowed"), "Entries from 2024."), timeout: 5_000)
+      |> assert_visible_text("#narrowed", "Entries from 2024.", timeout: 5_000)
       |> assert_has(link("June 2024"))
     end
   end
@@ -205,11 +203,11 @@ defmodule TexttileWeb.E2E.PublicSiteFlowTest do
       conn
       |> open_page(Articles.public_path(article))
       |> click(by_css("#tile-#{first.id}"))
-      |> assert(contain_text(by_css("#lbCount"), "1 / 2"))
-      |> assert(contain_text(by_css("#lbCap"), "The pier at sunrise."))
+      |> assert_visible_text("#lbCount", "1 / 2")
+      |> assert_visible_text("#lbCap", "The pier at sunrise.")
       |> press(by_css("body"), "ArrowRight")
-      |> assert(contain_text(by_css("#lbCount"), "2 / 2"))
-      |> assert(contain_text(by_css("#lbCap"), "Still water in the lagoon."))
+      |> assert_visible_text("#lbCount", "2 / 2")
+      |> assert_visible_text("#lbCap", "Still water in the lagoon.")
       |> press(by_css("body"), "Escape")
       |> refute_has(by_css("#lbCount") |> filter(has_text: "2 / 2"))
     end
@@ -224,7 +222,7 @@ defmodule TexttileWeb.E2E.PublicSiteFlowTest do
         conn
         |> open_page(Articles.public_path(article))
         |> click(by_css("#tile-#{first.id}"))
-        |> assert(contain_text(by_css("#lbCount"), "1 / 1"))
+        |> assert_visible_text("#lbCount", "1 / 1")
 
       for _step <- 1..6, do: press(session, by_css("body"), "Tab")
 
@@ -242,8 +240,8 @@ defmodule TexttileWeb.E2E.PublicSiteFlowTest do
       conn
       |> open_page(Articles.public_path(article))
       |> click(by_css("#body a.bodypic"))
-      |> assert(contain_text(by_css("#lbCount"), "1 / 1"))
-      |> assert(contain_text(by_css("#lbCap"), "the pier"))
+      |> assert_visible_text("#lbCount", "1 / 1")
+      |> assert_visible_text("#lbCap", "the pier")
       |> press(by_css("body"), "Escape")
       |> refute_has(by_css("#lbCount") |> filter(has_text: "1 / 1"))
     end
@@ -259,13 +257,13 @@ defmodule TexttileWeb.E2E.PublicSiteFlowTest do
       conn
       |> open_page(Articles.public_path(article))
       |> click(by_css("#tile-#{first.id}"))
-      |> assert(contain_text(by_css("#lbCount"), "1 / 2"))
+      |> assert_visible_text("#lbCount", "1 / 2")
       # the picture (20 by 10 pixels, in the middle of its box) stays
       |> click(by_css("#lbArt img"), position: %{x: 5, y: 5})
-      |> assert(contain_text(by_css("#lbCount"), "1 / 2"))
+      |> assert_visible_text("#lbCount", "1 / 2")
       # the arrow walks, as before
       |> click(by_css("#lbNext"))
-      |> assert(contain_text(by_css("#lbCount"), "2 / 2"))
+      |> assert_visible_text("#lbCount", "2 / 2")
       # the corner of the box, far from the picture, is the dark
       |> click(by_css("#lbArt"), position: %{x: 4, y: 4})
       |> refute_has(by_css("#lbCount") |> filter(has_text: "2 / 2"))
@@ -284,13 +282,13 @@ defmodule TexttileWeb.E2E.PublicSiteFlowTest do
       conn
       |> open_page(Articles.public_path(article))
       |> click(by_css("#tile-#{first.id}"))
-      |> assert(contain_text(by_css("#lbCount"), "1 / 4"))
+      |> assert_visible_text("#lbCount", "1 / 4")
       |> assert_script(@fetched, fn have ->
         assert have == [true, true, true, false]
       end)
       # a page forward moves the window: now the fourth is wanted too
       |> press(by_css("body"), "ArrowRight")
-      |> assert(contain_text(by_css("#lbCount"), "2 / 4"))
+      |> assert_visible_text("#lbCount", "2 / 4")
       |> assert_script(@fetched, fn have ->
         assert have == [true, true, true, true]
       end)
@@ -313,7 +311,7 @@ defmodule TexttileWeb.E2E.PublicSiteFlowTest do
       conn
       |> open_page(Articles.public_path(article))
       |> click(by_css("#tile-#{first.id}"))
-      |> assert(contain_text(by_css("#lbCount"), "1 / 1"))
+      |> assert_visible_text("#lbCount", "1 / 1")
       |> assert_script(@chosen, &assert(&1 =~ "/renditions/1320/"))
     end
 
@@ -325,7 +323,7 @@ defmodule TexttileWeb.E2E.PublicSiteFlowTest do
       conn
       |> open_page(Articles.public_path(article))
       |> click(by_css("#tile-#{first.id}"))
-      |> assert(contain_text(by_css("#lbCount"), "1 / 1"))
+      |> assert_visible_text("#lbCount", "1 / 1")
       |> assert_script(@chosen, &assert(&1 =~ "/renditions/max/"))
     end
   end
@@ -352,7 +350,7 @@ defmodule TexttileWeb.E2E.PublicSiteFlowTest do
       |> assert_has(link("Text 3"))
       |> click(link("Text 2"))
       |> assert_has(heading("Text 2", level: 1))
-      |> assert(contain_text(by_css("#prev-post"), "Text 1"))
+      |> assert_visible_text("#prev-post", "Text 1")
       |> click(by_css("#next-post"))
       |> assert_has(heading("Text 3", level: 1))
       |> refute_has(by_css("#next-post"))
@@ -391,7 +389,7 @@ defmodule TexttileWeb.E2E.PublicSiteFlowTest do
 
       conn
       |> open_page(Articles.public_path(article))
-      |> assert(contain_text(by_css("#comments"), "Post a comment"))
+      |> assert_visible_text("#comments", "Post a comment")
       |> assert_script(@subscribe_row, &assert(&1 <= 1))
       |> assert_script(@comment_box, &assert(&1 >= 2.5))
     end
@@ -416,7 +414,7 @@ defmodule TexttileWeb.E2E.PublicSiteFlowTest do
 
       conn
       |> open_page("/")
-      |> assert(contain_text(by_css(".site-name"), "The blog of Klaus and Julia Breyer"))
+      |> assert_visible_text(".site-name", "The blog of Klaus and Julia Breyer")
       |> assert_script(@bar_fits, &assert(&1 <= 1))
     end
   end

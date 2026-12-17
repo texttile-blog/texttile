@@ -11,13 +11,13 @@ defmodule TexttileWeb.E2E.SettingsFlowTest do
         |> click(by_css("#wmBtn"))
         # the menu opens in the browser: wait for it, or the next click
         # races the script on a slow machine
-        |> assert(contain_text(by_css("#navMenu"), "Settings"))
+        |> assert_visible_text("#navMenu", "Settings")
         |> click(by_css("#navMenu a") |> filter(has_text: "Settings"))
-        |> assert(contain_text(by_css("#crumb"), "Settings"))
-        |> assert(contain_text(by_css("#savedSettings"), "Autosaved"))
+        |> assert_visible_text("#crumb", "Settings")
+        |> assert_visible_text("#savedSettings", "Autosaved")
         |> fill(by_label("Site title"), "Two of us")
         # the toast is the save answering
-        |> assert(contain_text(by_css("#toast"), "Saved"))
+        |> assert_visible_text("#toast", "Saved")
 
       assert Settings.get(:site_title) == "Two of us"
 
@@ -31,9 +31,9 @@ defmodule TexttileWeb.E2E.SettingsFlowTest do
       conn
       |> sign_in()
       |> press(by_css("body"), "9")
-      |> assert(contain_text(by_css("#crumb"), "Settings"))
+      |> assert_visible_text("#crumb", "Settings")
       |> press(by_css("#setting-site_title"), "2")
-      |> assert(contain_text(by_css("#crumb"), "Settings"))
+      |> assert_visible_text("#crumb", "Settings")
     end
 
     test "an uploaded logo replaces the default mark", %{conn: conn} do
@@ -47,11 +47,11 @@ defmodule TexttileWeb.E2E.SettingsFlowTest do
       conn
       |> sign_in()
       |> open("/admin/settings")
-      |> assert(contain_text(by_css("#name-logo"), "Default: the Texttile mark"))
+      |> assert_visible_text("#name-logo", "Default: the Texttile mark")
       |> set_input_files(by_css("#logo-form input[type=file]"), path)
-      |> assert(contain_text(by_css("#name-logo"), "e2e-logo.svg"))
+      |> assert_visible_text("#name-logo", "e2e-logo.svg")
       |> click(by_css("#reset-logo"))
-      |> assert(contain_text(by_css("#name-logo"), "Default: the Texttile mark"))
+      |> assert_visible_text("#name-logo", "Default: the Texttile mark")
     end
   end
 
@@ -66,8 +66,8 @@ defmodule TexttileWeb.E2E.SettingsFlowTest do
       |> refute_has(by_css("#usersList") |> filter(has_text: "julia@example.org"))
       |> fill(by_css("#invite-email"), "julia@example.org")
       |> click(by_css("#invite-send"))
-      |> assert(contain_text(by_css("#inviteState"), "on its way to julia@example.org"))
-      |> assert(contain_text(by_css("#usersList"), "waiting for its first password"))
+      |> assert_visible_text("#inviteState", "on its way to julia@example.org")
+      |> assert_visible_text("#usersList", "waiting for its first password")
 
       # the link is the one that went out, not one the test made up
       assert_receive {:email, %Swoosh.Email{} = mail}, 2000
@@ -81,12 +81,12 @@ defmodule TexttileWeb.E2E.SettingsFlowTest do
       |> fill(by_label("Email address"), "julia@example.org")
       |> fill(by_label("Password"), "not her password")
       |> click(button("Sign in"))
-      |> assert(contain_text(by_css("#login-error"), "do not match"))
+      |> assert_visible_text("#login-error", "do not match")
 
       # she opens the link and chooses a password
       conn
       |> visit(link)
-      |> assert(contain_text(by_css("#link-who"), "opens the admin account of"))
+      |> assert_visible_text("#link-who", "opens the admin account of")
       |> fill(by_label("Your password"), "julias own password")
       |> fill(by_label("Repeat the password"), "julias own password")
       |> fill(by_label("Display name"), "Julia")
@@ -100,7 +100,7 @@ defmodule TexttileWeb.E2E.SettingsFlowTest do
 
       conn
       |> open("/admin/settings")
-      |> assert(contain_text(by_css("#user-#{julia.id}"), "you"))
+      |> assert_visible_text("#user-#{julia.id}", "you")
       |> refute_has(by_css("#delete-user-#{julia.id}"))
       |> click(by_css("#delete-user-#{kb.id}"))
       |> assert_has(heading("Delete the account of kb?"))

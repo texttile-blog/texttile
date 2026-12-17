@@ -16,7 +16,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       )
       # the live preview: the heading line is styled, the caret's line
       # stays raw, and the finished bold line hides its asterisks
-      |> assert(contain_text(by_css(".cm-mdh2"), "The doors"))
+      |> assert_visible_text(".cm-mdh2", "The doors")
 
       article =
         eventually(fn ->
@@ -34,7 +34,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       conn
       |> open_editor(article.id)
       |> assert(value(by_label("Title", exact: true), "Fourteen doors"))
-      |> assert(contain_text(by_css(".ed-cm"), "The doors"))
+      |> assert_visible_text(".ed-cm", "The doors")
     end
 
     test "the formatting bar writes markdown through the same commands", %{conn: conn} do
@@ -68,7 +68,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
         |> press(by_css("#edSlug"), "ControlOrMeta+a")
         |> press(by_css("#edSlug"), "Backspace")
         |> click(by_css("#slugSet"))
-        |> assert(contain_text(by_css("#dialog"), "no address of its own"))
+        |> assert_visible_text("#dialog", "no address of its own")
         |> click(by_css("#dialog-ok"))
 
       eventually(fn -> Articles.get_article!(article.id).slug == nil end)
@@ -90,7 +90,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
         |> click(button("New entry"))
         |> fill(by_label("Title", exact: true), "Going live")
         |> click(by_css("#stateBtn .main") |> filter(has_text: "Publish"))
-        |> assert(contain_text(by_css("#stateWord"), "Live"))
+        |> assert_visible_text("#stateWord", "Live")
         |> assert_has(by_css("#openEntryLink"))
 
       assert [%{status: "published", slug: "going-live"}] = Articles.list_articles()
@@ -98,7 +98,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       conn
       |> click(by_css("#stateChev"))
       |> click(button("Unpublish"))
-      |> assert(contain_text(by_css("#stateWord"), "Draft"))
+      |> assert_visible_text("#stateWord", "Draft")
 
       assert [%{status: "draft"}] = Articles.list_articles()
     end
@@ -114,7 +114,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
         # door is still there: it opens the same page by id, from the
         # one menu the bar carries
         |> click(by_css("#stateChev"))
-        |> assert(contain_text(by_css("a#viewRow[href^='/preview/']"), "Open the entry"))
+        |> assert_visible_text("a#viewRow[href^='/preview/']", "Open the entry")
         |> click(by_css("#stateChev"))
         |> fill(by_label("Title", exact: true), "Going live")
         |> click(by_css("#stateBtn .main") |> filter(has_text: "Publish"))
@@ -125,7 +125,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
           "#{String.pad_leading("#{today.day}", 2, "0")}/going-live"
 
       conn
-      |> assert(contain_text(by_css("#stateBtn a#stateMain[href='#{address}']"), "View"))
+      |> assert_visible_text("#stateBtn a#stateMain[href='#{address}']", "View")
       |> visit(address)
       |> assert_has(heading("Going live", level: 1))
 
@@ -161,7 +161,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       |> click(button("New entry"))
       |> assert_has(by_css(".mdbar"))
       |> click(by_css("#wmBtn"))
-      |> assert(contain_text(by_css("#navMenu"), "View site"))
+      |> assert_visible_text("#navMenu", "View site")
       |> assert_script(@stacking, &assert(&1 == "menu"))
     end
 
@@ -173,22 +173,20 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       |> sign_in()
       |> click(button("New entry"))
       |> click(by_css("#stateChev"))
-      |> assert(contain_text(by_css("#stateMenu"), "Save version"))
+      |> assert_visible_text("#stateMenu", "Save version")
       |> click(by_css("#stateChev"))
       |> refute_has(by_css("#stateMenu"))
       |> click(by_css("#stateChev"))
-      |> assert(contain_text(by_css("#stateMenu"), "Save version"))
+      |> assert_visible_text("#stateMenu", "Save version")
     end
 
     test "the site opens beside the admin area, in its own tab", %{conn: conn} do
       conn
       |> sign_in()
       |> click(by_css("#wmBtn"))
-      |> assert(
-        contain_text(
-          by_css(~s(#navMenu a[href="/"][target="_blank"][rel="noopener"])),
-          "View site"
-        )
+      |> assert_visible_text(
+        ~s(#navMenu a[href="/"][target="_blank"][rel="noopener"]),
+        "View site"
       )
     end
   end
@@ -303,10 +301,10 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
         |> fill(by_label("Title", exact: true), "Versioned")
         |> press_sequentially(by_css(".ed-cm .cm-content"), "First words.")
         # the toast is the save itself answering
-        |> assert(contain_text(by_css("#toast"), "Saved"))
+        |> assert_visible_text("#toast", "Saved")
         |> click(by_css("#stateChev"))
         |> click(by_css("#saveVersionRow"))
-        |> assert(contain_text(by_css("#stateLine"), "Version saved"))
+        |> assert_visible_text("#stateLine", "Version saved")
 
       conn =
         conn
@@ -325,7 +323,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
         by_css("#versionsList > div:nth-of-type(2) button")
         |> filter(has_text: "Restore this version")
       )
-      |> assert(contain_text(by_css("#toast"), "restored"))
+      |> assert_visible_text("#toast", "restored")
 
       assert [article] = Articles.list_articles()
       assert article.body == "First words."
@@ -348,7 +346,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
         |> open_editor(article.id)
         |> assert(text(by_css("#edAuthor option:checked"), "kb"))
         |> select_option(by_label("Author"), %{label: "Anna Berger"})
-        |> assert(contain_text(by_css("#state"), "Saved"))
+        |> assert_has(by_css("#state") |> by_text("Saved", exact: true))
 
       moved =
         eventually(fn ->
@@ -360,9 +358,9 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       # the move is the entry's own story, and the reader gets the name
       conn
       |> click(by_css(".tab") |> filter(has_text: "Log"))
-      |> assert(contain_text(by_css("#logList"), "named Anna Berger as the author"))
+      |> assert_visible_text("#logList", "named Anna Berger as the author")
       |> open_page(Articles.public_path(article))
-      |> assert(contain_text(by_css("#by"), "Anna Berger"))
+      |> assert_visible_text("#by", "Anna Berger")
     end
   end
 
@@ -374,8 +372,8 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       |> fill(by_label("Title", exact: true), "Logged")
       |> click(by_css("#stateBtn .main") |> filter(has_text: "Publish"))
       |> click(by_css(".tab") |> filter(has_text: "Log"))
-      |> assert(contain_text(by_css("#logList"), "published the entry"))
-      |> assert(contain_text(by_css("#logList"), "started the entry"))
+      |> assert_visible_text("#logList", "published the entry")
+      |> assert_visible_text("#logList", "started the entry")
     end
   end
 
@@ -570,7 +568,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       # surface and the picker's listener come up in the same step.
       |> assert_has(by_css(".ed-cm .cm-content"))
       |> set_input_files(by_label("Put pictures and videos in the text"), huge)
-      |> assert(contain_text(by_css("#toast"), "over the 10 MB roof"))
+      |> assert_visible_text("#toast", "over the 10 MB roof")
       |> refute_has(by_css(".cm-content") |> filter(has_text: "Uploading"))
     end
 
@@ -600,14 +598,14 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       }
       """)
       |> set_input_files(by_label("Put pictures and videos in the text"), picture.(40))
-      |> assert(contain_text(by_css("#inlineCount"), "1 failed"))
+      |> assert_visible_text("#inlineCount", "1 failed")
       |> refute_has(by_css("#inlineResume"))
       |> set_input_files(by_label("Put pictures and videos in the text"), picture.(41))
-      |> assert(contain_text(by_css("#inlineCount"), "2 failed"))
+      |> assert_visible_text("#inlineCount", "2 failed")
       |> run_script("() => { XMLHttpRequest.prototype.send = window.realSend; return true }")
-      |> assert(contain_text(by_css("#inlineResume"), "2 uploads did not arrive"))
+      |> assert_visible_text("#inlineResume", "2 uploads did not arrive")
       |> click(by_css("#inlineResume button") |> filter(has_text: "Resume all"))
-      |> assert(contain_text(by_css("#inlineCount"), "2 files"))
+      |> assert_visible_text("#inlineCount", "2 files")
       |> refute_has(by_css("#inlineCount") |> filter(has_text: "failed"))
       |> refute_has(by_css("#inlineResume"))
     end
@@ -635,9 +633,9 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       }
       """)
       |> set_input_files(by_label("Put pictures and videos in the text"), picture.(40))
-      |> assert(contain_text(by_css("#inlineCount"), "1 failed"))
+      |> assert_visible_text("#inlineCount", "1 failed")
       |> set_input_files(by_label("Put pictures and videos in the text"), picture.(41))
-      |> assert(contain_text(by_css("#inlineCount"), "2 failed"))
+      |> assert_visible_text("#inlineCount", "2 failed")
       |> click(by_css("#inlineResume button") |> filter(has_text: "Remove all"))
       |> refute_has(by_css("#inlineResume"))
       |> refute_has(by_css("#inlineImgs [data-img-action=retry]"))
@@ -700,7 +698,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       conn
       |> sign_in()
       |> open_editor(id)
-      |> assert(contain_text(by_css("#inlineCount"), "2"))
+      |> assert_visible_text("#inlineCount", "2")
       |> assert_script(@inline_columns, fn [names, raws] ->
         assert length(names) == 2
         assert length(raws) == 2
@@ -735,7 +733,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       conn
       |> sign_in()
       |> open_editor(id)
-      |> assert(contain_text(by_css("#inlineImgs"), "pier.jpg"))
+      |> assert_visible_text("#inlineImgs", "pier.jpg")
       |> assert_script(@stopped_actions, fn [width, left, right, screen] ->
         assert width > 100
         assert left >= 0
@@ -749,7 +747,7 @@ defmodule TexttileWeb.E2E.EditorFlowTest do
       conn
       |> sign_in()
       |> open_editor(article.id)
-      |> assert(contain_text(by_css("#copyShare"), "Copy link"))
+      |> assert_visible_text("#copyShare", "Copy link")
       |> assert_script("() => document.querySelector('#shareLines')?.value || ''", fn value ->
         assert value =~ "Handed on"
         assert value =~ Articles.public_path(article)

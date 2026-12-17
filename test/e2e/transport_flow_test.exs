@@ -197,7 +197,7 @@ defmodule TexttileWeb.E2E.TransportFlowTest do
       |> press_sequentially(by_css(".ed-cm .cm-content"), " and after it went")
       |> said_quiet()
       |> assert_has(by_css("#state") |> by_text("Saved", exact: true), timeout: 10_000)
-      |> assert(contain_text(by_css(".ed-cm"), "Before the line went and after it went"))
+      |> assert_visible_text(".ed-cm", "Before the line went and after it went")
       # one more keystroke on the line that stands, and the words that
       # were written into the quiet are on the server too
       |> press_sequentially(by_css(".ed-cm .cm-content"), ".")

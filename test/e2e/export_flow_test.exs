@@ -31,7 +31,7 @@ defmodule TexttileWeb.E2E.ExportFlowTest do
       |> sign_in()
       |> open_editor(article.id)
       |> click(by_css("#stateChev"))
-      |> assert(contain_text(by_css("#exportRow"), "Export as a zip"))
+      |> assert_visible_text("#exportRow", "Export as a zip")
 
     address = "/admin/texts/#{article.id}/export"
 

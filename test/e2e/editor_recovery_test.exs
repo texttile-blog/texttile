@@ -50,7 +50,7 @@ defmodule TexttileWeb.E2E.EditorRecoveryTest do
     conn =
       conn
       |> assert_has(by_css("#edSlug[value='doors']"))
-      |> assert(contain_text(by_css("#stateWord"), "Live"))
+      |> assert_visible_text("#stateWord", "Live")
 
     # A deliberate edit on the restored connection still saves normally.
     conn

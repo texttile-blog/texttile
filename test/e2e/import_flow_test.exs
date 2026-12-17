@@ -14,21 +14,21 @@ defmodule TexttileWeb.E2E.ImportFlowTest do
     |> click(by_css("#wmBtn"))
     # the menu opens in the browser: wait for it, or the next click
     # races the script on a slow machine
-    |> assert(contain_text(by_css("#navMenu"), "Settings"))
+    |> assert_visible_text("#navMenu", "Settings")
     |> click(by_css("#navMenu a") |> filter(has_text: "Settings"))
     |> click(by_css("#installationPanel > summary"))
     |> click(by_css("#open-import"))
     |> assert_has(heading("Import", level: 1))
     |> set_input_files(by_css("#import-upload input[type=file]"), zip)
-    |> assert(contain_text(by_css("#import-report"), "The report"))
-    |> assert(contain_text(by_css("#bundle-beach"), "will import"))
-    |> assert(contain_text(by_css("#bundle-beach"), "2 comments"))
-    |> assert(contain_text(by_css("#bundle-beach"), "nothing references stray.txt"))
-    |> assert(contain_text(by_css("#bundle-broken"), "will not import"))
+    |> assert_visible_text("#import-report", "The report")
+    |> assert_visible_text("#bundle-beach", "will import")
+    |> assert_visible_text("#bundle-beach", "2 comments")
+    |> assert_visible_text("#bundle-beach", "nothing references stray.txt")
+    |> assert_visible_text("#bundle-broken", "will not import")
     |> click(by_css("#import-run"))
-    |> assert(contain_text(by_css("#import-summary"), "1 created"))
+    |> assert_visible_text("#import-summary", "1 created")
     |> click(by_css("#import-done"))
-    |> assert(contain_text(by_css("#import-upload"), "Upload the zip"))
+    |> assert_visible_text("#import-upload", "Upload the zip")
 
     article = Repo.get_by!(Article, slug: "beach-days")
     assert article.title == "Beach days"
@@ -49,11 +49,9 @@ defmodule TexttileWeb.E2E.ImportFlowTest do
     # answers, the name carrying the address its author gave back then
     conn
     |> open_page(Texttile.Articles.public_path(article))
-    |> assert(contain_text(by_css("#comments"), "Ihr Lieben, immer wieder!"))
-    |> assert(contain_text(by_css("#comments"), "Danke euch!"))
-    |> assert(
-      contain_text(by_css("#comments a[href='https://christiane.example']"), "Christiane")
-    )
+    |> assert_visible_text("#comments", "Ihr Lieben, immer wieder!")
+    |> assert_visible_text("#comments", "Danke euch!")
+    |> assert_visible_text("#comments a[href='https://christiane.example']", "Christiane")
 
     [christiane, kb] = elem(Texttile.Comments.for_readers(article.id), 0)
     assert christiane.name == "Christiane"
@@ -76,11 +74,11 @@ defmodule TexttileWeb.E2E.ImportFlowTest do
     |> sign_in()
     |> open("/admin/settings/import")
     |> set_input_files(by_css("#import-upload input[type=file]"), zip)
-    |> assert(contain_text(by_css("#import-report"), "The report"))
+    |> assert_visible_text("#import-report", "The report")
     |> click(by_css("#import-run"))
-    |> assert(contain_text(by_css("#import-summary"), "1 updated"))
+    |> assert_visible_text("#import-summary", "1 updated")
     |> click(by_css("#wmBtn"))
-    |> assert(contain_text(by_css("#navMenu"), "Sign out"))
+    |> assert_visible_text("#navMenu", "Sign out")
     |> click(link("Sign out"))
     |> open_page(Texttile.Articles.public_path(article))
     |> assert_has(heading("Beach days", level: 1, exact: true))

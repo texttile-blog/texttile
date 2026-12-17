@@ -20,19 +20,19 @@ defmodule TexttileWeb.E2E.UnpublishedChangesFlowTest do
         conn
         |> sign_in()
         |> open_editor(article.id)
-        |> assert(contain_text(by_css("#stateWord"), "Live"))
-        |> assert(contain_text(by_css("#stateMain"), "View"))
+        |> assert_visible_text("#stateWord", "Live")
+        |> assert_visible_text("#stateMain", "View")
         |> fill(by_label("Title", exact: true), "Harbor evenings")
-        |> assert(contain_text(by_css("#stateWord"), "Working copy saved"))
-        |> assert(contain_text(by_css("#stateMain"), "Publish changes"))
+        |> assert_visible_text("#stateWord", "Working copy saved")
+        |> assert_visible_text("#stateMain", "Publish changes")
 
       # the readers still have the published title
       assert Articles.as_read(Articles.get_article!(article.id)).title == "Harbor mornings"
 
       session
-      |> click(by_css("#stateMain"))
-      |> assert(contain_text(by_css("#stateWord"), "Live"))
-      |> assert(contain_text(by_css("#stateMain"), "View"))
+      |> click(button("Publish changes", exact: true))
+      |> assert_visible_text("#stateWord", "Live")
+      |> assert_visible_text("#stateMain", "View")
 
       assert Articles.as_read(Articles.get_article!(article.id)).title == "Harbor evenings"
     end
@@ -44,11 +44,11 @@ defmodule TexttileWeb.E2E.UnpublishedChangesFlowTest do
       |> sign_in()
       |> open_editor(article.id)
       |> fill(by_label("Title", exact: true), "Harbor evenings")
-      |> assert(contain_text(by_css("#stateWord"), "Working copy saved"))
+      |> assert_visible_text("#stateWord", "Working copy saved")
       |> click(by_css("#stateChev"))
       |> click(by_css("#discardChangesRow"))
       |> click(button("Discard the changes"))
-      |> assert(contain_text(by_css("#stateWord"), "Live"))
+      |> assert_visible_text("#stateWord", "Live")
       |> assert(value(by_label("Title", exact: true), "Harbor mornings"))
     end
 
@@ -59,9 +59,9 @@ defmodule TexttileWeb.E2E.UnpublishedChangesFlowTest do
       |> sign_in()
       |> open_editor(article.id)
       |> fill(by_label("Title", exact: true), "Harbor evenings")
-      |> click(by_css("#stateMain"))
+      |> click(button("Publish changes", exact: true))
       |> click(by_css(".tab") |> filter(has_text: "Versions"))
-      |> assert(contain_text(by_css(".is-live"), "live"))
+      |> assert_visible_text(".is-live", "live")
       |> assert(count(by_css(".is-live"), 1))
     end
   end
@@ -75,13 +75,13 @@ defmodule TexttileWeb.E2E.UnpublishedChangesFlowTest do
       |> sign_in()
       |> open_editor(article.id)
       |> fill(by_label("Title", exact: true), "Harbor evenings")
-      |> assert(contain_text(by_css("#stateWord"), "Working copy saved"))
+      |> assert_visible_text("#stateWord", "Working copy saved")
 
       # signed in, the site shows the working copy and says so
       conn
       |> open_page(Articles.public_path(article))
       |> assert_has(heading("Harbor evenings", level: 1))
-      |> assert(contain_text(by_css("#unpublished"), "Working copy"))
+      |> assert_visible_text("#unpublished", "Working copy")
     end
 
     test "a reader gets the published text and no banner", %{conn: conn, kb: kb} do
@@ -116,7 +116,7 @@ defmodule TexttileWeb.E2E.UnpublishedChangesFlowTest do
 
       conn
       |> open("/admin/texts")
-      |> assert(contain_text(by_css(".card .cm"), "Unpublished edits"))
+      |> assert_visible_text(".card .cm", "Unpublished edits")
     end
   end
 
@@ -128,13 +128,13 @@ defmodule TexttileWeb.E2E.UnpublishedChangesFlowTest do
       conn
       |> sign_in()
       |> open("/admin/texts")
-      |> assert(contain_text(by_css(".card .cm"), "Klaus Breyer"))
+      |> assert_visible_text(".card .cm", "Klaus Breyer")
 
       conn
       |> open_page("/blog")
-      |> assert(contain_text(by_css(".card-wrap .cm"), "Klaus Breyer"))
+      |> assert_visible_text(".card-wrap .cm", "Klaus Breyer")
       |> open_page(Articles.public_path(article))
-      |> assert(contain_text(by_css("#by"), "Klaus Breyer"))
+      |> assert_visible_text("#by", "Klaus Breyer")
     end
   end
 end

@@ -43,7 +43,7 @@ defmodule TexttileWeb.E2E.VideoFlowTest do
       conn
       |> sign_in()
       |> open_editor(article.id)
-      |> assert(contain_text(by_css("#tileCount"), "0 tiles"))
+      |> assert_visible_text("#tileCount", "0 tiles")
       |> set_input_files(by_label("Add pictures and videos to the gallery"), video_file(640, 480))
       |> assert_has(by_css("#tileServer [data-id]"), timeout: 30_000)
 
@@ -92,9 +92,9 @@ defmodule TexttileWeb.E2E.VideoFlowTest do
     |> assert_has(by_css("#tile-#{waiting.id}.tile-waiting"))
     |> click(by_css("#tileServer [data-id]:not(.tile-waiting)"))
     |> assert_has(by_css("#lbRoot"))
-    |> assert(contain_text(by_css("#lbCount"), "1 / 1"))
+    |> assert_visible_text("#lbCount", "1 / 1")
     |> press(by_css("#lbRoot"), "ArrowRight")
-    |> assert(contain_text(by_css("#lbCount"), "1 / 1"))
+    |> assert_visible_text("#lbCount", "1 / 1")
     |> refute_has(by_css("#lbState") |> filter(has_text: "could not be shown"))
   end
 
@@ -186,14 +186,14 @@ defmodule TexttileWeb.E2E.VideoFlowTest do
     session
     |> click(by_css(".cm-mdimg[data-url='/uploads/#{picture}']"))
     |> assert_has(by_css("#mediaLb"))
-    |> assert(contain_text(by_css("#mlCount"), "1 / 2"))
+    |> assert_visible_text("#mlCount", "1 / 2")
     |> assert_has(by_css("#mlArt img[src='/renditions/max/#{picture}']"))
-    |> assert(contain_text(by_css("#mlCap"), "Pier"))
+    |> assert_visible_text("#mlCap", "Pier")
 
     # the arrow key pages to the film, which stands there ready to play
     session
     |> press(by_css("#mediaLb"), "ArrowRight")
-    |> assert(contain_text(by_css("#mlCount"), "2 / 2"))
+    |> assert_visible_text("#mlCount", "2 / 2")
     |> assert_has(by_css("#mlArt video[src='/uploads/#{video.mp4_path}']"))
 
     session

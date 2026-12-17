@@ -56,14 +56,14 @@ defmodule TexttileWeb.E2E.GalleryDeliveryTest do
     |> open_editor(article.id)
     |> click(by_css("#jumpGallery"))
     |> click(by_css("#tile-#{first.id}"))
-    |> assert(contain_text(by_css("#lbCount"), "1 / 4"))
+    |> assert_visible_text("#lbCount", "1 / 4")
     |> assert_script(@fetched, fn result ->
       assert result["have"] == [true, true, true, false]
       assert result["current"] =~ "/renditions/1320/"
       assert result["large"] == []
     end)
     |> click(button("Next tile"))
-    |> assert(contain_text(by_css("#lbCount"), "2 / 4"))
+    |> assert_visible_text("#lbCount", "2 / 4")
     |> assert_script(@fetched, fn result ->
       assert result["have"] == [true, true, true, true]
     end)

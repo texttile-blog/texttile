@@ -19,8 +19,8 @@ defmodule TexttileWeb.E2E.TagsFlowTest do
       |> assert_has(heading("Tags", level: 1))
       |> fill(by_label("Name"), "Reisen")
       |> click(button("Rename"))
-      |> assert(contain_text(by_css("#tagrow-reisen a"), "Reisen"))
-      |> assert(contain_text(by_css("#tagrow-reisen"), "2 entries"))
+      |> assert_visible_text("#tagrow-reisen a", "Reisen")
+      |> assert_visible_text("#tagrow-reisen", "2 entries")
 
     assert Articles.get_article!(live.id).tags == "Reisen, Meer"
     assert Articles.get_article!(draft.id).tags == "Reisen"
@@ -31,11 +31,11 @@ defmodule TexttileWeb.E2E.TagsFlowTest do
     |> refute_has(by_css("#tagchip-reisen"))
     |> open_editor(blank.id)
     |> press_sequentially(by_css("#edTags"), "rei")
-    |> assert(contain_text(by_css(~s(#tagMenu li[data-tag="Reisen"])), "Reisen"))
+    |> assert_visible_text(~s(#tagMenu li[data-tag="Reisen"]), "Reisen")
     |> press(by_css("#edTags"), "Enter")
     |> assert(value(by_css("#edTags"), "Reisen, "))
     |> open_page("/tags/reisen")
-    |> assert(contain_text(by_css("#title"), "#Reisen"))
+    |> assert_visible_text("#title", "#Reisen")
   end
 
   test "cancel, invalid rename and delete keep their distinct outcomes", %{conn: conn} do
@@ -48,7 +48,7 @@ defmodule TexttileWeb.E2E.TagsFlowTest do
       |> click(by_css("#edit-tag-reisen"))
       |> fill(by_label("Name"), "Meer")
       |> click(button("Rename"))
-      |> assert(contain_text(by_css("#tag-error"), "already exists"))
+      |> assert_visible_text("#tag-error", "already exists")
       |> click(by_css("#cancel-tag-edit"))
       |> refute_has(by_css("#rename-tag-form"))
       |> click(by_css("#edit-tag-reisen"))

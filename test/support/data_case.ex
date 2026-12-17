@@ -37,9 +37,10 @@ defmodule Texttile.DataCase do
   """
   def setup_sandbox(tags) do
     pid = Ecto.Adapters.SQL.Sandbox.start_owner!(Texttile.Repo, shared: not tags[:async])
+    on_exit(fn -> Ecto.Adapters.SQL.Sandbox.stop_owner(pid) end)
+
     take_write_lock()
     clear_what_no_sandbox_rolls_back()
-    on_exit(fn -> Ecto.Adapters.SQL.Sandbox.stop_owner(pid) end)
     # Registered last, so it runs first: the mail has to be gone before
     # the owner is.
     on_exit(&settle_mail_tasks/0)

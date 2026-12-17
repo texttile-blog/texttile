@@ -11,7 +11,7 @@ defmodule TexttileWeb.E2E.CommentsFlowTest do
     # The reader writes. The comment waits, visible only to its reader.
     conn
     |> open_page(Articles.public_path(article))
-    |> assert(contain_text(by_css("#comments"), "Post a comment"))
+    |> assert_visible_text("#comments", "Post a comment")
     |> refute_has(by_css("#comment-count"))
     |> fill(by_label("Name"), "Grandma Christel")
     |> fill(by_css("#comment-email"), "christel@example.org")
@@ -20,10 +20,8 @@ defmodule TexttileWeb.E2E.CommentsFlowTest do
     # page's script draws the stamp and holds the send until the time
     # trap is satisfied
     |> click(button("Post comment"))
-    |> assert(contain_text(by_css("#comment-note"), "Sent. Follow the link in your mail"),
-      timeout: 8000
-    )
-    |> assert(contain_text(by_css("#comments"), "waiting for your confirmation"))
+    |> assert_visible_text("#comment-note", "Sent. Follow the link in your mail", timeout: 8000)
+    |> assert_visible_text("#comments", "waiting for your confirmation")
 
     # The mailed link publishes the comment for everybody.
     assert_receive {:email, %Swoosh.Email{} = mail}, 2000
@@ -33,9 +31,9 @@ defmodule TexttileWeb.E2E.CommentsFlowTest do
     conn
     |> visit(link)
     |> assert_has(by_css("#comments h2") |> filter(has_text: "1 comment"))
-    |> assert(contain_text(by_css("#comments"), "More of the dog, please."))
+    |> assert_visible_text("#comments", "More of the dog, please.")
     # the server writes the day, the browser adds the hour in its zone
-    |> assert(contain_text(by_css("#comments time"), " at "))
+    |> assert_visible_text("#comments time", " at ")
     |> refute_has(by_css("#comments .wait"))
 
     # The admin area: the overview carries it, its jump opens the
@@ -45,14 +43,14 @@ defmodule TexttileWeb.E2E.CommentsFlowTest do
     |> open("/admin/comments")
     # nothing waits any more, so the filter for it leaves the row
     |> refute_has(by_css("#commentFilter a[data-f='waiting']"))
-    |> assert(contain_text(by_css("#commentsList"), "Grandma Christel"))
+    |> assert_visible_text("#commentsList", "Grandma Christel")
     |> click(link("Harbor mornings"))
-    |> assert(contain_text(by_css("#tp-comments"), "More of the dog, please."))
+    |> assert_visible_text("#tp-comments", "More of the dog, please.")
     |> click(by_css(".cmt-more-btn"))
     |> click(button("Delete"))
-    |> assert(contain_text(by_css("#dialog"), "Delete the comment of Grandma Christel?"))
+    |> assert_visible_text("#dialog", "Delete the comment of Grandma Christel?")
     |> click(button("Delete the comment"))
-    |> assert(contain_text(by_css("#tp-comments"), "No comments yet."))
+    |> assert_visible_text("#tp-comments", "No comments yet.")
 
     assert Texttile.Comments.status_counts()["all"] == 0
   end
@@ -88,17 +86,17 @@ defmodule TexttileWeb.E2E.CommentsFlowTest do
       session
       |> sign_in()
       |> open("/admin/comments")
-      |> assert(contain_text(by_css("#commentsList"), "Unconfirmed"))
+      |> assert_visible_text("#commentsList", "Unconfirmed")
       # the website link carries no ::before decoration
       |> assert_script(
         "() => getComputedStyle(document.querySelector('#commentsList a.cmt-web'), '::before').content",
         &assert(&1 == "none", "website link carries ::before #{inspect(&1)}")
       )
       |> click(button("Approve"))
-      |> assert(contain_text(by_css("#commentsList"), "Approved"))
+      |> assert_visible_text("#commentsList", "Approved")
       |> refute_has(by_css("#commentsList .wait"))
       |> open_page(Articles.public_path(article))
-      |> assert(contain_text(by_css("#comment-count"), "1 comment"))
+      |> assert_visible_text("#comment-count", "1 comment")
       |> refute_has(by_css("#comments") |> filter(has_text: "waiting for your confirmation"))
 
     # And rewrites the words the reader sent.
@@ -109,10 +107,10 @@ defmodule TexttileWeb.E2E.CommentsFlowTest do
       |> click(button("Edit"))
       |> fill(by_label("The words of the comment"), "Less of the dog, please.")
       |> click(button("Save"))
-      |> assert(contain_text(by_css("#commentsList"), "Less of the dog, please."))
-      |> assert(contain_text(by_css("#commentsList"), "edited"))
+      |> assert_visible_text("#commentsList", "Less of the dog, please.")
+      |> assert_visible_text("#commentsList", "edited")
       |> open_page(Articles.public_path(article))
-      |> assert(contain_text(by_css("#comments"), "Less of the dog, please."))
+      |> assert_visible_text("#comments", "Less of the dog, please.")
       |> refute_has(by_css("#comments") |> filter(has_text: "More of the dog, please."))
 
     # Delete is the trash now: out of the text, kept in the admin area.
@@ -130,13 +128,13 @@ defmodule TexttileWeb.E2E.CommentsFlowTest do
     session
     |> open("/admin/comments")
     |> click(by_css("#commentFilter a[data-f='trash']") |> filter(has_text: "Trash"))
-    |> assert(contain_text(by_css("#commentsList"), "Less of the dog, please."))
-    |> assert(contain_text(by_css("#commentsList"), "goes for good"))
+    |> assert_visible_text("#commentsList", "Less of the dog, please.")
+    |> assert_visible_text("#commentsList", "goes for good")
     |> click(by_css("#commentsList button") |> filter(has_text: "Restore"))
-    |> assert(contain_text(by_css("#commentsList"), "No comments here."))
+    |> assert_visible_text("#commentsList", "No comments here.")
     |> open_page(Articles.public_path(article))
-    |> assert(contain_text(by_css("#comment-count"), "1 comment"))
-    |> assert(contain_text(by_css("#comments"), "Less of the dog, please."))
+    |> assert_visible_text("#comment-count", "1 comment")
+    |> assert_visible_text("#comments", "Less of the dog, please.")
 
     assert Texttile.Comments.status_counts()["all"] == 1
     assert Texttile.Comments.status_counts()["trash"] == 0
@@ -154,7 +152,7 @@ defmodule TexttileWeb.E2E.CommentsFlowTest do
     |> open("/admin/comments?status=waiting")
     |> run_script("() => window.scrollTo(0, document.body.scrollHeight)")
     |> click(by_css("#next-page"))
-    |> assert(contain_text(by_css("#commentsList"), "Words 25"))
+    |> assert_visible_text("#commentsList", "Words 25")
     # LiveView jumps to the anchor a frame after the new rows are in, so
     # the check waits for the jump instead of reading the position once;
     # a page that never jumps still fails
@@ -173,24 +171,24 @@ defmodule TexttileWeb.E2E.CommentsFlowTest do
     |> sign_in()
     |> open("/admin/comments?status=waiting")
     |> click(by_css("#toggleSelect"))
-    |> assert(contain_text(by_css("#commentTools"), "Select all"))
-    |> assert(contain_text(by_css("#bulk-delete"), "Delete all 30"))
+    |> assert_visible_text("#commentTools", "Select all")
+    |> assert_visible_text("#bulk-delete", "Delete all 30")
     |> click(by_css("#selectAll"))
-    |> assert(contain_text(by_css("#commentTools"), "30 selected"))
+    |> assert_visible_text("#commentTools", "30 selected")
     |> assert(count(by_css("#commentsList .cmt.on"), 25))
     # a box the browser ticked and the server took back shows as empty
     |> click(by_css("#commentsList .cmt:first-child input[type=checkbox]"))
-    |> assert(contain_text(by_css("#commentTools"), "29 selected"))
+    |> assert_visible_text("#commentTools", "29 selected")
     |> assert(count(by_css("#commentsList .cmt.on"), 24))
     |> refute(checked(by_css("#commentsList .cmt:first-child input")))
     |> refute(checked(by_css("#selectAll")))
     |> click(button("Delete 29"))
-    |> assert(contain_text(by_css("#dialog"), "Delete 29 comments?"))
+    |> assert_visible_text("#dialog", "Delete 29 comments?")
     |> click(by_css("#dialog-ok"))
-    |> assert(contain_text(by_css("#commentFilter a[data-f='trash']"), "29"))
+    |> assert_visible_text("#commentFilter a[data-f='trash']", "29")
     |> click(by_css("#toggleSelect"))
-    |> assert(contain_text(by_css("#commentTools"), "Select all"))
-    |> assert(contain_text(by_css("#bulk-delete"), "Delete all 1"))
+    |> assert_visible_text("#commentTools", "Select all")
+    |> assert_visible_text("#bulk-delete", "Delete all 1")
 
     assert Texttile.Comments.status_counts()["trash"] == 29
   end
@@ -203,20 +201,20 @@ defmodule TexttileWeb.E2E.CommentsFlowTest do
 
     # The account answers who is writing: the form asks for the words.
     session
-    |> assert(contain_text(by_css("#comment-as"), "Katharina"))
+    |> assert_visible_text("#comment-as", "Katharina")
     |> refute_has(by_css("#comment-name"))
-    |> assert(contain_text(by_css("#comments"), "You are signed in"))
+    |> assert_visible_text("#comments", "You are signed in")
     |> fill(by_label("Comment", exact: true), "Writing under my own name.")
     |> click(button("Post comment"))
     # No link to follow: it stands under the text at once.
-    |> assert(contain_text(by_css("#comment-count"), "1 comment"))
-    |> assert(contain_text(by_css("#comments"), "Writing under my own name."))
+    |> assert_visible_text("#comment-count", "1 comment")
+    |> assert_visible_text("#comments", "Writing under my own name.")
     |> refute_has(by_css("#comments") |> filter(has_text: "waiting for your confirmation"))
 
     # And the count travels to the reader's list.
     session
     |> open_page("/blog")
-    |> assert(contain_text(by_css("#texts"), "1 comment"))
+    |> assert_visible_text("#texts", "1 comment")
 
     assert [comment] = Texttile.Comments.for_article(article.id)
     assert comment.user_id == user.id
@@ -237,7 +235,7 @@ defmodule TexttileWeb.E2E.CommentsFlowTest do
       |> check(by_label("Remember me on this device"))
       |> age_form({:comment, one.id})
       |> click(button("Post comment"))
-      |> assert(contain_text(by_css("#comment-note"), "Sent."))
+      |> assert_visible_text("#comment-note", "Sent.")
 
     session
     |> open_page(Articles.public_path(two))

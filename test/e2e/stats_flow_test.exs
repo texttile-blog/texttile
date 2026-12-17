@@ -46,19 +46,19 @@ defmodule TexttileWeb.E2E.StatsFlowTest do
     |> click(by_css("#wmBtn"))
     |> click(by_css("#navMenu a[data-key='8']") |> filter(has_text: "Stats"))
     |> assert_has(heading("Stats", level: 1))
-    |> assert(contain_text(by_css("#figViews"), "12"))
-    |> assert(contain_text(by_css("#figPeople"), "12"))
-    |> assert(contain_text(by_css("#figBusiest"), "9"))
+    |> assert_visible_text("#figViews", "12")
+    |> assert_visible_text("#figPeople", "12")
+    |> assert_visible_text("#figBusiest", "9")
     |> assert_has(by_css("#dayChart"))
-    |> assert(contain_text(by_css("#top-#{article.id}"), "Concrete flowers of Kaunas"))
-    |> assert(contain_text(by_css("#referrers"), "news.ycombinator.com"))
-    |> assert(contain_text(by_css("#otherPages"), "/blog"))
+    |> assert_visible_text("#top-#{article.id}", "Concrete flowers of Kaunas")
+    |> assert_visible_text("#referrers", "news.ycombinator.com")
+    |> assert_visible_text("#otherPages", "/blog")
     # A bar opens the day under the chart, the address remembers it,
     # and the window switch is a link that keeps the page live.
     |> click(by_css("#bar-#{Date.utc_today()}"))
-    |> assert(contain_text(by_css("#barTitle"), "9 views"))
-    |> assert(contain_text(by_css("#barPages"), "Concrete flowers of Kaunas"))
-    |> assert(contain_text(by_css("#barPages"), "/blog"))
+    |> assert_visible_text("#barTitle", "9 views")
+    |> assert_visible_text("#barPages", "Concrete flowers of Kaunas")
+    |> assert_visible_text("#barPages", "/blog")
     |> assert(
       page_url(fn url ->
         url.path == "/admin/stats" and
@@ -70,12 +70,12 @@ defmodule TexttileWeb.E2E.StatsFlowTest do
     )
     |> click(by_css("#win-7"))
     |> assert_has(by_css("#win-7.on"))
-    |> assert(contain_text(by_css("#figViews"), "12"))
+    |> assert_visible_text("#figViews", "12")
     |> refute_has(by_css("#barDetail"))
     |> click(by_css("#top-#{article.id} a") |> filter(has_text: "Concrete flowers of Kaunas"))
     |> assert_has(by_css("#tp-stats"))
-    |> assert(contain_text(by_css("#tpFigViews"), "10"))
-    |> assert(contain_text(by_css("#tpReferrers"), "news.ycombinator.com"))
+    |> assert_visible_text("#tpFigViews", "10")
+    |> assert_visible_text("#tpReferrers", "news.ycombinator.com")
   end
 
   test "a draft says why its Stats tab is empty", %{conn: conn} do
@@ -84,6 +84,6 @@ defmodule TexttileWeb.E2E.StatsFlowTest do
     conn
     |> sign_in()
     |> open("/admin/texts/#{draft.id}?tab=stats")
-    |> assert(contain_text(by_css("#tpStatsEmpty"), "Drafts are invisible to readers"))
+    |> assert_visible_text("#tpStatsEmpty", "Drafts are invisible to readers")
   end
 end

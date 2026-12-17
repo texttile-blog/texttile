@@ -17,13 +17,13 @@ defmodule TexttileWeb.E2E.LoginFlowTest do
 
       conn
       |> visit(link)
-      |> assert(contain_text(by_css("#link-who"), "opens the admin account of"))
-      |> assert(contain_text(by_css("#link-who"), "kb@example.org"))
+      |> assert_visible_text("#link-who", "opens the admin account of")
+      |> assert_visible_text("#link-who", "kb@example.org")
       |> fill(by_label("Your password"), "a long password")
       |> fill(by_label("Repeat the password"), "a long password")
       |> fill(by_label("Display name"), "KB")
       |> click(button("Open the account and sign in"))
-      |> assert(contain_text(by_css("#crumb"), "Entries"))
+      |> assert_visible_text("#crumb", "Entries")
       |> assert_has(heading("Entries", level: 1))
       |> click(by_css("#wmBtn"))
       |> assert_has(by_css("#wmMe") |> filter(has_text: ~r/KB/))
@@ -56,7 +56,7 @@ defmodule TexttileWeb.E2E.LoginFlowTest do
       |> fill(by_label("Repeat the password"), "a long password")
       |> fill(by_label("Display name"), "KB")
       |> click(button("Open the account and sign in"))
-      |> assert(contain_text(by_css("#crumb"), "Entries"))
+      |> assert_visible_text("#crumb", "Entries")
     end
 
     # There is no door on this screen that makes an account, so a
@@ -67,11 +67,11 @@ defmodule TexttileWeb.E2E.LoginFlowTest do
 
       conn
       |> visit("/login")
-      |> assert(contain_text(by_css("#login-nobody"), "No account here has a password yet"))
+      |> assert_visible_text("#login-nobody", "No account here has a password yet")
       |> fill(by_label("Email address"), "kb@example.org")
       |> fill(by_label("Password"), "let me in please")
       |> click(button("Sign in"))
-      |> assert(contain_text(by_css("#login-error"), "do not match"))
+      |> assert_visible_text("#login-error", "do not match")
     end
   end
 
@@ -82,17 +82,17 @@ defmodule TexttileWeb.E2E.LoginFlowTest do
       |> click(link("Forgot your password?"))
       |> fill(by_label("Email address"), user.email)
       |> click(button("Send the link"))
-      |> assert(contain_text(by_css("#forgot-sent"), "The mail is on its way"))
+      |> assert_visible_text("#forgot-sent", "The mail is on its way")
 
       assert_receive {:email, %Swoosh.Email{} = mail}, 2000
       [link] = Regex.run(~r"http://[^\s]+/link/[^\s]+", mail.text_body)
 
       conn
       |> visit(link)
-      |> assert(contain_text(by_css("#link-who"), "belongs to the account kb@example.org"))
+      |> assert_visible_text("#link-who", "belongs to the account kb@example.org")
       |> fill(by_label("New password"), "a brand new password")
       |> click(button("Set the password and sign in"))
-      |> assert(contain_text(by_css("#crumb"), "Entries"))
+      |> assert_visible_text("#crumb", "Entries")
 
       assert {:ok, _} =
                Texttile.Accounts.authenticate_user("kb@example.org", "a brand new password")
@@ -103,7 +103,7 @@ defmodule TexttileWeb.E2E.LoginFlowTest do
       |> visit("/forgot")
       |> fill(by_label("Email address"), "nobody@example.org")
       |> click(button("Send the link"))
-      |> assert(contain_text(by_css("#forgot-sent"), "The mail is on its way"))
+      |> assert_visible_text("#forgot-sent", "The mail is on its way")
 
       refute_receive {:email, _}, 500
     end
@@ -117,7 +117,7 @@ defmodule TexttileWeb.E2E.LoginFlowTest do
       |> fill(by_label("Email address"), "kb@example.org")
       |> fill(by_label("Password"), "wrong password!")
       |> click(button("Sign in"))
-      |> assert(contain_text(by_css("#login-error"), "do not match"))
+      |> assert_visible_text("#login-error", "do not match")
       |> fill(by_label("Password"), valid_password())
       |> click(button("Sign in"))
       |> assert_has(heading("Entries", level: 1))
@@ -130,9 +130,9 @@ defmodule TexttileWeb.E2E.LoginFlowTest do
       |> sign_in()
       |> click(by_css("#wmBtn"))
       |> assert_has(by_css("#navMenu"))
-      |> assert(contain_text(by_css("#navMenu"), "New entry"))
-      |> assert(contain_text(by_css("#navMenu"), "Here now"))
-      |> assert(contain_text(by_css("#navMenu"), "No one else right now."))
+      |> assert_visible_text("#navMenu", "New entry")
+      |> assert_visible_text("#navMenu", "Here now")
+      |> assert_visible_text("#navMenu", "No one else right now.")
       |> assert_has(by_css("#wmMe") |> filter(has_text: ~r/kb/))
     end
   end
@@ -147,10 +147,10 @@ defmodule TexttileWeb.E2E.LoginFlowTest do
       |> assert_has(by_css("#navMenu") |> filter(has_text: "Your profile"))
       |> click(link("Your profile"))
       |> assert_has(by_css("#barMe[aria-current=page]"))
-      |> assert(contain_text(by_css("#sessions"), "This browser"))
+      |> assert_visible_text("#sessions", "This browser")
       |> refute_has(by_css("#sessions") |> filter(has_text: "Another browser"))
       |> fill(by_label("Display name"), "Klaus")
-      |> assert(contain_text(by_css("#barMe"), "Klaus"))
+      |> assert_visible_text("#barMe", "Klaus")
       |> click(by_css("#wmBtn"))
       |> assert_has(by_css("#wmMe") |> filter(has_text: ~r/Klaus/))
     end
