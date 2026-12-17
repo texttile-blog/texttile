@@ -11,36 +11,31 @@ defmodule TexttileWeb.E2E.TagsFlowTest do
     session =
       conn
       |> sign_in()
-      |> press("body", "4")
-      |> await_live()
-      |> assert_has("h1.page-h", text: "Tags")
-      |> click_button("#edit-tag-reisen", "Edit")
-      |> fill_in("Name", with: "Reisen4")
-      |> press("#tag-name", "2")
-      |> assert_has("h1.page-h", text: "Tags")
-      |> fill_in("Name", with: "Reisen")
-      |> click_button("Rename")
-      |> assert_has("#tagrow-reisen a", text: "Reisen")
-      |> assert_has("#tagrow-reisen", text: "2 entries")
+      |> press(by_css("body"), "4")
+      |> assert_has(heading("Tags", level: 1))
+      |> click(by_css("#edit-tag-reisen"))
+      |> fill(by_label("Name"), "Reisen4")
+      |> press(by_css("#tag-name"), "2")
+      |> assert_has(heading("Tags", level: 1))
+      |> fill(by_label("Name"), "Reisen")
+      |> click(button("Rename"))
+      |> assert_visible_text("#tagrow-reisen a", "Reisen")
+      |> assert_visible_text("#tagrow-reisen", "2 entries")
 
     assert Articles.get_article!(live.id).tags == "Reisen, Meer"
     assert Articles.get_article!(draft.id).tags == "Reisen"
 
     session
     |> open_editor(draft.id)
-    |> assert_has("#edTags[value='Reisen']")
-    |> refute_has("#tagchip-reisen")
+    |> assert_has(by_css("#edTags[value='Reisen']"))
+    |> refute_has(by_css("#tagchip-reisen"))
     |> open_editor(blank.id)
-    |> type("#edTags", "rei")
-    |> assert_has(~s(#tagMenu li[data-tag="Reisen"]), text: "Reisen")
-    |> press("#edTags", "Enter")
-    |> evaluate(
-      "() => document.getElementById('edTags').value",
-      [is_function: true],
-      &assert(&1 == "Reisen, ")
-    )
+    |> press_sequentially(by_css("#edTags"), "rei")
+    |> assert_visible_text(~s(#tagMenu li[data-tag="Reisen"]), "Reisen")
+    |> press(by_css("#edTags"), "Enter")
+    |> assert(value(by_css("#edTags"), "Reisen, "))
     |> open_page("/tags/reisen")
-    |> assert_has("#title", text: "#Reisen")
+    |> assert_visible_text("#title", "#Reisen")
   end
 
   test "cancel, invalid rename and delete keep their distinct outcomes", %{conn: conn} do
@@ -50,24 +45,24 @@ defmodule TexttileWeb.E2E.TagsFlowTest do
       conn
       |> sign_in()
       |> open("/admin/tags")
-      |> click_button("#edit-tag-reisen", "Edit")
-      |> fill_in("Name", with: "Meer")
-      |> click_button("Rename")
-      |> assert_has("#tag-error", text: "already exists")
-      |> click_button("#cancel-tag-edit", "Cancel")
-      |> refute_has("#rename-tag-form")
-      |> click_button("#edit-tag-reisen", "Edit")
-      |> click_button("#delete-tag-reisen", "Delete")
-      |> click_button("#dialog-cancel", "Cancel")
-      |> assert_has("#tagrow-reisen")
+      |> click(by_css("#edit-tag-reisen"))
+      |> fill(by_label("Name"), "Meer")
+      |> click(button("Rename"))
+      |> assert_visible_text("#tag-error", "already exists")
+      |> click(by_css("#cancel-tag-edit"))
+      |> refute_has(by_css("#rename-tag-form"))
+      |> click(by_css("#edit-tag-reisen"))
+      |> click(by_css("#delete-tag-reisen"))
+      |> click(by_css("#dialog-cancel"))
+      |> assert_has(by_css("#tagrow-reisen"))
 
     assert Articles.get_article!(entry.id).tags == "reisen, Meer"
 
     session
-    |> click_button("#delete-tag-reisen", "Delete")
-    |> click_button("#dialog-ok", "Delete the tag")
-    |> refute_has("#tagrow-reisen")
-    |> assert_has("#tagrow-meer")
+    |> click(by_css("#delete-tag-reisen"))
+    |> click(by_css("#dialog-ok"))
+    |> refute_has(by_css("#tagrow-reisen"))
+    |> assert_has(by_css("#tagrow-meer"))
 
     assert Articles.get_article!(entry.id).tags == "Meer"
   end

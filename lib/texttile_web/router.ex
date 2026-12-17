@@ -177,12 +177,20 @@ defmodule TexttileWeb.Router do
     # /admin stays the one short way in.
     get "/", AdminController, :index
 
+    # In browser tests Fluffy.Sandbox comes first: it lets the LiveView
+    # use the test's DB transaction before UserAuth queries it, and the
+    # test waits for the LiveView to exit before the sandbox owner stops.
     live_session :admin,
-      on_mount: [
-        {TexttileWeb.Locale, :put_locale},
-        {TexttileWeb.UserAuth, :ensure_authenticated},
-        {TexttileWeb.Admin, :track_presence}
-      ] do
+      on_mount:
+        if(Application.compile_env(:texttile, :sql_sandbox),
+          do: [Fluffy.Sandbox],
+          else: []
+        ) ++
+          [
+            {TexttileWeb.Locale, :put_locale},
+            {TexttileWeb.UserAuth, :ensure_authenticated},
+            {TexttileWeb.Admin, :track_presence}
+          ] do
       live "/texts", TextsLive
       live "/texts/:id", EditorLive
       live "/comments", CommentsLive

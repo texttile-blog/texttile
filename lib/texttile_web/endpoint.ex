@@ -17,9 +17,11 @@ defmodule TexttileWeb.Endpoint do
     secure: Application.compile_env(:texttile, :secure_cookie, false)
   ]
 
+  # The user agent carries the sandbox metadata of browser-driven tests
+  # to their LiveViews (see Fluffy.Sandbox in the router).
   socket "/live", Phoenix.LiveView.Socket,
-    websocket: [connect_info: [session: @session_options]],
-    longpoll: [connect_info: [session: @session_options]]
+    websocket: [connect_info: [:user_agent, session: @session_options]],
+    longpoll: [connect_info: [:user_agent, session: @session_options]]
 
   # Lets browser-driven tests share the test process's DB transaction.
   if sandbox = Application.compile_env(:texttile, :sql_sandbox) do

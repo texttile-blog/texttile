@@ -37,9 +37,10 @@ defmodule Texttile.DataCase do
   """
   def setup_sandbox(tags) do
     pid = Ecto.Adapters.SQL.Sandbox.start_owner!(Texttile.Repo, shared: not tags[:async])
+    on_exit(fn -> Ecto.Adapters.SQL.Sandbox.stop_owner(pid) end)
+
     take_write_lock()
     clear_what_no_sandbox_rolls_back()
-    on_exit(fn -> Ecto.Adapters.SQL.Sandbox.stop_owner(pid) end)
     # Registered last, so it runs first: the mail has to be gone before
     # the owner is.
     on_exit(&settle_mail_tasks/0)
@@ -55,9 +56,6 @@ defmodule Texttile.DataCase do
   used to be cleared by hand in the tests that happened to need it,
   which is how a test that needed it and did not say so became a test
   that fails only after some other test.
-
-  The browser tests keep their own sandbox and never pass through
-  `setup_sandbox/1`, so they call this themselves.
   """
   def clear_what_no_sandbox_rolls_back do
     restore_admin_emails_afterwards()

@@ -20,19 +20,19 @@ defmodule TexttileWeb.E2E.UnpublishedChangesFlowTest do
         conn
         |> sign_in()
         |> open_editor(article.id)
-        |> assert_has("#stateWord", text: "Live")
-        |> assert_has("#stateMain", text: "View")
-        |> fill_in("Title", with: "Harbor evenings")
-        |> assert_has("#stateWord", text: "Working copy saved")
-        |> assert_has("#stateMain", text: "Publish changes")
+        |> assert_visible_text("#stateWord", "Live")
+        |> assert_visible_text("#stateMain", "View")
+        |> fill(by_label("Title", exact: true), "Harbor evenings")
+        |> assert_visible_text("#stateWord", "Working copy saved")
+        |> assert_visible_text("#stateMain", "Publish changes")
 
       # the readers still have the published title
       assert Articles.as_read(Articles.get_article!(article.id)).title == "Harbor mornings"
 
       session
-      |> click_button("#stateMain", "Publish changes")
-      |> assert_has("#stateWord", text: "Live")
-      |> assert_has("#stateMain", text: "View")
+      |> click(button("Publish changes", exact: true))
+      |> assert_visible_text("#stateWord", "Live")
+      |> assert_visible_text("#stateMain", "View")
 
       assert Articles.as_read(Articles.get_article!(article.id)).title == "Harbor evenings"
     end
@@ -43,17 +43,13 @@ defmodule TexttileWeb.E2E.UnpublishedChangesFlowTest do
       conn
       |> sign_in()
       |> open_editor(article.id)
-      |> fill_in("Title", with: "Harbor evenings")
-      |> assert_has("#stateWord", text: "Working copy saved")
-      |> click("#stateChev")
-      |> click_button("#discardChangesRow", "Discard the changes")
-      |> click_button("Discard the changes")
-      |> assert_has("#stateWord", text: "Live")
-      |> evaluate(
-        "() => document.getElementById('edTitle').value",
-        [is_function: true],
-        &assert(&1 == "Harbor mornings")
-      )
+      |> fill(by_label("Title", exact: true), "Harbor evenings")
+      |> assert_visible_text("#stateWord", "Working copy saved")
+      |> click(by_css("#stateChev"))
+      |> click(by_css("#discardChangesRow"))
+      |> click(button("Discard the changes"))
+      |> assert_visible_text("#stateWord", "Live")
+      |> assert(value(by_label("Title", exact: true), "Harbor mornings"))
     end
 
     test "the Versions tab says which version the readers have", %{conn: conn, kb: kb} do
@@ -62,11 +58,11 @@ defmodule TexttileWeb.E2E.UnpublishedChangesFlowTest do
       conn
       |> sign_in()
       |> open_editor(article.id)
-      |> fill_in("Title", with: "Harbor evenings")
-      |> click_button("#stateMain", "Publish changes")
-      |> click_button(".tab", "Versions")
-      |> assert_has(".is-live", text: "live")
-      |> assert_has(".is-live", count: 1)
+      |> fill(by_label("Title", exact: true), "Harbor evenings")
+      |> click(button("Publish changes", exact: true))
+      |> click(by_css(".tab") |> filter(has_text: "Versions"))
+      |> assert_visible_text(".is-live", "live")
+      |> assert(count(by_css(".is-live"), 1))
     end
   end
 
@@ -78,14 +74,14 @@ defmodule TexttileWeb.E2E.UnpublishedChangesFlowTest do
       conn
       |> sign_in()
       |> open_editor(article.id)
-      |> fill_in("Title", with: "Harbor evenings")
-      |> assert_has("#stateWord", text: "Working copy saved")
+      |> fill(by_label("Title", exact: true), "Harbor evenings")
+      |> assert_visible_text("#stateWord", "Working copy saved")
 
       # signed in, the site shows the working copy and says so
       conn
       |> open_page(Articles.public_path(article))
-      |> assert_has("h1", text: "Harbor evenings")
-      |> assert_has("#unpublished", text: "Working copy")
+      |> assert_has(heading("Harbor evenings", level: 1))
+      |> assert_visible_text("#unpublished", "Working copy")
     end
 
     test "a reader gets the published text and no banner", %{conn: conn, kb: kb} do
@@ -95,13 +91,13 @@ defmodule TexttileWeb.E2E.UnpublishedChangesFlowTest do
       # this browser never signs in
       conn
       |> open_page(Articles.public_path(article))
-      |> assert_has("h1", text: "Harbor mornings")
-      |> refute_has("#unpublished")
+      |> assert_has(heading("Harbor mornings", level: 1))
+      |> refute_has(by_css("#unpublished"))
 
       conn
       |> open_page("/blog")
-      |> assert_has("a", text: "Harbor mornings")
-      |> refute_has("a", text: "Harbor evenings")
+      |> assert_has(link("Harbor mornings"))
+      |> refute_has(link("Harbor evenings"))
     end
   end
 
@@ -114,13 +110,13 @@ defmodule TexttileWeb.E2E.UnpublishedChangesFlowTest do
       conn
       |> sign_in()
       |> open("/admin/texts")
-      |> refute_has(".card .cm", text: "Unpublished edits")
+      |> refute_has(by_css(".card .cm") |> filter(has_text: "Unpublished edits"))
 
       {:ok, _} = Articles.update_text(article, %{title: "Harbor evenings"})
 
       conn
       |> open("/admin/texts")
-      |> assert_has(".card .cm", text: "Unpublished edits")
+      |> assert_visible_text(".card .cm", "Unpublished edits")
     end
   end
 
@@ -132,13 +128,13 @@ defmodule TexttileWeb.E2E.UnpublishedChangesFlowTest do
       conn
       |> sign_in()
       |> open("/admin/texts")
-      |> assert_has(".card .cm", text: "Klaus Breyer")
+      |> assert_visible_text(".card .cm", "Klaus Breyer")
 
       conn
       |> open_page("/blog")
-      |> assert_has(".card-wrap .cm", text: "Klaus Breyer")
+      |> assert_visible_text(".card-wrap .cm", "Klaus Breyer")
       |> open_page(Articles.public_path(article))
-      |> assert_has("#by", text: "Klaus Breyer")
+      |> assert_visible_text("#by", "Klaus Breyer")
     end
   end
 end
