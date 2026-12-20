@@ -7,7 +7,7 @@ defmodule Texttile.Settings.Theme do
   else that shapes a screen (how a field is drawn, the writing surface)
   belongs to the app and follows its updates. A stored theme keeps only
   the tokens it changes, so a colour nobody touched follows the default
-  too. See docs/decisions/031.
+  too. See docs/adr/031.
 
   Renaming or removing a token drops that value from every stored theme
   that set it, so say so in the release.
