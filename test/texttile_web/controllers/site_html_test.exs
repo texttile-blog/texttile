@@ -148,6 +148,19 @@ defmodule TexttileWeb.SiteHTMLTest do
       assert SiteHTML.gallery_shape(tiles(7)) == "gal-many gal-r1 gal-odd"
     end
 
+    test "a tile that takes a whole or half row comes at the reading size" do
+      # five: the first two share a row on a desk, the first fills a phone's row
+      assert Enum.map(0..4, &SiteHTML.gallery_size(tiles(5), &1)) ==
+               [:reading, :reading, :card, :card, :card]
+
+      # four: two rows of two on a desk
+      assert Enum.map(0..3, &SiteHTML.gallery_size(tiles(4), &1)) ==
+               [:reading, :reading, :reading, :reading]
+
+      # six: rows of three, an even count on a phone
+      assert Enum.uniq(Enum.map(0..5, &SiteHTML.gallery_size(tiles(6), &1))) == [:card]
+    end
+
     test "a picture alone fills the column, so it comes at the reading size" do
       assert SiteHTML.gallery_size(tiles(1)) == :reading
       assert SiteHTML.gallery_size(tiles(2)) == :card

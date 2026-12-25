@@ -84,9 +84,9 @@ defmodule TexttileWeb.CommentComponents do
         phx-no-format
       >{String.trim(@comment.body)}</p>
 
-      <%!-- The foot of the row: the entry the comment is on, and on a
-           phone the actions at the right end of the same line. On a
-           desk the actions close the name line instead. --%>
+      <%!-- The foot of the row: the entry the comment is on, and the
+           actions at the right end of the same line, a column down the
+           list at every width. --%>
       <div class="cmt-foot">
         <div class="cmt-sub">
           <span :if={@article} class="cmt-on">{gettext("on")} <.link

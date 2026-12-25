@@ -62,7 +62,7 @@
     <figure :if={@gallery != []} class={[gallery_wrap(@gallery), "mt-[36px]"]} id="gallery">
       <div class={["gal", gallery_shape(@gallery)]} id="gal">
         <a
-          :for={tile <- @gallery}
+          :for={{tile, index} <- Enum.with_index(@gallery)}
           id={"tile-#{tile.id}"}
           href={Images.url(tile.film || tile.original, :original)}
           data-full={Images.url(tile.still, :max)}
@@ -78,7 +78,7 @@
                size a picture in the text gets; a tile of a grid is a
                square and needs the card size and no more --%>
           <img
-            src={Images.url(tile.still, gallery_size(@gallery))}
+            src={Images.url(tile.still, gallery_size(@gallery, index))}
             alt={tile.description}
             loading="lazy"
           />

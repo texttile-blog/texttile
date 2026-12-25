@@ -214,7 +214,7 @@ msgstr "%{day}. %{month}"
 msgid "%{day} %{month} %{year}"
 msgstr "%{day}. %{month} %{year}"
 
-#: lib/texttile_web/components/stats_components.ex:155
+#: lib/texttile_web/components/stats_components.ex:168
 #, elixir-autogen, elixir-format
 msgid "%{day}: %{views}"
 msgstr "%{day}: %{views}"
@@ -244,7 +244,7 @@ msgstr "%{name} konnte nicht hochgeladen werden. Erneut versuchen oder entfernen
 msgid "%{name} is bigger than the %{roof} MB roof."
 msgstr "%{name} ist größer als die Grenze von %{roof} MB."
 
-#: lib/texttile_web/components/core_components.ex:568
+#: lib/texttile_web/components/core_components.ex:556
 #, elixir-autogen, elixir-format
 msgid "%{shown} of %{total}"
 msgstr "%{shown} von %{total}"
@@ -259,12 +259,12 @@ msgstr "%{site} schickt keine Mail mehr an diese Adresse."
 msgid "%{site}, sections menu"
 msgstr "%{site}, Menü der Bereiche"
 
-#: lib/texttile_web/components/core_components.ex:583
+#: lib/texttile_web/components/core_components.ex:571
 #, elixir-autogen, elixir-format
 msgid "%{size} KB"
 msgstr "%{size} KB"
 
-#: lib/texttile_web/components/core_components.ex:586
+#: lib/texttile_web/components/core_components.ex:574
 #, elixir-autogen, elixir-format
 msgid "%{size} MB"
 msgstr "%{size} MB"
@@ -281,8 +281,8 @@ msgid_plural ", %{names} are here"
 msgstr[0] ", %{names} ist hier"
 msgstr[1] ", %{names} sind hier"
 
-#: lib/texttile_web/controllers/site_html.ex:497
-#: lib/texttile_web/controllers/site_html.ex:505
+#: lib/texttile_web/controllers/site_html.ex:515
+#: lib/texttile_web/controllers/site_html.ex:523
 #: lib/texttile_web/live/import_live.ex:232
 #: lib/texttile_web/live/stats_live.ex:287
 #, elixir-autogen, elixir-format
@@ -305,7 +305,7 @@ msgid_plural "%{count} deleted comments wait here. A comment goes for good %{day
 msgstr[0] "1 gelöschter Kommentar wartet hier. Ein Kommentar ist %{days} Tage nach dem Löschen endgültig weg, und bis dahin setzt Wiederherstellen ihn zurück, wo er stand."
 msgstr[1] "%{count} gelöschte Kommentare warten hier. Ein Kommentar ist %{days} Tage nach dem Löschen endgültig weg, und bis dahin setzt Wiederherstellen ihn zurück, wo er stand."
 
-#: lib/texttile_web/components/core_components.ex:566
+#: lib/texttile_web/components/core_components.ex:554
 #: lib/texttile_web/controllers/site_html/tag.html.heex:19
 #: lib/texttile_web/live/import_live.ex:91
 #: lib/texttile_web/live/tags_live.ex:175
@@ -329,7 +329,7 @@ msgid_plural "%{count} tiles"
 msgstr[0] "1 Kachel"
 msgstr[1] "%{count} Kacheln"
 
-#: lib/texttile_web/components/stats_components.ex:157
+#: lib/texttile_web/components/stats_components.ex:170
 #: lib/texttile_web/live/stats_live.ex:174
 #: lib/texttile_web/live/stats_live.ex:192
 #, elixir-autogen, elixir-format
@@ -353,7 +353,7 @@ msgstr "Ein Kommentar braucht ein paar Worte. Es wurde nichts gespeichert."
 msgid "A deleted account"
 msgstr "Ein gelöschtes Konto"
 
-#: lib/texttile_web/live/settings_live.ex:942
+#: lib/texttile_web/live/settings_live.ex:946
 #, elixir-autogen, elixir-format
 msgid "A fixed page"
 msgstr "Eine feste Seite"
@@ -365,20 +365,20 @@ msgid "About"
 msgstr "Über"
 
 #: lib/texttile_web/controllers/site_html.ex:216
-#: lib/texttile_web/live/settings_live.ex:860
-#: lib/texttile_web/live/settings_live.ex:881
-#: lib/texttile_web/live/settings_live.ex:1716
+#: lib/texttile_web/live/settings_live.ex:864
+#: lib/texttile_web/live/settings_live.ex:885
+#: lib/texttile_web/live/settings_live.ex:1720
 #, elixir-autogen, elixir-format
 msgid "About this blog"
 msgstr "Über dieses Blog"
 
-#: lib/texttile_web/live/settings_live.ex:891
+#: lib/texttile_web/live/settings_live.ex:895
 #, elixir-autogen, elixir-format
 msgid "About this blog, Markdown"
 msgstr "Über dieses Blog, Markdown"
 
-#: lib/texttile_web/live/settings_live.ex:997
-#: lib/texttile_web/live/settings_live.ex:1718
+#: lib/texttile_web/live/settings_live.ex:1001
+#: lib/texttile_web/live/settings_live.ex:1722
 #, elixir-autogen, elixir-format
 msgid "Access"
 msgstr "Zugang"
@@ -437,7 +437,7 @@ msgstr "Ein Import läuft. Lass ihn erst zu Ende laufen"
 msgid "Another browser"
 msgstr "Ein anderer Browser"
 
-#: lib/texttile_web/live/settings_live.ex:1020
+#: lib/texttile_web/live/settings_live.ex:1024
 #, elixir-autogen, elixir-format
 msgid "Anyone can read the blog."
 msgstr "Jede und jeder kann das Blog lesen."
@@ -501,7 +501,7 @@ msgid "Blog"
 msgstr "Blog"
 
 #: lib/texttile_web/live/editor_live.ex:3177
-#: lib/texttile_web/live/settings_live.ex:1045
+#: lib/texttile_web/live/settings_live.ex:1049
 #, elixir-autogen, elixir-format
 msgid "Blog password"
 msgstr "Blog-Passwort"
@@ -538,7 +538,7 @@ msgstr "Fett (Strg oder Cmd + B)"
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: lib/texttile_web/live/settings_live.ex:1052
+#: lib/texttile_web/live/settings_live.ex:1056
 #, elixir-autogen, elixir-format
 msgid "Choose a password"
 msgstr "Wähle ein Passwort"
@@ -549,9 +549,9 @@ msgstr "Wähle ein Passwort"
 msgid "Close"
 msgstr "Schließen"
 
-#: lib/texttile_web/components/core_components.ex:375
-#: lib/texttile_web/components/core_components.ex:376
-#: lib/texttile_web/components/core_components.ex:418
+#: lib/texttile_web/components/core_components.ex:363
+#: lib/texttile_web/components/core_components.ex:364
+#: lib/texttile_web/components/core_components.ex:406
 #, elixir-autogen, elixir-format
 msgid "Code"
 msgstr "Code"
@@ -562,15 +562,15 @@ msgid "Comment"
 msgstr "Kommentar"
 
 #: lib/texttile_web/components/layouts.ex:55
-#: lib/texttile_web/controllers/site_html.ex:496
+#: lib/texttile_web/controllers/site_html.ex:514
 #: lib/texttile_web/controllers/site_html/article.html.heex:123
 #: lib/texttile_web/live/comments_live.ex:33
 #: lib/texttile_web/live/comments_live.ex:189
 #: lib/texttile_web/live/comments_live.ex:201
 #: lib/texttile_web/live/editor_live.ex:1809
 #: lib/texttile_web/live/editor_live.ex:1937
-#: lib/texttile_web/live/settings_live.ex:1062
-#: lib/texttile_web/live/settings_live.ex:1719
+#: lib/texttile_web/live/settings_live.ex:1066
+#: lib/texttile_web/live/settings_live.ex:1723
 #, elixir-autogen, elixir-format
 msgid "Comments"
 msgstr "Kommentare"
@@ -592,7 +592,7 @@ msgid "Confirmed. Your comment is under the entry now."
 msgstr "Bestätigt. Dein Kommentar steht jetzt unter dem Eintrag."
 
 #: lib/texttile_web/js_strings.ex:72
-#: lib/texttile_web/live/settings_live.ex:1525
+#: lib/texttile_web/live/settings_live.ex:1529
 #, elixir-autogen, elixir-format
 msgid "Copy"
 msgstr "Kopieren"
@@ -623,7 +623,7 @@ msgstr "Dez"
 msgid "December"
 msgstr "Dezember"
 
-#: lib/texttile_web/live/settings_live.ex:809
+#: lib/texttile_web/live/settings_live.ex:812
 #, elixir-autogen, elixir-format
 msgid "Default: the Texttile mark"
 msgstr "Vorgabe: das Texttile-Zeichen"
@@ -632,7 +632,7 @@ msgstr "Vorgabe: das Texttile-Zeichen"
 #: lib/texttile_web/js_strings.ex:52
 #: lib/texttile_web/live/comments_live.ex:430
 #: lib/texttile_web/live/editor_live.ex:2671
-#: lib/texttile_web/live/settings_live.ex:1149
+#: lib/texttile_web/live/settings_live.ex:1153
 #: lib/texttile_web/live/tags_live.ex:237
 #, elixir-autogen, elixir-format
 msgid "Delete"
@@ -648,12 +648,12 @@ msgstr "\"%{title}\" löschen?"
 msgid "Delete %{file}"
 msgstr "%{file} löschen"
 
-#: lib/texttile_web/live/settings_live.ex:1647
+#: lib/texttile_web/live/settings_live.ex:1651
 #, elixir-autogen, elixir-format
 msgid "Delete the account"
 msgstr "Konto löschen"
 
-#: lib/texttile_web/live/settings_live.ex:1645
+#: lib/texttile_web/live/settings_live.ex:1649
 #, elixir-autogen, elixir-format
 msgid "Delete the account of %{name}?"
 msgstr "Das Konto von %{name} löschen?"
@@ -715,7 +715,7 @@ msgstr "Erledigt. Haken entfernen."
 msgid "Downloads from: %{hosts}. Check this list for hosts you do not expect."
 msgstr "Downloads von: %{hosts}. Prüfe die Liste auf Hosts, die du nicht erwartest."
 
-#: lib/texttile_web/components/core_components.ex:553
+#: lib/texttile_web/components/core_components.ex:541
 #: lib/texttile_web/live/stats_live.ex:393
 #: lib/texttile_web/live/texts_live.ex:356
 #, elixir-autogen, elixir-format
@@ -764,7 +764,7 @@ msgstr "Leer heißt: sobald du veröffentlichst. Ein Datum in der Zukunft plant 
 
 #: lib/texttile_web/components/layouts.ex:48
 #: lib/texttile_web/components/layouts.ex:359
-#: lib/texttile_web/controllers/site_html.ex:421
+#: lib/texttile_web/controllers/site_html.ex:439
 #: lib/texttile_web/live/texts_live.ex:23
 #: lib/texttile_web/live/texts_live.ex:140
 #: lib/texttile_web/live/texts_live.ex:151
@@ -799,7 +799,7 @@ msgid "Everything that happened to this entry, newest first: your edits, the edi
 msgstr "Alles, was mit diesem Eintrag geschehen ist, das Neueste zuerst: deine Änderungen, die aller anderen Admins, jede Übernahme des Eintrags und jede Version, die jemand gesichert hat."
 
 #: lib/texttile_web/live/settings_live.ex:375
-#: lib/texttile_web/live/settings_live.ex:816
+#: lib/texttile_web/live/settings_live.ex:819
 #, elixir-autogen, elixir-format
 msgid "Favicon"
 msgstr "Favicon"
@@ -840,8 +840,8 @@ msgstr "Formatierung"
 msgid "Free to change while the entry is a draft."
 msgstr "Frei änderbar, solange der Eintrag ein Entwurf ist."
 
-#: lib/texttile_web/live/settings_live.ex:909
-#: lib/texttile_web/live/settings_live.ex:1717
+#: lib/texttile_web/live/settings_live.ex:913
+#: lib/texttile_web/live/settings_live.ex:1721
 #: lib/texttile_web/live/stats_live.ex:333
 #, elixir-autogen, elixir-format
 msgid "Front page"
@@ -883,7 +883,7 @@ msgstr "Gerade hier"
 msgid "Home"
 msgstr "Start"
 
-#: lib/texttile_web/components/core_components.ex:354
+#: lib/texttile_web/components/core_components.ex:342
 #, elixir-autogen, elixir-format
 msgid "Image"
 msgstr "Bild"
@@ -895,7 +895,7 @@ msgstr "Bild-Cache geleert · Größen entstehen bei Bedarf neu"
 
 #: lib/texttile_web/live/import_live.ex:20
 #: lib/texttile_web/live/import_live.ex:121
-#: lib/texttile_web/live/settings_live.ex:1614
+#: lib/texttile_web/live/settings_live.ex:1618
 #, elixir-autogen, elixir-format
 msgid "Import"
 msgstr "Import"
@@ -965,7 +965,7 @@ msgstr "Juni"
 msgid "Language"
 msgstr "Sprache"
 
-#: lib/texttile_web/live/settings_live.ex:921
+#: lib/texttile_web/live/settings_live.ex:925
 #, elixir-autogen, elixir-format
 msgid "Latest entries"
 msgstr "Neueste Einträge"
@@ -985,13 +985,13 @@ msgstr "Link"
 msgid "Link (Ctrl or Cmd + K)"
 msgstr "Link (Strg oder Cmd + K)"
 
-#: lib/texttile_web/components/core_components.ex:284
-#: lib/texttile_web/components/core_components.ex:285
+#: lib/texttile_web/components/core_components.ex:272
+#: lib/texttile_web/components/core_components.ex:273
 #, elixir-autogen, elixir-format
 msgid "List"
 msgstr "Liste"
 
-#: lib/texttile_web/components/core_components.ex:555
+#: lib/texttile_web/components/core_components.ex:543
 #: lib/texttile_web/live/texts_live.ex:85
 #: lib/texttile_web/live/texts_live.ex:358
 #, elixir-autogen, elixir-format
@@ -1010,7 +1010,7 @@ msgid "Log"
 msgstr "Protokoll"
 
 #: lib/texttile_web/live/settings_live.ex:374
-#: lib/texttile_web/live/settings_live.ex:773
+#: lib/texttile_web/live/settings_live.ex:776
 #, elixir-autogen, elixir-format
 msgid "Logo"
 msgstr "Logo"
@@ -1203,9 +1203,9 @@ msgstr "November"
 msgid "Now check your mail."
 msgstr "Sieh jetzt in dein Postfach."
 
-#: lib/texttile_web/components/core_components.ex:306
-#: lib/texttile_web/components/core_components.ex:307
-#: lib/texttile_web/components/core_components.ex:412
+#: lib/texttile_web/components/core_components.ex:294
+#: lib/texttile_web/components/core_components.ex:295
+#: lib/texttile_web/components/core_components.ex:400
 #, elixir-autogen, elixir-format
 msgid "Numbered list"
 msgstr "Nummerierte Liste"
@@ -1242,7 +1242,7 @@ msgstr "Ein Klick, und %{email} bekommt keine Mail mehr von %{site}."
 msgid "One mail is on its way to %{email}. Follow the link in it, and every new entry of %{site} lands in your mailbox."
 msgstr "Eine Mail ist unterwegs zu %{email}. Folge dem Link darin, und jeder neue Eintrag von %{site} landet in deinem Postfach."
 
-#: lib/texttile_web/live/settings_live.ex:946
+#: lib/texttile_web/live/settings_live.ex:950
 #, elixir-autogen, elixir-format
 msgid "One of your pages becomes the front door. The blog list keeps /blog either way. There are no pages yet: this choice unlocks with the first one you write."
 msgstr "Eine deiner Seiten wird die Eingangstür. Die Blogliste bleibt so oder so unter /blog. Es gibt noch keine Seiten: diese Wahl öffnet sich mit der ersten, die du schreibst."
@@ -1262,7 +1262,7 @@ msgstr "Das siehst nur du. Folge dem Link in der Mail, dann sehen es alle."
 msgid "Open the entry"
 msgstr "Eintrag öffnen"
 
-#: lib/texttile_web/live/settings_live.ex:1623
+#: lib/texttile_web/live/settings_live.ex:1627
 #, elixir-autogen, elixir-format
 msgid "Open the import"
 msgstr "Import öffnen"
@@ -1325,7 +1325,7 @@ msgstr "Passwort"
 msgid "Password changed · just now"
 msgstr "Passwort geändert · gerade eben"
 
-#: lib/texttile_web/live/settings_live.ex:1034
+#: lib/texttile_web/live/settings_live.ex:1038
 #, elixir-autogen, elixir-format
 msgid "Password-protected"
 msgstr "Passwortgeschützt"
@@ -1355,7 +1355,7 @@ msgstr "Einen Kommentar schreiben"
 msgid "Post comment"
 msgstr "Kommentar abschicken"
 
-#: lib/texttile_web/live/settings_live.ex:867
+#: lib/texttile_web/live/settings_live.ex:871
 #, elixir-autogen, elixir-format
 msgid "Preview"
 msgstr "Vorschau"
@@ -1383,7 +1383,7 @@ msgstr "Vorige Kachel"
 msgid "Protected once the blog password below is set"
 msgstr "Geschützt, sobald das Blog-Passwort unten gesetzt ist"
 
-#: lib/texttile_web/live/settings_live.ex:1017
+#: lib/texttile_web/live/settings_live.ex:1021
 #, elixir-autogen, elixir-format
 msgid "Public"
 msgstr "Öffentlich"
@@ -1418,7 +1418,7 @@ msgstr "Jetzt veröffentlichen"
 msgid "Publishes the entry now. A future publish date in the settings schedules it instead."
 msgstr "Veröffentlicht den Eintrag sofort. Ein Datum in der Zukunft in den Einstellungen plant ihn stattdessen ein."
 
-#: lib/texttile_web/components/core_components.ex:353
+#: lib/texttile_web/components/core_components.ex:341
 #, elixir-autogen, elixir-format
 msgid "Put an image in the text, at the caret"
 msgstr "Ein Bild in den Text setzen, an der Schreibmarke"
@@ -1472,7 +1472,7 @@ msgid "Request a new link"
 msgstr "Neuen Link anfordern"
 
 #: lib/texttile_web/live/editor_live.ex:2698
-#: lib/texttile_web/live/settings_live.ex:1445
+#: lib/texttile_web/live/settings_live.ex:1449
 #, elixir-autogen, elixir-format
 msgid "Reset"
 msgstr "Zurücksetzen"
@@ -1528,7 +1528,7 @@ msgid_plural "Saved · the next entry mails the new word to %{count} subscribers
 msgstr[0] "Gesichert · der nächste Eintrag mailt das neue Wort an 1 Abonnenten"
 msgstr[1] "Gesichert · der nächste Eintrag mailt das neue Wort an %{count} Abonnenten"
 
-#: lib/texttile_web/components/core_components.ex:554
+#: lib/texttile_web/components/core_components.ex:542
 #: lib/texttile_web/live/texts_live.ex:86
 #: lib/texttile_web/live/texts_live.ex:357
 #, elixir-autogen, elixir-format
@@ -1555,7 +1555,7 @@ msgid "Sections"
 msgstr "Bereiche"
 
 #: lib/texttile_web/controllers/link_html.ex:202
-#: lib/texttile_web/live/settings_live.ex:1176
+#: lib/texttile_web/live/settings_live.ex:1180
 #, elixir-autogen, elixir-format
 msgid "Send the link"
 msgstr "Link schicken"
@@ -1602,7 +1602,7 @@ msgstr "Passwort setzen und anmelden"
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: lib/texttile_web/components/stats_components.ex:193
+#: lib/texttile_web/components/stats_components.ex:206
 #: lib/texttile_web/controllers/site_html.ex:178
 #: lib/texttile_web/live/editor_live.ex:3171
 #, elixir-autogen, elixir-format
@@ -1650,7 +1650,7 @@ msgstr "Überall abmelden beendet alle, in jedem Browser."
 
 #: lib/texttile_web/controllers/site_html.ex:61
 #: lib/texttile_web/live/settings_live.ex:718
-#: lib/texttile_web/live/settings_live.ex:1715
+#: lib/texttile_web/live/settings_live.ex:1719
 #, elixir-autogen, elixir-format
 msgid "Site"
 msgstr "Site"
@@ -1665,7 +1665,7 @@ msgstr "Titel der Site"
 msgid "Someone"
 msgstr "Jemand"
 
-#: lib/texttile_web/components/stats_components.ex:192
+#: lib/texttile_web/components/stats_components.ex:205
 #, elixir-autogen, elixir-format
 msgid "Source"
 msgstr "Herkunft"
@@ -1695,7 +1695,7 @@ msgstr "Statistik-Seite"
 msgid "Stop answering %{path}"
 msgstr "%{path} nicht mehr beantworten"
 
-#: lib/texttile_web/live/settings_live.ex:1295
+#: lib/texttile_web/live/settings_live.ex:1299
 #, elixir-autogen, elixir-format
 msgid "Storage"
 msgstr "Speicher"
@@ -1742,13 +1742,13 @@ msgstr "Übernimm den Eintrag zuerst, das Wiederherstellen braucht ihn"
 msgid "Take the entry over from %{name}?"
 msgstr "Den Eintrag von %{name} übernehmen?"
 
-#: lib/texttile_web/components/core_components.ex:332
-#: lib/texttile_web/components/core_components.ex:415
+#: lib/texttile_web/components/core_components.ex:320
+#: lib/texttile_web/components/core_components.ex:403
 #, elixir-autogen, elixir-format
 msgid "Task list"
 msgstr "Aufgabenliste"
 
-#: lib/texttile_web/components/core_components.ex:331
+#: lib/texttile_web/components/core_components.ex:319
 #, elixir-autogen, elixir-format
 msgid "Task list. Click a box in the text to tick it."
 msgstr "Aufgabenliste. Klicke ein Kästchen im Text an, um es abzuhaken."
@@ -1928,7 +1928,7 @@ msgstr "Das alte Passwort gilt nicht mehr, sobald du ein neues setzt."
 msgid "The only account left: deleting it would leave nobody who can sign in."
 msgstr "Das letzte Konto: es zu löschen ließe niemanden übrig, der sich anmelden kann."
 
-#: lib/texttile_web/live/settings_live.ex:963
+#: lib/texttile_web/live/settings_live.ex:967
 #, elixir-autogen, elixir-format
 msgid "The page"
 msgstr "Die Seite"
@@ -1963,10 +1963,10 @@ msgstr "Der Upload ist fehlgeschlagen (%{reason})"
 msgid "The upload stopped at %{pct}%, so the file never reached the server. The text keeps a marker where the image belongs. Retry sends the same file again. Remove takes the marker out of the text."
 msgstr "Der Upload blieb bei %{pct}% stehen, die Datei hat den Server also nie erreicht. Der Text behält eine Markierung an der Stelle, an die das Bild gehört. Erneut versuchen schickt dieselbe Datei noch einmal. Entfernen nimmt die Markierung aus dem Text."
 
-#: lib/texttile_web/live/settings_live.ex:991
-#: lib/texttile_web/live/settings_live.ex:1216
-#: lib/texttile_web/live/settings_live.ex:1247
-#: lib/texttile_web/live/settings_live.ex:1315
+#: lib/texttile_web/live/settings_live.ex:995
+#: lib/texttile_web/live/settings_live.ex:1220
+#: lib/texttile_web/live/settings_live.ex:1251
+#: lib/texttile_web/live/settings_live.ex:1319
 #, elixir-autogen, elixir-format
 msgid "The value must be %{rule}."
 msgstr "Der Wert muss %{rule}."
@@ -1986,7 +1986,7 @@ msgstr "Der Wortlaut des Kommentars"
 msgid "The zip holds no bundle folders."
 msgstr "Das ZIP enthält keine Bündel-Ordner."
 
-#: lib/texttile_web/live/settings_live.ex:1408
+#: lib/texttile_web/live/settings_live.ex:1412
 #, elixir-autogen, elixir-format
 msgid "Theme"
 msgstr "Theme"
@@ -2122,18 +2122,18 @@ msgstr "Planung aufheben"
 msgid "Unscheduled · a draft again"
 msgstr "Planung aufgehoben · wieder ein Entwurf"
 
-#: lib/texttile_web/live/settings_live.ex:790
-#: lib/texttile_web/live/settings_live.ex:833
+#: lib/texttile_web/live/settings_live.ex:793
+#: lib/texttile_web/live/settings_live.ex:836
 #, elixir-autogen, elixir-format
 msgid "Upload"
 msgstr "Hochladen"
 
-#: lib/texttile_web/live/settings_live.ex:837
+#: lib/texttile_web/live/settings_live.ex:840
 #, elixir-autogen, elixir-format
 msgid "Upload a favicon"
 msgstr "Ein Favicon hochladen"
 
-#: lib/texttile_web/live/settings_live.ex:794
+#: lib/texttile_web/live/settings_live.ex:797
 #, elixir-autogen, elixir-format
 msgid "Upload a logo"
 msgstr "Ein Logo hochladen"
@@ -2144,8 +2144,8 @@ msgstr "Ein Logo hochladen"
 msgid "Upload the zip"
 msgstr "Das ZIP hochladen"
 
-#: lib/texttile_web/live/settings_live.ex:805
-#: lib/texttile_web/live/settings_live.ex:848
+#: lib/texttile_web/live/settings_live.ex:808
+#: lib/texttile_web/live/settings_live.ex:851
 #, elixir-autogen, elixir-format
 msgid "Use default"
 msgstr "Vorgabe benutzen"
@@ -2160,8 +2160,8 @@ msgstr "Bild %{index} als Vorschaubild benutzen"
 msgid "Used in the entries grid, on the front page and in link previews."
 msgstr "Steht im Raster der Einträge, auf der Startseite und in Linkvorschauen."
 
-#: lib/texttile_web/live/settings_live.ex:1098
-#: lib/texttile_web/live/settings_live.ex:1720
+#: lib/texttile_web/live/settings_live.ex:1102
+#: lib/texttile_web/live/settings_live.ex:1724
 #, elixir-autogen, elixir-format
 msgid "Users"
 msgstr "Konten"
@@ -2201,7 +2201,7 @@ msgstr "Aufrufe, letzte 14 Tage"
 msgid "What changed against the version from"
 msgstr "Was sich geändert hat gegenüber der Version vom"
 
-#: lib/texttile_web/live/settings_live.ex:893
+#: lib/texttile_web/live/settings_live.ex:897
 #, elixir-autogen, elixir-format
 msgid "Who writes here, and what this blog is. Markdown works: ## for a heading."
 msgstr "Wer hier schreibt, und was dieses Blog ist. Markdown geht: ## für eine Überschrift."
@@ -2290,7 +2290,7 @@ msgstr "Kommentare"
 msgid "converting"
 msgstr "wird umgewandelt"
 
-#: lib/texttile_web/components/stats_components.ex:199
+#: lib/texttile_web/components/stats_components.ex:212
 #, elixir-autogen, elixir-format
 msgid "direct"
 msgstr "direkt"
@@ -2315,7 +2315,7 @@ msgstr "hin"
 msgid "goes for good on"
 msgstr "endgültig weg am"
 
-#: lib/texttile_web/live/settings_live.ex:1121
+#: lib/texttile_web/live/settings_live.ex:1125
 #, elixir-autogen, elixir-format
 msgid "here now"
 msgstr "gerade hier"
@@ -2424,7 +2424,7 @@ msgstr "wird nicht importiert"
 msgid "yesterday"
 msgstr "gestern"
 
-#: lib/texttile_web/live/settings_live.ex:1112
+#: lib/texttile_web/live/settings_live.ex:1116
 #, elixir-autogen, elixir-format
 msgid "you"
 msgstr "du"
@@ -2501,7 +2501,7 @@ msgstr "%{name} schreibt in diesem Moment darin, und er geht so hinaus, wie er g
 msgid "%{name} is writing."
 msgstr "%{name} schreibt."
 
-#: lib/texttile_web/components/core_components.ex:588
+#: lib/texttile_web/components/core_components.ex:576
 #, elixir-autogen, elixir-format
 msgid "%{size} GB"
 msgstr "%{size} GB"
@@ -2511,17 +2511,17 @@ msgstr "%{size} GB"
 msgid "Email subscribers at go-live"
 msgstr "Abonnenten beim Livegang mailen"
 
-#: lib/texttile_web/live/settings_live.ex:1336
+#: lib/texttile_web/live/settings_live.ex:1340
 #, elixir-autogen, elixir-format
 msgid "Files"
 msgstr "Dateien"
 
-#: lib/texttile_web/live/settings_live.ex:1335
+#: lib/texttile_web/live/settings_live.ex:1339
 #, elixir-autogen, elixir-format
 msgid "Folder"
 msgstr "Ordner"
 
-#: lib/texttile_web/live/settings_live.ex:1365
+#: lib/texttile_web/live/settings_live.ex:1369
 #, elixir-autogen, elixir-format
 msgid "Free on this volume"
 msgstr "Frei auf diesem Volume"
@@ -2531,7 +2531,7 @@ msgstr "Frei auf diesem Volume"
 msgid "Goes out to the confirmed subscribers when this goes live on %{date}."
 msgstr "Geht an die bestätigten Abonnenten, wenn dieser Beitrag am %{date} live geht."
 
-#: lib/texttile_web/live/settings_live.ex:1312
+#: lib/texttile_web/live/settings_live.ex:1316
 #, elixir-autogen, elixir-format
 msgid "MB"
 msgstr "MB"
@@ -2596,7 +2596,7 @@ msgstr "Geplant für %{date} · ohne Mail"
 msgid "Scheduled for %{date} · the mail goes out then"
 msgstr "Geplant für %{date} · dann geht die Mail hinaus"
 
-#: lib/texttile_web/live/settings_live.ex:1337
+#: lib/texttile_web/live/settings_live.ex:1341
 #, elixir-autogen, elixir-format
 msgid "Size"
 msgstr "Größe"
@@ -2686,12 +2686,12 @@ msgid_plural "%{count} other tabs of yours"
 msgstr[0] "ein anderer Tab von dir"
 msgstr[1] "%{count} andere Tabs von dir"
 
-#: lib/texttile_web/live/settings_live.ex:1631
+#: lib/texttile_web/live/settings_live.ex:1635
 #, elixir-autogen, elixir-format
 msgid "This installation"
 msgstr "Diese Installation"
 
-#: lib/texttile_web/live/settings_live.ex:1629
+#: lib/texttile_web/live/settings_live.ex:1633
 #, elixir-autogen, elixir-format
 msgid "Version"
 msgstr "Version"
@@ -2716,27 +2716,27 @@ msgstr "%{when} von %{ip}"
 msgid "A backup token is in service · copy it now, it is shown once"
 msgstr "Ein Sicherungs-Token ist in Betrieb · kopiere ihn jetzt, er wird einmal gezeigt"
 
-#: lib/texttile_web/live/settings_live.ex:1592
+#: lib/texttile_web/live/settings_live.ex:1596
 #, elixir-autogen, elixir-format
 msgid "Any address"
 msgstr "Beliebige Adresse"
 
-#: lib/texttile_web/live/settings_live.ex:1477
+#: lib/texttile_web/live/settings_live.ex:1481
 #, elixir-autogen, elixir-format
 msgid "Backup"
 msgstr "Sicherung"
 
-#: lib/texttile_web/live/settings_live.ex:1556
+#: lib/texttile_web/live/settings_live.ex:1560
 #, elixir-autogen, elixir-format
 msgid "Create a token"
 msgstr "Token erzeugen"
 
-#: lib/texttile_web/live/settings_live.ex:1678
+#: lib/texttile_web/live/settings_live.ex:1682
 #, elixir-autogen, elixir-format
 msgid "Do this when a token may have got out, and after that whenever you like: the copies you already keep are untouched by it."
 msgstr "Mach das, wenn ein Token nach außen gelangt sein könnte, und sonst, wann du willst: Die Kopien, die du schon hast, bleiben davon unberührt."
 
-#: lib/texttile_web/live/settings_live.ex:1609
+#: lib/texttile_web/live/settings_live.ex:1613
 #, elixir-autogen, elixir-format
 msgid "Last fetched"
 msgstr "Zuletzt geholt"
@@ -2746,32 +2746,32 @@ msgstr "Zuletzt geholt"
 msgid "Nothing has been fetched yet"
 msgstr "Es wurde noch nichts geholt"
 
-#: lib/texttile_web/live/settings_live.ex:1668
+#: lib/texttile_web/live/settings_live.ex:1672
 #, elixir-autogen, elixir-format
 msgid "Replace it"
 msgstr "Ersetzen"
 
-#: lib/texttile_web/live/settings_live.ex:1667
+#: lib/texttile_web/live/settings_live.ex:1671
 #, elixir-autogen, elixir-format
 msgid "Replace the backup token?"
 msgstr "Sicherungs-Token ersetzen?"
 
-#: lib/texttile_web/live/settings_live.ex:1565
+#: lib/texttile_web/live/settings_live.ex:1569
 #, elixir-autogen, elixir-format
 msgid "Replace the token"
 msgstr "Token ersetzen"
 
-#: lib/texttile_web/live/settings_live.ex:1673
+#: lib/texttile_web/live/settings_live.ex:1677
 #, elixir-autogen, elixir-format
 msgid "The token in service stops opening anything the moment you confirm, and your backup machine gets nothing until you write the new one into its configuration."
 msgstr "Der Token in Betrieb öffnet nichts mehr, sobald du bestätigst, und dein Sicherungsrechner bekommt nichts, bis du den neuen in seine Konfiguration schreibst."
 
-#: lib/texttile_web/live/settings_live.ex:1517
+#: lib/texttile_web/live/settings_live.ex:1521
 #, elixir-autogen, elixir-format
 msgid "Token"
 msgstr "Token"
 
-#: lib/texttile_web/live/settings_live.ex:1539
+#: lib/texttile_web/live/settings_live.ex:1543
 #, elixir-autogen, elixir-format
 msgid "Write it into the configuration of your backup machine now. It is never shown again."
 msgstr "Schreib ihn jetzt in die Konfiguration deines Sicherungsrechners. Er wird nie wieder gezeigt."
@@ -2781,7 +2781,7 @@ msgstr "Schreib ihn jetzt in die Konfiguration deines Sicherungsrechners. Er wir
 msgid "Copied"
 msgstr "Kopiert"
 
-#: lib/texttile_web/live/settings_live.ex:1536
+#: lib/texttile_web/live/settings_live.ex:1540
 #, elixir-autogen, elixir-format
 msgid "The backup token"
 msgstr "Der Sicherungs-Token"
@@ -2921,7 +2921,7 @@ msgstr "Ein Link für ein Passwort gilt einmal: einen Tag für ein neues Passwor
 msgid "Address changed · just now"
 msgstr "Adresse geändert · gerade eben"
 
-#: lib/texttile_web/live/settings_live.ex:1160
+#: lib/texttile_web/live/settings_live.ex:1164
 #, elixir-autogen, elixir-format
 msgid "Invite an admin"
 msgstr "Admin einladen"
@@ -2931,7 +2931,7 @@ msgstr "Admin einladen"
 msgid "No account here has a password yet. The addresses in ADMIN_USERS have been mailed a link that sets one. While nobody can sign in, the server writes that link into its own log as well, so an installation whose mail does not leave still lets its first admin in."
 msgstr "Noch hat kein Konto hier ein Passwort. An die Adressen in ADMIN_USERS ging ein Link, der eines setzt. Solange sich niemand anmelden kann, schreibt der Server diesen Link auch in sein eigenes Log, damit eine Installation ohne Mailversand ihren ersten Admin trotzdem hereinlässt."
 
-#: lib/texttile_web/live/settings_live.ex:1139
+#: lib/texttile_web/live/settings_live.ex:1143
 #, elixir-autogen, elixir-format
 msgid "Send the link again"
 msgstr "Link noch einmal schicken"
@@ -2996,7 +2996,7 @@ msgstr "Dein Passwort"
 msgid "invited · waiting for its first password"
 msgstr "eingeladen · wartet auf sein erstes Passwort"
 
-#: lib/texttile_web/live/settings_live.ex:1172
+#: lib/texttile_web/live/settings_live.ex:1176
 #, elixir-autogen, elixir-format
 msgid "name@example.org"
 msgstr "name@example.org"
@@ -3026,12 +3026,12 @@ msgstr "Was Leser unter deinen Einträgen sehen. Deine Adresse bleibt privat."
 msgid "%{name} (deleted)"
 msgstr "%{name} (gelöscht)"
 
-#: lib/texttile_web/live/settings_live.ex:1659
+#: lib/texttile_web/live/settings_live.ex:1663
 #, elixir-autogen, elixir-format
 msgid "There is no undo, and the address is free again: you can invite it back as a new account. While it stands in ADMIN_USERS, the next start of the server invites it by itself, so take it out of there as well."
 msgstr "Es gibt kein Zurück, und die Adresse ist wieder frei: du kannst sie als neues Konto wieder einladen. Solange sie in ADMIN_USERS steht, lädt der nächste Start des Servers sie von selbst ein, nimm sie also auch dort heraus."
 
-#: lib/texttile_web/live/settings_live.ex:1653
+#: lib/texttile_web/live/settings_live.ex:1657
 #, elixir-autogen, elixir-format
 msgid "can no longer sign in from the moment you confirm, and every session open right now ends. What %{name} already wrote stays, and keeps this name: the entries, the images, the comments and every line of every Log belong to the site, not to the account. Readers see no difference; here the name says the account is gone."
 msgstr "kann sich ab dem Moment, in dem du bestätigst, nicht mehr anmelden, und jede gerade offene Sitzung endet. Was %{name} geschrieben hat, bleibt und behält diesen Namen: die Einträge, die Bilder, die Kommentare und jede Zeile jedes Protokolls gehören der Site, nicht dem Konto. Leser sehen keinen Unterschied; hier sagt der Name, dass es das Konto nicht mehr gibt."
@@ -3041,13 +3041,13 @@ msgstr "kann sich ab dem Moment, in dem du bestätigst, nicht mehr anmelden, und
 msgid "To the blog"
 msgstr "Zum Blog"
 
-#: lib/texttile_web/components/stats_components.ex:174
+#: lib/texttile_web/components/stats_components.ex:187
 #, elixir-autogen, elixir-format
 msgid "%{from} to %{to}"
 msgstr "%{from} bis %{to}"
 
 #: lib/texttile/i18n.ex:142
-#: lib/texttile_web/controllers/site_html.ex:483
+#: lib/texttile_web/controllers/site_html.ex:501
 #, elixir-autogen, elixir-format
 msgid "%{month} %{year}"
 msgstr "%{month} %{year}"
@@ -3156,17 +3156,17 @@ msgstr "gallery_descriptions benötigt eine ausdrücklich angegebene gallery-Lis
 msgid "Password: %{password}"
 msgstr "Passwort: %{password}"
 
-#: lib/texttile_web/controllers/site_html.ex:489
+#: lib/texttile_web/controllers/site_html.ex:507
 #, elixir-autogen, elixir-format
 msgid "Entries from %{period}."
 msgstr "Einträge aus %{period}."
 
-#: lib/texttile_web/controllers/site_html.ex:491
+#: lib/texttile_web/controllers/site_html.ex:509
 #, elixir-autogen, elixir-format
 msgid "Entries matching “%{q}” from %{period}."
 msgstr "Einträge zu „%{q}“ aus %{period}."
 
-#: lib/texttile_web/controllers/site_html.ex:490
+#: lib/texttile_web/controllers/site_html.ex:508
 #, elixir-autogen, elixir-format
 msgid "Entries matching “%{q}”."
 msgstr "Einträge zu „%{q}“."
@@ -3542,7 +3542,7 @@ msgstr "Kommentieren braucht JavaScript. Ohne JavaScript wird der Kommentar nich
 msgid "The link works for %{days} days. You confirm this address once. Every comment you write after that appears at once. If you did not write a comment on %{site}, ignore this mail."
 msgstr "Der Link gilt %{days} Tage. Du bestätigst diese Adresse einmal. Jeder Kommentar, den du danach schreibst, erscheint sofort. Wenn du auf %{site} keinen Kommentar geschrieben hast, lass diese Mail einfach liegen."
 
-#: lib/texttile_web/live/settings_live.ex:924
+#: lib/texttile_web/live/settings_live.ex:928
 #, elixir-autogen, elixir-format
 msgid "Published entries, newest first."
 msgstr "Veröffentlichte Einträge, die neuesten zuerst."
@@ -3591,7 +3591,7 @@ msgstr "Neues Passwort"
 msgid "Admin sign-in"
 msgstr "Admin-Anmeldung"
 
-#: lib/texttile_web/live/settings_live.ex:1424
+#: lib/texttile_web/live/settings_live.ex:1428
 #, elixir-autogen, elixir-format
 msgid "Edit theme.css"
 msgstr "theme.css bearbeiten"
@@ -3606,7 +3606,7 @@ msgstr "Mehr"
 msgid "Readers confirm by mail first; an address added here is confirmed at once."
 msgstr "Leser bestätigen zuerst per Mail; eine hier hinzugefügte Adresse ist sofort bestätigt."
 
-#: lib/texttile_web/live/settings_live.ex:1319
+#: lib/texttile_web/live/settings_live.ex:1323
 #, elixir-autogen, elixir-format
 msgid "The largest picture, video or import zip the site takes. A few minutes of phone video weigh a few hundred MB."
 msgstr "Das größte Bild, Video oder Import-ZIP, das die Seite annimmt. Ein paar Minuten Handyvideo wiegen einige hundert MB."
@@ -3616,7 +3616,7 @@ msgstr "Das größte Bild, Video oder Import-ZIP, das die Seite annimmt. Ein paa
 msgid "Comments appear at once. Spam is filtered either way."
 msgstr "Kommentare erscheinen sofort. Spam wird so oder so gefiltert."
 
-#: lib/texttile_web/live/settings_live.ex:1057
+#: lib/texttile_web/live/settings_live.ex:1061
 #, elixir-autogen, elixir-format
 msgid "Every entry mail carries it, so subscribers have it too."
 msgstr "Jede Mail zu einem Eintrag enthält es, also kennen es auch die Abonnenten."
@@ -3626,12 +3626,12 @@ msgstr "Jede Mail zu einem Eintrag enthält es, also kennen es auch die Abonnent
 msgid "One mail per new comment, to every admin. The reader's address is never in it."
 msgstr "Eine Mail pro neuem Kommentar, an jeden Admin. Die Adresse des Lesers steht nie darin."
 
-#: lib/texttile_web/live/settings_live.ex:1037
+#: lib/texttile_web/live/settings_live.ex:1041
 #, elixir-autogen, elixir-format
 msgid "One password for the whole blog. Search engines see nothing."
 msgstr "Ein Passwort für das ganze Blog. Suchmaschinen sehen nichts."
 
-#: lib/texttile_web/live/settings_live.ex:1180
+#: lib/texttile_web/live/settings_live.ex:1184
 #, elixir-autogen, elixir-format
 msgid "The link sets the first password. It works once, for a week."
 msgstr "Der Link setzt das erste Passwort. Er gilt einmal, eine Woche lang."
@@ -3653,22 +3653,22 @@ msgstr[1] "%{count} warten"
 msgid "Reply"
 msgstr "Antworten"
 
-#: lib/texttile_web/live/settings_live.ex:975
+#: lib/texttile_web/live/settings_live.ex:979
 #, elixir-autogen, elixir-format
 msgid "Entries per page"
 msgstr "Einträge pro Seite"
 
-#: lib/texttile_web/live/settings_live.ex:809
+#: lib/texttile_web/live/settings_live.ex:812
 #, elixir-autogen, elixir-format
 msgid "SVG, PNG, JPG or WebP."
 msgstr "SVG, PNG, JPG oder WebP."
 
-#: lib/texttile_web/live/settings_live.ex:1074
+#: lib/texttile_web/live/settings_live.ex:1078
 #, elixir-autogen, elixir-format
 msgid "Confirm comments by email"
 msgstr "Kommentare per Mail bestätigen"
 
-#: lib/texttile_web/live/settings_live.ex:1090
+#: lib/texttile_web/live/settings_live.ex:1094
 #, elixir-autogen, elixir-format
 msgid "Email new comments"
 msgstr "Neue Kommentare per Mail"
@@ -3744,22 +3744,22 @@ msgstr "Ab jetzt hat der Eintrag keine eigene Adresse mehr."
 msgid "From now on the entry is at %{address}."
 msgstr "Ab jetzt steht der Eintrag unter %{address}."
 
-#: lib/texttile_web/live/settings_live.ex:1460
+#: lib/texttile_web/live/settings_live.ex:1464
 #, elixir-autogen, elixir-format
 msgid "Not a theme token, so left out: %{names}"
 msgstr "Kein Theme-Token, darum weggelassen: %{names}"
 
-#: lib/texttile_web/live/settings_live.ex:1687
+#: lib/texttile_web/live/settings_live.ex:1691
 #, elixir-autogen, elixir-format
 msgid "Reset the theme"
 msgstr "Theme zurücksetzen"
 
-#: lib/texttile_web/live/settings_live.ex:1686
+#: lib/texttile_web/live/settings_live.ex:1690
 #, elixir-autogen, elixir-format
 msgid "Reset the theme?"
 msgstr "Theme zurücksetzen?"
 
-#: lib/texttile_web/live/settings_live.ex:1692
+#: lib/texttile_web/live/settings_live.ex:1696
 #, elixir-autogen, elixir-format
 msgid "The site wears the iris default again the moment you confirm. Your theme.css is gone, and there is no undo, so copy it first if you may want it back."
 msgstr "Sobald du bestätigst, trägt die Seite wieder die Iris-Vorgabe. Deine theme.css ist dann weg, und es gibt kein Zurück. Kopiere sie vorher, falls du sie noch brauchen könntest."
@@ -3769,17 +3769,17 @@ msgstr "Sobald du bestätigst, trägt die Seite wieder die Iris-Vorgabe. Deine t
 msgid "A token is in service, kept as a hash."
 msgstr "Ein Token ist in Betrieb, als Hash gespeichert."
 
-#: lib/texttile_web/live/settings_live.ex:1616
+#: lib/texttile_web/live/settings_live.ex:1620
 #, elixir-autogen, elixir-format
 msgid "Bring entries over from another blog: a zip of Markdown, settings and pictures."
 msgstr "Hol Einträge aus einem anderen Blog herüber: ein Zip mit Markdown, Einstellungen und Bildern."
 
-#: lib/texttile_web/live/settings_live.ex:1402
+#: lib/texttile_web/live/settings_live.ex:1406
 #, elixir-autogen, elixir-format
 msgid "Clear image cache"
 msgstr "Bild-Cache leeren"
 
-#: lib/texttile_web/live/settings_live.ex:1404
+#: lib/texttile_web/live/settings_live.ex:1408
 #, elixir-autogen, elixir-format
 msgid "Display sizes are made again when a page asks for them."
 msgstr "Anzeigegrößen entstehen neu, sobald eine Seite sie braucht."
@@ -3794,7 +3794,7 @@ msgstr "Neue Einträge per E-Mail, sonst nichts. Abmelden mit einem Klick."
 msgid "No token yet, so nothing is served."
 msgstr "Noch kein Token, also wird nichts ausgeliefert."
 
-#: lib/texttile_web/live/settings_live.ex:1330
+#: lib/texttile_web/live/settings_live.ex:1334
 #, elixir-autogen, elixir-format
 msgid "Space in use"
 msgstr "Belegter Platz"
@@ -3804,7 +3804,7 @@ msgstr "Belegter Platz"
 msgid "There is no entry at this address."
 msgstr "Unter dieser Adresse steht kein Eintrag."
 
-#: lib/texttile_web/live/settings_live.ex:1360
+#: lib/texttile_web/live/settings_live.ex:1364
 #, elixir-autogen, elixir-format
 msgid "Total"
 msgstr "Gesamt"
@@ -3819,7 +3819,7 @@ msgstr "Du bist angemeldet, also erscheint er sofort unter dem Eintrag."
 msgid "You comment as"
 msgstr "Du kommentierst als"
 
-#: lib/texttile_web/live/settings_live.ex:1398
+#: lib/texttile_web/live/settings_live.ex:1402
 #, elixir-autogen, elixir-format
 msgid "A copy of the volume is a copy of the site."
 msgstr "Eine Kopie des Volumes ist eine Kopie der Site."
@@ -3845,23 +3845,23 @@ msgstr "Ändern"
 msgid "Edit entry"
 msgstr "Eintrag bearbeiten"
 
-#: lib/texttile_web/live/settings_live.ex:1493
+#: lib/texttile_web/live/settings_live.ex:1497
 #, elixir-autogen, elixir-format
 msgid "On: a client with the token may fetch."
 msgstr "An: Ein Client mit dem Token darf holen."
 
-#: lib/texttile_web/live/settings_live.ex:1195
-#: lib/texttile_web/live/settings_live.ex:1721
+#: lib/texttile_web/live/settings_live.ex:1199
+#: lib/texttile_web/live/settings_live.ex:1725
 #, elixir-autogen, elixir-format
 msgid "Pictures & videos"
 msgstr "Bilder & Videos"
 
-#: lib/texttile_web/live/settings_live.ex:1570
+#: lib/texttile_web/live/settings_live.ex:1574
 #, elixir-autogen, elixir-format
 msgid "Read-only. Keep it like a password: the database holds every account and every reader's address."
 msgstr "Nur lesend. Bewahre ihn wie ein Passwort auf: Die Datenbank enthält jedes Konto und die Adresse jedes Lesers."
 
-#: lib/texttile_web/live/settings_live.ex:1601
+#: lib/texttile_web/live/settings_live.ex:1605
 #, elixir-autogen, elixir-format
 msgid "Separated by commas. Empty, the token alone decides. Behind a proxy it is a second lock, never the first."
 msgstr "Durch Kommas getrennt. Leer entscheidet der Token allein. Hinter einem Proxy ist das ein zweites Schloss, nie das erste."
@@ -3871,7 +3871,7 @@ msgstr "Durch Kommas getrennt. Leer entscheidet der Token allein. Hinter einem P
 msgid "reader-days"
 msgstr "Lesertage"
 
-#: lib/texttile_web/live/settings_live.ex:1584
+#: lib/texttile_web/live/settings_live.ex:1588
 #, elixir-autogen, elixir-format
 msgid "Allowed IP addresses"
 msgstr "Erlaubte IP-Adressen"
@@ -3907,17 +3907,17 @@ msgstr[1] "Alle %{count} Kommentare wiederherstellen"
 msgid "Account"
 msgstr "Konto"
 
-#: lib/texttile_web/live/settings_live.ex:1619
+#: lib/texttile_web/live/settings_live.ex:1623
 #, elixir-autogen, elixir-format
 msgid "See"
 msgstr "Siehe"
 
-#: lib/texttile_web/components/core_components.ex:439
+#: lib/texttile_web/components/core_components.ex:427
 #, elixir-autogen, elixir-format
 msgid "the format guide"
 msgstr "die Formatbeschreibung"
 
-#: lib/texttile_web/live/settings_live.ex:852
+#: lib/texttile_web/live/settings_live.ex:855
 #, elixir-autogen, elixir-format
 msgid "A square picture for the browser tab. SVG or PNG."
 msgstr "Ein quadratisches Bild für den Browser-Tab. SVG oder PNG."
@@ -3927,7 +3927,7 @@ msgstr "Ein quadratisches Bild für den Browser-Tab. SVG oder PNG."
 msgid "Show the comment now, before its reader confirms"
 msgstr "Den Kommentar jetzt zeigen, bevor sein Leser bestätigt"
 
-#: lib/texttile_web/live/settings_live.ex:1634
+#: lib/texttile_web/live/settings_live.ex:1638
 #, elixir-autogen, elixir-format
 msgid "Include this number when you report a problem."
 msgstr "Nenne diese Nummer, wenn du ein Problem meldest."
@@ -3959,28 +3959,28 @@ msgstr "Arbeitskopie"
 msgid "signed in as %{name}"
 msgstr "angemeldet als %{name}"
 
-#: lib/texttile_web/live/settings_live.ex:1410
+#: lib/texttile_web/live/settings_live.ex:1414
 #, elixir-autogen, elixir-format
 msgid "The colours of the blog and this admin area, in one CSS file. Your changes are kept when Texttile updates."
 msgstr "Die Farben des Blogs und dieses Adminbereichs, in einer CSS-Datei. Deine Änderungen bleiben, wenn Texttile aktualisiert wird."
 
-#: lib/texttile_web/live/settings_live.ex:1351
-#: lib/texttile_web/live/settings_live.ex:1395
+#: lib/texttile_web/live/settings_live.ex:1355
+#: lib/texttile_web/live/settings_live.ex:1399
 #, elixir-autogen, elixir-format
 msgid "Database"
 msgstr "Datenbank"
 
-#: lib/texttile_web/live/settings_live.ex:1199
+#: lib/texttile_web/live/settings_live.ex:1203
 #, elixir-autogen, elixir-format
 msgid "Largest picture size"
 msgstr "Größte Bildgröße"
 
-#: lib/texttile_web/live/settings_live.ex:1230
+#: lib/texttile_web/live/settings_live.ex:1234
 #, elixir-autogen, elixir-format
 msgid "Largest video size"
 msgstr "Größte Videogröße"
 
-#: lib/texttile_web/live/settings_live.ex:1219
+#: lib/texttile_web/live/settings_live.ex:1223
 #, elixir-autogen, elixir-format
 msgid "The longest side, in pixels. Originals are kept; smaller pictures are never enlarged."
 msgstr "Die längste Seite, in Pixeln. Die Originale bleiben; kleinere Bilder werden nie vergrößert."
@@ -3990,12 +3990,12 @@ msgstr "Die längste Seite, in Pixeln. Die Originale bleiben; kleinere Bilder we
 msgid "The zip is larger than %{limit}. Raise the roof in Settings > Storage > Upload size limit."
 msgstr "Das Zip ist größer als %{limit}. Heb die Grenze unter Einstellungen > Speicher > Größe eines Uploads an."
 
-#: lib/texttile_web/live/settings_live.ex:1298
+#: lib/texttile_web/live/settings_live.ex:1302
 #, elixir-autogen, elixir-format
 msgid "Upload size limit"
 msgstr "Größe eines Uploads"
 
-#: lib/texttile_web/live/settings_live.ex:1393
+#: lib/texttile_web/live/settings_live.ex:1397
 #, elixir-autogen, elixir-format
 msgid "Uploads"
 msgstr "Hochgeladene Dateien"
@@ -4021,7 +4021,7 @@ msgstr "Angezeigter Name"
 msgid "A comment stays hidden until its reader confirms the email address."
 msgstr "Ein Kommentar bleibt verborgen, bis der Leser seine E-Mail-Adresse bestätigt."
 
-#: lib/texttile_web/live/settings_live.ex:1250
+#: lib/texttile_web/live/settings_live.ex:1254
 #, elixir-autogen, elixir-format
 msgid "The longest side, in pixels. Each video is converted once, in the background; a new value applies to the next one."
 msgstr "Die längste Seite, in Pixeln. Jedes Video wird einmal im Hintergrund umgewandelt; ein neuer Wert gilt für das nächste."
@@ -4036,7 +4036,7 @@ msgstr "wie veröffentlicht"
 msgid "Add subscriber"
 msgstr "Abonnent hinzufügen"
 
-#: lib/texttile_web/components/stats_components.ex:216
+#: lib/texttile_web/components/stats_components.ex:229
 #, elixir-autogen, elixir-format
 msgctxt "thousands separator in a number"
 msgid ","
@@ -4122,12 +4122,12 @@ msgid_plural "%{count} tags"
 msgstr[0] "1 Tag"
 msgstr[1] "%{count} Tags"
 
-#: lib/texttile_web/live/settings_live.ex:903
+#: lib/texttile_web/live/settings_live.ex:907
 #, elixir-autogen, elixir-format
 msgid "A few lines about the blog, shown in the site footer."
 msgstr "Ein paar Zeilen über das Blog, im Fuß der Website."
 
-#: lib/texttile_web/live/settings_live.ex:950
+#: lib/texttile_web/live/settings_live.ex:954
 #, elixir-autogen, elixir-format
 msgid "A page you choose. The list of entries stays at"
 msgstr "Eine Seite deiner Wahl. Die Liste der Einträge bleibt unter"
@@ -4169,7 +4169,7 @@ msgstr "Titelbild"
 msgid "Details"
 msgstr "Details"
 
-#: lib/texttile_web/live/settings_live.ex:1490
+#: lib/texttile_web/live/settings_live.ex:1494
 #, elixir-autogen, elixir-format
 msgid "Enable backup downloads"
 msgstr "Backup-Downloads aktivieren"
@@ -4201,13 +4201,13 @@ msgstr "Importschritte"
 msgid "Inspect a day"
 msgstr "Tag ansehen"
 
-#: lib/texttile_web/live/settings_live.ex:1272
-#: lib/texttile_web/live/settings_live.ex:1722
+#: lib/texttile_web/live/settings_live.ex:1276
+#: lib/texttile_web/live/settings_live.ex:1726
 #, elixir-autogen, elixir-format
 msgid "Installation"
 msgstr "Installation"
 
-#: lib/texttile_web/live/settings_live.ex:1390
+#: lib/texttile_web/live/settings_live.ex:1394
 #, elixir-autogen, elixir-format
 msgid "Installation paths"
 msgstr "Installationspfade"
@@ -4237,8 +4237,8 @@ msgstr "Weitere Aktionen"
 msgid "More actions for %{name}'s comment"
 msgstr "Weitere Aktionen für den Kommentar von %{name}"
 
-#: lib/texttile_web/components/core_components.ex:394
-#: lib/texttile_web/components/core_components.ex:395
+#: lib/texttile_web/components/core_components.ex:382
+#: lib/texttile_web/components/core_components.ex:383
 #, elixir-autogen, elixir-format
 msgid "More formatting"
 msgstr "Weitere Formate"
@@ -4248,7 +4248,7 @@ msgstr "Weitere Formate"
 msgid "No date"
 msgstr "Kein Datum"
 
-#: lib/texttile_web/live/settings_live.ex:1495
+#: lib/texttile_web/live/settings_live.ex:1499
 #, elixir-autogen, elixir-format
 msgid "Off:"
 msgstr "Aus:"
@@ -4274,7 +4274,7 @@ msgstr "Leser bestätigen ihre Kommentare per E-Mail. Freigeben veröffentlicht 
 msgid "Review report"
 msgstr "Bericht prüfen"
 
-#: lib/texttile_web/live/settings_live.ex:1504
+#: lib/texttile_web/live/settings_live.ex:1508
 #, elixir-autogen, elixir-format
 msgid "Run"
 msgstr "Starte"
@@ -4309,7 +4309,7 @@ msgstr "Nur im Seitenmenü, wie Über."
 msgid "Step %{n} of 3"
 msgstr "Schritt %{n} von 3"
 
-#: lib/texttile_web/live/settings_live.ex:1290
+#: lib/texttile_web/live/settings_live.ex:1294
 #, elixir-autogen, elixir-format
 msgid "Storage, theme, backup, import and version."
 msgstr "Speicher, Design, Backup, Import und Version."
@@ -4366,12 +4366,12 @@ msgstr "Du bearbeitest"
 msgid "all live"
 msgstr "alle live"
 
-#: lib/texttile_web/live/settings_live.ex:1506
+#: lib/texttile_web/live/settings_live.ex:1510
 #, elixir-autogen, elixir-format
 msgid "from the repository on a machine you keep, and it downloads the database and every upload from here."
 msgstr "aus dem Repository auf einem Rechner deiner Wahl, dann werden Datenbank und alle Uploads heruntergeladen."
 
-#: lib/texttile_web/live/settings_live.ex:1496
+#: lib/texttile_web/live/settings_live.ex:1500
 #, elixir-autogen, elixir-format
 msgid "is closed."
 msgstr "ist geschlossen."
@@ -4386,7 +4386,7 @@ msgstr "keine live"
 msgid "on"
 msgstr "zu"
 
-#: lib/texttile_web/live/settings_live.ex:1352
+#: lib/texttile_web/live/settings_live.ex:1356
 #, elixir-autogen, elixir-format
 msgid "one SQLite file"
 msgstr "eine SQLite-Datei"

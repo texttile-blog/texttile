@@ -412,6 +412,24 @@ defmodule TexttileWeb.SiteHTML do
   def gallery_size(_gallery), do: :card
 
   @doc """
+  The size one tile of the grid fetches, by its place: a tile that takes
+  a whole row on a phone or half a row on a desk (see `gallery_shape/1`)
+  is two or three times a card wide, so it comes at the reading size and
+  stays sharp. Every other tile is a card.
+  """
+  def gallery_size(gallery, index) do
+    count = length(gallery)
+
+    wide? =
+      count >= 4 and
+        ((rem(count, 2) == 1 and index == 0) or
+           (rem(count, 3) == 1 and index < 4) or
+           (rem(count, 3) == 2 and index < 2))
+
+    if wide?, do: :reading, else: gallery_size(gallery)
+  end
+
+  @doc """
   The heading over the reader's list: the site description from
   Settings, which is the blog's own opening line, or the plain name of
   the list when there is none.

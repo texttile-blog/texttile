@@ -2607,7 +2607,7 @@ defmodule TexttileWeb.EditorLive do
                 </div>
                 <div
                   class={
-                    if(Visibility.live?(@article) && slug_hint(@article) == "",
+                    if(Visibility.live?(@article) && slug_hint(@article) in [nil, ""],
                       do: "sr",
                       else: "hint"
                     )

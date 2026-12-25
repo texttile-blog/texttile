@@ -6784,3 +6784,52 @@ h2:has(+ .overflow-x-auto) { margin-bottom: 16px !important; }
 
 /* The site's name stands apart from the screens it holds */
 @media (min-width: 768px) { .barnav { margin-left: 18px; } }
+
+/* The publish date stands as tall as every field, and its native input
+   stays inside the frame it lies under */
+.date-wrap { height: 40px; }
+.date-native, #edDate.date-native { min-height: 0 !important; }
+@media (max-width: 639px) { .date-wrap { height: 44px; } }
+
+/* FINAL PASS
+   The editor's tab row scrolls on a phone, and a scrolling row clips a
+   tab pulled over its rule, so the open tab's 2px rule stands above it */
+.tab, #textCol .ed-tabs-row .tab, #textCol nav[aria-label] .tab { margin-bottom: 0; }
+.tab { font-weight: 500; }
+.tab.on { font-weight: 600; }
+.tab .cnt { font-size: inherit; }
+
+/* the formatting bar's drawn icons a size up, as heavy as its letters */
+.mdb svg { width: 18px; height: 18px; stroke-width: 1.6; }
+
+/* The reader's search row stands on the page's own ground with a light
+   frame, so the blog's line and its pictures lead */
+body.site .searchrow input[type=search],
+body.site .searchrow select { background-color: transparent; border-color: var(--tt-rule); }
+body.site .searchrow input[type=search]:hover,
+body.site .searchrow select:hover { border-color: var(--tt-fieldline); }
+
+/* The reader's cards on a desk: 4:3 covers, as on a phone, so two rows
+   stand in view */
+@media (min-width: 600px) { body.site .card .cimg:not(.empty) { aspect-ratio: 4 / 3; } }
+@media (max-width: 599px) { body.site .card .cimg:not(.empty) { aspect-ratio: 4 / 3; } }
+
+/* Referrers on a desk: a bar as long as a share needs */
+@media (min-width: 640px) {
+  .reftab tr { grid-template-columns: 150px minmax(0, 320px) 48px; justify-content: start; }
+}
+
+/* The entry list's state marks a size up */
+.card .cm .st { width: 10px; height: 10px; }
+
+
+/* Tags under an entry's title: the underline clears the descenders */
+#meta .mtag { text-underline-offset: 5px; text-decoration-thickness: 1px; text-decoration-skip-ink: auto; }
+
+
+/* A comment row's foot reads as one line: the entry and Reply the same
+   size */
+.cmt .cmt-sub, .cmt .cmt-ent, .cmt .cmt-acts .btn { font-size: 13.5px; }
+
+/* Help under a choice keeps one line height everywhere */
+.note, .hint, .optnote, .opt .note { line-height: 1.5; }
