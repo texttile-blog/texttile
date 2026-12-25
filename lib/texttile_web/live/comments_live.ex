@@ -205,7 +205,7 @@ defmodule TexttileWeb.CommentsLive do
                 id="toggleSelect"
                 phx-click="toggle_select"
                 class={[
-                  "btn sm flex-none !h-[32px] !px-3",
+                  "btn sm flex-none !px-3.5",
                   @selecting && "!text-accent"
                 ]}
               >

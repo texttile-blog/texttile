@@ -2543,7 +2543,8 @@ textarea, .ed-cm { display: block; vertical-align: top; }
 /* a quotation reads in ink; its rule says it is a quotation */
 .prose blockquote { color: var(--tt-ink); }
 /* the editor's quotation as the reader's: ink, a 2px rule, 16px in */
-.ed-cm .cm-line.cm-mdquote, .ed-cm .cm-line.cm-mdquote *:not(.cm-mdqmark) { color: var(--tt-ink) !important; }
+.ed-cm .cm-line.cm-mdquote, .ed-cm .cm-line.cm-mdquote *:not(.cm-mdqmark, .cm-mdqmark *) { color: var(--tt-ink) !important; }
+.ed-cm .cm-mdqmark * { color: inherit !important; }
 .ed-cm .cm-mdquote { border-left-width: 2px !important; padding-left: 14px !important; }
 
 /* numbers stand on the first line of their row */
@@ -5313,13 +5314,14 @@ body.site .foot-band input::placeholder {
 .cmt-acts .btn.quiet:not(.rel):not(.danger):hover {
   color: var(--tt-ink);
 }
-/* About this blog editor matches the Entry editor's warm editorial serif surface */
+/* About this blog is written in the sans the reader's footer shows it
+   in, so the box looks like what it makes */
 #setting-about_markdown .cm-editor,
 #setting-about_markdown .cm-content,
 #setting-about_markdown .cm-line {
-  font-family: var(--tt-font-serif) !important;
-  font-size: 16px !important;
-  line-height: 1.62 !important;
+  font-family: var(--tt-font-sans) !important;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
 }
 /* One rule for all quiet destructive row actions (Remove in Newsletter, Delete in Settings/Comments):
    calm neutral ink at rest, rust only on hover/focus/confirm. */
@@ -6423,7 +6425,7 @@ body.site .textnav {
 @media (max-width: 999px) {
   .admin-col.setgrid .setnav { border-bottom: 0 !important; padding-bottom: 0 !important; }
 }
-.admin-col.setgrid .setbody .drow { padding-top: 10px; padding-bottom: 10px; }
+.admin-col.setgrid .setbody .drow { padding-top: 10px; padding-bottom: 10px; margin-top: 0; }
 .admin-col.setgrid .setbody .drow .hint { margin-top: 6px; font-size: 13px; line-height: 1.5; }
 
 /* ONE TAB: every row of tabs draws its open one the same way, a 2px
@@ -6504,3 +6506,46 @@ body.site .foot-band input::placeholder { color: color-mix(in srgb, var(--tt-ink
 
 /* The way to the entry before: a quiet label over the title it leads to */
 .textnav .lab { font-size: 13px; font-weight: 400; color: var(--tt-dim); }
+.ed-cm .cm-mdlmark *, .ed-cm .cm-mdhmark * { color: inherit !important; }
+
+/* The editor bar's state: the dot between Saved and Live stands as far
+   from the one as from the other */
+#topbar .ed-pubstate > span[aria-hidden] { margin: 0 6px 0 1px; }
+
+/* One header row on every admin screen: the title and its action stand
+   in a row 40px high, so the tabs under it start on the same line from
+   screen to screen, with or without a button */
+.admin-col .page-h { min-height: 40px; line-height: 40px; }
+#new-text, #toggleSelect { height: 38px !important; min-height: 38px !important; }
+@media (max-width: 639px) { #new-text, #toggleSelect { height: 40px !important; min-height: 40px !important; } }
+
+/* Settings on a phone: the section picker is the way through the
+   screen, not a field: it wears no frame, only its chevron, and a
+   hairline closes the row */
+@media (max-width: 999px) {
+  .setnav .setpick {
+    border-color: transparent; background-color: transparent; box-shadow: none;
+    padding-left: 0; font-weight: 600; font-size: 15px; color: var(--tt-ink);
+  }
+  .admin-col.setgrid .setnav { border-bottom: 1px solid var(--tt-hair) !important; padding-bottom: 4px !important; }
+}
+/* the note under a choice is the size of every note */
+.setbody .optnote, .setbody .note { font-size: 13px !important; color: var(--tt-dim); }
+
+/* Stats: the bars stand out from the paper, the figures share a grid
+   on a phone, and every section starts one step under the one before */
+.barc { background: #8a8378; }
+@media (max-width: 639px) {
+  #statsFigures { display: grid !important; grid-template-columns: 1fr 1fr 1.25fr; column-gap: 12px; }
+}
+#statsFigures + div { margin-top: 36px !important; margin-bottom: 16px !important; align-items: center; }
+
+/* Comments on a desk: a list as wide as its comments, so an action
+   stands near the words it acts on */
+@media (min-width: 640px) {
+  .admin-col:has(#commentsList) > div { max-width: 720px; }
+}
+
+/* The reader's metadata under a card and the way to the entry before */
+@media (min-width: 840px) { body.site .card-wrap .cm { font-size: 13.5px; } }
+.textnav { padding-top: 18px; padding-bottom: 18px; }

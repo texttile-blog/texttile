@@ -242,9 +242,6 @@ defmodule TexttileWeb.TextsLive do
                 <span :if={article.user} class="by" phx-no-format>{admin_name(article.user)}</span>
               </span>
               <span :if={cover = @covers[article.id]} class="cimg" style={cover_bg(cover)}></span>
-              <%!-- on a desk the covers stand in a column at the left, and
-                   an entry without one keeps its place in it, quietly --%>
-              <span :if={!@covers[article.id]} class="cimg empty" aria-hidden="true"></span>
             </.link>
             <a
               class="card-get"
