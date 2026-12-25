@@ -138,8 +138,14 @@ defmodule TexttileWeb.SiteHTMLTest do
     test "four and more leave the column for the wide grid" do
       for count <- 4..6 do
         assert SiteHTML.gallery_wrap(tiles(count)) == "wrap"
-        assert SiteHTML.gallery_shape(tiles(count)) == nil
       end
+    end
+
+    test "the wide grid names how its last row closes, so no tile stands alone" do
+      assert SiteHTML.gallery_shape(tiles(4)) == "gal-many gal-r1"
+      assert SiteHTML.gallery_shape(tiles(5)) == "gal-many gal-r2 gal-odd"
+      assert SiteHTML.gallery_shape(tiles(6)) == "gal-many"
+      assert SiteHTML.gallery_shape(tiles(7)) == "gal-many gal-r1 gal-odd"
     end
 
     test "a picture alone fills the column, so it comes at the reading size" do

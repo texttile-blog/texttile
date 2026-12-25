@@ -91,7 +91,8 @@ defmodule TexttileWeb.StatsComponents do
             >
               <i
                 class={[
-                  "block w-full min-h-[2px] rounded-t-[1px] sm:rounded-t-[2px]",
+                  "block w-full rounded-t-[1px] sm:rounded-t-[2px]",
+                  bar.views > 0 && "min-h-[2px]",
                   bar_colour(bar.views, @max),
                   @open && @open.from == bar.from && "!bg-accent"
                 ]}
@@ -101,7 +102,8 @@ defmodule TexttileWeb.StatsComponents do
             <i
               :if={is_nil(@pick)}
               class={[
-                "flex-1 min-h-[2px] rounded-t-[1px] sm:rounded-t-[2px]",
+                "flex-1 rounded-t-[1px] sm:rounded-t-[2px]",
+                bar.views > 0 && "min-h-[2px]",
                 bar_colour(bar.views, @max)
               ]}
               style={"height:#{height(bar.views, @top)}%"}
@@ -204,6 +206,9 @@ defmodule TexttileWeb.StatsComponents do
   defp bar_colour(_views, _max), do: "barc"
 
   defp height(_views, 0), do: 0
+  # a day without a view stands at nothing, so the empty days read as
+  # the baseline and not as a row of stubs over it
+  defp height(0, _max), do: 0
   defp height(views, max), do: max(round(views / max * 100), 1)
 
   # The top of the scale: round ceiling with headroom for the peak label

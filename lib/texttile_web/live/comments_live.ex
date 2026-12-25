@@ -205,8 +205,8 @@ defmodule TexttileWeb.CommentsLive do
                 id="toggleSelect"
                 phx-click="toggle_select"
                 class={[
-                  "btn sm flex-none !h-[36px] !px-3.5",
-                  @selecting && "!border-accent !text-accent"
+                  "btn sm flex-none !h-[32px] !px-3",
+                  @selecting && "!text-accent"
                 ]}
               >
                 {if @selecting, do: gettext("Done"), else: gettext("Select")}
@@ -229,16 +229,6 @@ defmodule TexttileWeb.CommentsLive do
                 {status_name(status)} <span class="num text-faint">{@counts[status]}</span>
               </.link>
             </nav>
-            <%!-- Concise one-line moderation guidance directly under tabs before decisions. --%>
-            <p class="note !text-[13.5px] mt-4 mb-3 max-w-[72ch]" id="commentsRule">
-              <%= if @require? do %>
-                {gettext(
-                  "Readers confirm their own comments by email. Approve to publish sooner; unconfirmed comments expire after 3 days."
-                )}
-              <% else %>
-                {comment_rule(@require?)}
-              <% end %>
-            </p>
           </div>
           <div class="mt-2">
             <div
@@ -305,6 +295,18 @@ defmodule TexttileWeb.CommentsLive do
                 />
               <% end %>
             </div>
+            <%!-- The rule the list follows, at its foot: the comments come
+                 first, and the rule is there for whoever wonders why one
+                 waits. --%>
+            <p class="note !text-[13px] mt-5 max-w-[72ch]" id="commentsRule">
+              <%= if @require? do %>
+                {gettext(
+                  "Readers confirm their own comments by email. Approve to publish sooner; unconfirmed comments expire after 3 days."
+                )}
+              <% else %>
+                {comment_rule(@require?)}
+              <% end %>
+            </p>
             <%!-- the three cells of the Entries pager. A step lands on the
              top of the list: the pager stands at its foot, and a patch
              alone would leave the admin down there. --%>

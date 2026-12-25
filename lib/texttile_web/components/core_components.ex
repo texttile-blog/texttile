@@ -213,7 +213,7 @@ defmodule TexttileWeb.CoreComponents do
         title={gettext("Heading. Click again for the next size.")}
         aria-label={gettext("Heading")}
       >
-        <span class="g font-serif font-semibold text-[15px] leading-none">H</span>
+        <span class="g font-sans font-semibold text-[15px] leading-none">H</span>
       </button>
       <button
         type="button"
@@ -222,7 +222,7 @@ defmodule TexttileWeb.CoreComponents do
         title={gettext("Bold (Ctrl or Cmd + B)")}
         aria-label={gettext("Bold")}
       >
-        <span class="g font-serif font-bold text-[15px] leading-none">B</span>
+        <span class="g font-sans font-bold text-[15px] leading-none">B</span>
       </button>
       <button
         type="button"
@@ -231,7 +231,7 @@ defmodule TexttileWeb.CoreComponents do
         title={gettext("Italic (Ctrl or Cmd + I)")}
         aria-label={gettext("Italic")}
       >
-        <span class="g font-serif italic font-semibold text-[15px] leading-none">I</span>
+        <span class="g font-sans italic font-medium text-[15.5px] leading-none">I</span>
       </button>
       <button
         type="button"

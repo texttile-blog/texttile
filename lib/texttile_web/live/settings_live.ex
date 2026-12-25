@@ -652,7 +652,7 @@ defmodule TexttileWeb.SettingsLive do
             <label for="setPick" class="sr">{gettext("Section")}</label>
             <select
               id="setPick"
-              class="setpick flex-1 min-w-0 max-w-[200px]"
+              class="setpick flex-1 min-w-0"
               aria-label={gettext("Jump to section")}
             >
               <option :for={{id, label} <- sections()} value={id}>{label}</option>

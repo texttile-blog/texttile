@@ -138,7 +138,8 @@ defmodule TexttileWeb.CommentsLiveTest do
       assert has_element?(view, "#commentsList", "No comments here.")
 
       {:ok, view, _html} = live(conn, ~p"/admin/comments?status=released")
-      assert has_element?(view, "#comment-#{comment.id}", "Approved")
+      assert has_element?(view, "#comment-#{comment.id}")
+      refute has_element?(view, "#comment-#{comment.id} .wait")
     end
 
     test "the statuses of the confirmation go with the setting", %{conn: conn} do

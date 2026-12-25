@@ -93,7 +93,6 @@ defmodule TexttileWeb.E2E.CommentsFlowTest do
         &assert(&1 == "none", "website link carries ::before #{inspect(&1)}")
       )
       |> click(button("Approve"))
-      |> assert_visible_text("#commentsList", "Approved")
       |> refute_has(by_css("#commentsList .wait"))
       |> open_page(Articles.public_path(article))
       |> assert_visible_text("#comment-count", "1 comment")

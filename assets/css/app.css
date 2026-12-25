@@ -1911,7 +1911,6 @@
   section.foot-band p, section.foot-band .about-md {
     font-size: 13.5px; line-height: 1.6; color: var(--tt-ink); max-width: 58ch;
   }
-  section.foot-band input { border-bottom-color: var(--b-rule); }
   /* the hint in the field stays a hint, one step behind the words
      around it and no further */
   section.foot-band ::placeholder { color: var(--tt-dim); }
@@ -1971,7 +1970,20 @@
 
   /* the reader gallery: the tile grid, and the lightbox behind it */
   .gal { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  @media (min-width: 900px) { .gal { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
+  /* Four and more on a phone: two to a row. An odd count opens with one
+     picture across the width, so the last row is never half empty. */
+  .gal.gal-odd > a:first-child { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+  /* Four and more on a wide screen: three to a row on a grid of six. The
+     tiles left over after the rows of three share a row of two instead
+     of standing alone. A tile of a row of two is 3:2, so its row stands
+     about as high as a row of three squares. */
+  @media (min-width: 900px) {
+    .gal.gal-many { grid-template-columns: repeat(6, 1fr); gap: 16px; }
+    .gal.gal-many > a { grid-column: span 2; aspect-ratio: 1; }
+    .gal.gal-many.gal-odd > a:first-child { grid-column: span 2; aspect-ratio: 1; }
+    .gal.gal-r1 > a:nth-last-child(-n + 4),
+    .gal.gal-r2 > a:nth-last-child(-n + 2) { grid-column: span 3; aspect-ratio: 3 / 2; }
+  }
   /* Four and more stand in the wide grid (see `gallery_wrap/1`). One
      fills the reading column, two halve it and three third it, at every
      width: two classes beat the grid above, so the count decides. */
@@ -2528,7 +2540,7 @@ textarea, .ed-cm { display: block; vertical-align: top; }
 /* a quotation reads in ink; its rule says it is a quotation */
 .prose blockquote { color: var(--tt-ink); }
 /* the editor's quotation as the reader's: ink, a 2px rule, 16px in */
-.ed-cm .cm-line.cm-mdquote, .ed-cm .cm-line.cm-mdquote * { color: var(--tt-ink) !important; }
+.ed-cm .cm-line.cm-mdquote, .ed-cm .cm-line.cm-mdquote *:not(.cm-mdqmark) { color: var(--tt-ink) !important; }
 .ed-cm .cm-mdquote { border-left-width: 2px !important; padding-left: 14px !important; }
 
 /* numbers stand on the first line of their row */
@@ -4202,10 +4214,13 @@ textarea.ed-title:focus {
   }
   #topbar.wide > .flex-1 { order: 2; }
   #topbar.wide > #stateBtn { order: 3; }
-  #topbar.wide > #jbar,
-  #topbar.wide > .edstat-bar {
-    display: none !important;
-  }
+  #topbar.wide > #jbar { display: none !important; }
+  /* the save state and the entry's state stand in the phone's bar too,
+     so no line of their own pushes the writing down */
+  #topbar.wide > .edstat-bar { display: inline-flex; order: 3; margin-right: 2px; }
+  #topbar.wide > .edstat-bar .st,
+  #topbar.wide > .edstat-bar .saved { font-size: 12.5px; }
+  #topbar.wide > #stateBtn { order: 4; }
   #topbar.wide #barBack {
     display: inline-flex;
     align-items: center;
@@ -4834,6 +4849,22 @@ body.site .searchrow select:focus {
     height: 40px;
     line-height: 38px;
     font-size: 16px;
+  }
+}
+/* The way through the archive is a tool, not the opening of the page:
+   it stands on the page's own ground, and on a wide screen it is as
+   wide as a search term needs, so the blog's line and the pictures
+   lead. */
+body.site .searchrow input[type=search],
+body.site .searchrow select { background-color: transparent; }
+body.site .searchrow input[type=search]:hover,
+body.site .searchrow select:hover { border-color: var(--tt-fieldline); }
+@media (min-width: 640px) {
+  body.site .searchrow {
+    grid-template-columns: minmax(0, 340px) auto;
+    justify-content: start;
+    margin-top: 22px;
+    margin-bottom: 32px !important;
   }
 }
 body.site .writer-out {
@@ -5964,7 +5995,6 @@ body.site .textnav {
   }
 }
 @media (max-width: 639px) {
-  #toggleSelect,
   #dayPick,
   .setnav .setpick,
   #new-text,
@@ -6132,21 +6162,6 @@ body.site .textnav {
   min-width: 0;
   white-space: nowrap;
 }
-.ed-mm-saved {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--tt-dim);
-  white-space: nowrap;
-  flex: none;
-}
-.ed-mm-saved.save-off { display: none; }
-.phx-client-error .ed-mm-saved.save-on,
-.phx-server-error .ed-mm-saved.save-on,
-.phx-late .ed-mm-saved.save-on { display: none; }
-.phx-client-error .ed-mm-saved.save-off,
-.phx-server-error .ed-mm-saved.save-off,
-.phx-late .ed-mm-saved.save-off { display: inline-flex; color: var(--tt-julia); }
 
 #tagPick .tagchip {
   text-decoration: none !important;
@@ -6212,13 +6227,9 @@ body.site .textnav {
   .known-strip a {
     font-size: 12px;
   }
-  #cards .card {
-    grid-template-columns: minmax(0, 1fr);
-    column-gap: 0;
-  }
-  #cards .card .cimg {
-    display: none;
-  }
+  /* the cover stays on a phone too: it is how an entry is found at a
+     glance, and the right end of the row is free for it */
+  #cards .card { grid-template-columns: minmax(0, 1fr); column-gap: 14px; }
   #cards .card .cm {
     font-size: 12.5px;
   }
@@ -6290,14 +6301,6 @@ body.site .textnav {
   align-items: center;
   gap: 5px;
 }
-.peak-swatch {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  background: #3e3b36;
-  flex: none;
-}
 
 .set-h-row {
   display: flex;
@@ -6360,8 +6363,133 @@ body.site .textnav {
   width: 100%;
   flex-basis: 100%;
 }
+/* help under a field and a note beside a control stand a size under the
+   label they explain, in the theme's quiet ink */
 .note, .hint, .drow .hint, .opt .note, .fig .l {
-  color: #4d4841;
-  font-size: 14px;
+  color: var(--tt-dim);
+  font-size: 13px;
   line-height: 1.5;
 }
+
+/* ==================================================================
+   COUNCIL POLISH · the rules a phone and a desk share after the
+   design review of December 2026. Each states what it replaces.
+   ================================================================== */
+
+/* A comment row's foot: the entry it is on, and the actions on the same
+   line, so a short comment takes three lines instead of four. On a phone
+   the actions close the line at the right edge; on a desk they follow
+   the entry, so they stand next to the comment they act on instead of
+   half a screen away. */
+.cmt-foot { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.cmt-foot > .cmt-sub { flex: 0 1 auto; min-width: 0; margin-top: 0; }
+.cmt .cmt-foot > .cmt-acts,
+.cmt.sel .cmt-foot > .cmt-acts { position: static; flex: none; margin: 0 -10px 0 auto; gap: 2px; }
+.cmt .cmt-acts .btn { font-size: 13.5px; }
+.cmt .cmt-top { padding-right: 0; }
+@media (min-width: 640px) {
+  .cmt .cmt-foot > .cmt-acts,
+  .cmt.sel .cmt-foot > .cmt-acts { margin: 0 0 0 14px; }
+}
+@media (max-width: 639px) {
+  .cmt.sel .cmt-foot { margin-left: -28px; }
+  .cmt.sel .cmt-foot > .cmt-sub { margin-left: 0; }
+}
+
+/* Stats: the three figures are the answer of the page, so they stand
+   larger than the headings under them, in the sans of every other
+   number on the screen. The peak day is the one bar in the accent, and
+   the bars of the referrers are thick enough to read as bars. */
+.fig .n { font-family: var(--tt-font-sans); font-size: 27px; font-weight: 600; letter-spacing: -.025em; }
+@media (min-width: 768px) { .fig .n { font-size: 32px; } }
+.bar-peak { background: var(--tt-accent); }
+.reftab .track, .reftab .track.share { height: 6px; border-radius: 3px; }
+@media (min-width: 640px) {
+  .reftab tr { grid-template-columns: 150px minmax(0, 1fr) 48px; }
+}
+
+/* The comment form: the note over the form sits as close to the fields
+   as a label does to its field, and the button is as tall as the fields */
+.cform .cf-lead { margin-bottom: 6px; }
+.cform .cf-act .btn { min-height: 40px; padding-left: 18px; padding-right: 18px; }
+
+/* Settings: every field of a section stands the same step from the
+   next one, and the help under a field is a size under its label. On a
+   desk the saved state closes the heading's row at the right edge. */
+@media (min-width: 1000px) {
+  .admin-col.setgrid > .set-head > div { justify-content: space-between; }
+}
+.admin-col.setgrid .setbody .drow { padding-top: 10px; padding-bottom: 10px; }
+.admin-col.setgrid .setbody .drow .hint { margin-top: 6px; font-size: 13px; line-height: 1.5; }
+
+/* ONE TAB: every row of tabs draws its open one the same way, a 2px
+   accent rule exactly as wide as the words and their count, all words on
+   one baseline. The space between tabs is a margin, so no padding
+   stretches the rule past the words. */
+#entriesFilter .seg-b, #commentFilter .seg-b, #statsWindows .seg-b {
+  padding-left: 0; padding-right: 0; margin: 0 22px -1px 0;
+}
+#entriesFilter .seg-b:last-child, #commentFilter .seg-b:last-child, #statsWindows .seg-b:last-child { margin-right: 0; }
+#entriesFilter .seg-b.on, #commentFilter .seg-b.on, #statsWindows .seg-b.on { margin-bottom: -1px; }
+.tab { padding-left: 0; padding-right: 0; margin-right: 24px; }
+.tab:last-child { margin-right: 0; }
+.ptab { padding-right: 0; margin-right: 20px; }
+
+/* A button says its word at the size of the text around it */
+.btn { font-size: 14px; }
+.btn.solid { font-size: 14.5px; font-weight: 600; }
+.btn.sm { font-size: 13.5px; }
+
+/* The reader's list on a phone: a cover is a picture, not a screen, so
+   it stands 3:2 and the next title comes up sooner; entries keep a
+   clear step between them. */
+@media (max-width: 599px) {
+  body.site .cards { row-gap: 36px; }
+  body.site .card .cimg:not(.empty) { aspect-ratio: 3 / 2; }
+}
+
+/* Entries on a desk: the cover stands at the left of its title, where
+   the eye that reads the title finds it. A row without a cover keeps
+   the column, so every title starts on one line. The search is as wide
+   as a search term, as on the reader's list. */
+@media (min-width: 640px) {
+  #cards .card, #cards .card.has-cover { grid-template-columns: 52px minmax(0, 1fr); column-gap: 16px; }
+  #cards .card .ct, #cards .card .cm { grid-column: 2; }
+  #cards .card .cimg { grid-column: 1; grid-row: 1 / span 2; }
+  #cards .card-get, #cards .card-slot:not(:has(.has-cover)) .card-get { right: 6px; }
+  #cards .card .cimg.empty { background: color-mix(in srgb, var(--tt-field) 60%, var(--tt-page)); box-shadow: none; }
+  .entries-tools { grid-template-columns: minmax(0, 340px) auto; justify-content: start; }
+}
+
+/* Draft and Scheduled marks in the quiet ink: a mark says the state, it
+   does not outweigh the titles */
+.card .cm .st.scheduled {
+  background: linear-gradient(90deg, var(--tt-faint) 50%, transparent 50%);
+  box-shadow: inset 0 0 0 1.5px var(--tt-faint);
+}
+.card .cm .st.draft { background: transparent; box-shadow: inset 0 0 0 1.5px var(--tt-faint); }
+
+/* Stats: every count in the sans of the figures, tabular */
+.toptab td, #otherPages td:last-child { font-family: var(--tt-font-sans); font-variant-numeric: tabular-nums; }
+
+/* The editor's side column is a panel next to the writing: its headings
+   are labels, not chapter titles, so the manuscript leads */
+#sideCol .set-h { font-family: var(--tt-font-sans); font-size: 15px; font-weight: 600; letter-spacing: 0; }
+
+/* The saved state in a bar is a quiet fact */
+#topbar.wide .edstat .saved { font-weight: 400; color: var(--tt-dim); }
+
+/* The editor's back link starts on the page margin, over the title:
+   the bar's 10px suits the other bars, whose first item is a button
+   with its own padding, and the back link has none */
+@media (max-width: 767px) { #topbar.bar-col.wide { padding-left: 16px; } }
+
+/* A field's hint in the reader's footer stays readable on white */
+body.site .foot-band input::placeholder { color: color-mix(in srgb, var(--tt-ink) 58%, var(--tt-paper)); }
+
+/* Stats: the day picker is a way in, not a field to fill: it wears no
+   frame until the pointer is on it, and the chart's heading leads */
+#dayPick { background-color: transparent; border-color: transparent; box-shadow: none; color: var(--tt-dim); font-weight: 500; padding-left: 8px; }
+#dayPick:hover, #dayPick:focus { border-color: var(--tt-fieldline); color: var(--tt-ink); }
+
+@media (max-width: 639px) { #cards .card .cimg.empty { display: none; } }

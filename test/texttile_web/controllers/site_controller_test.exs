@@ -300,7 +300,7 @@ defmodule TexttileWeb.SiteControllerTest do
       html = conn |> get(~p"/2026/03/01/many") |> html_response(200)
 
       refute "narrow" in classes(html, "#gallery")
-      assert classes(html, "#gal") == ["gal"]
+      assert classes(html, "#gal") == ["gal", "gal-many", "gal-r1"]
     end
 
     test "a picture in the text links its original and opens in the lightbox", %{conn: conn} do
