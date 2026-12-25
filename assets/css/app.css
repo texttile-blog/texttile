@@ -6737,3 +6737,50 @@ body.site .searchrow input[type=search]::placeholder, body.site .foot-band input
 .admin-col.setgrid .setbody .mark-pair > .drow { padding-top: 10px; padding-bottom: 10px; margin: 0; }
 .mark-pair > #logoRow { margin-top: 0; }
 .mark-pair { margin-top: 14px; }
+
+/* COMPOSITE FIELDS (an address, a size with its unit): the frame is the
+   field, 40px on a desk and 44px on a phone; the input inside it is
+   bare text and adds no height of its own */
+.addr { min-height: 40px; align-items: center; padding-top: 0; padding-bottom: 0; }
+.addr input { min-height: 0 !important; height: 38px; padding-top: 0; padding-bottom: 0; }
+@media (max-width: 639px) { .addr { min-height: 44px; } .addr input { height: 42px; } }
+
+/* Settings: every section ends one step above the next rule, in the one
+   rule colour */
+.admin-col.setgrid .setbody > form > label:has(+ #pwRow),
+.admin-col.setgrid .setbody > form > label:last-child { padding-bottom: 0; }
+.admin-col.setgrid .setbody > p.hint:has(+ #aboutPreview) { margin-bottom: 16px; }
+.admin-col.setgrid .setbody > div:has(> .set-h) { border-top-color: var(--tt-rule) !important; }
+
+/* Stats: both tables hang 16px under their headings */
+h2:has(+ .overflow-x-auto) { margin-bottom: 16px !important; }
+.toptab thead th, #otherPages thead th { padding-top: 0 !important; }
+
+/* Comments on a phone: the foot line sits close under the words, and
+   the row ends a step under it; the actions keep their tap height
+   without pushing the row apart */
+@media (max-width: 639px) {
+  .cmt { padding-top: 16px; padding-bottom: 12px; }
+  .cmt .cmt-foot { margin-top: 2px; }
+  .cmt .cmt-acts .btn, .cmt .cmt-more-btn { margin-top: -6px; margin-bottom: -6px; }
+}
+
+/* The day picker is a small tool beside the chart's heading */
+#dayPick { height: 32px !important; min-height: 32px !important; font-size: 13px; border-color: var(--tt-rule); }
+@media (max-width: 639px) { #dayPick { height: 36px !important; min-height: 36px !important; } }
+
+/* The editor's View: a secondary button like every other, its two
+   halves apart by a visible line */
+#topbar.wide .split.calm { background: var(--tt-paper); outline: 1px solid var(--tt-fieldline); outline-offset: -1px; }
+#topbar.wide .split.calm .div { display: block; width: 1px; height: 16px; background: var(--tt-rule); }
+#topbar.wide .split, #topbar.wide .split .main, #topbar.wide .split .chev { height: 36px; }
+@media (max-width: 767px) {
+  #topbar.wide .split, #topbar.wide .split .main, #topbar.wide .split .chev { height: 40px; }
+}
+
+/* The About box's bar: a quiet strip over the words */
+#aboutBar { background: color-mix(in srgb, var(--tt-page) 70%, var(--tt-paper)); min-height: 36px; }
+#aboutBar .mdb { height: 34px; }
+
+/* The site's name stands apart from the screens it holds */
+@media (min-width: 768px) { .barnav { margin-left: 18px; } }

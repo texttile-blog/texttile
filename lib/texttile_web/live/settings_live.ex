@@ -1163,8 +1163,8 @@ defmodule TexttileWeb.SettingsLive do
             <div class="drow">
               <label class="lab" for="invite-email">{gettext("Invite an admin")}</label>
               <span class="val">
-                <span class="flex flex-col sm:flex-row sm:items-center gap-2">
-                  <span class="w-full sm:flex-1 min-w-0">
+                <span class="flex flex-row items-center gap-2">
+                  <span class="flex-1 min-w-0">
                     <input
                       type="email"
                       id="invite-email"
@@ -1176,7 +1176,7 @@ defmodule TexttileWeb.SettingsLive do
                       placeholder={gettext("name@example.org")}
                     />
                   </span>
-                  <button class="btn w-full sm:w-auto flex-none" type="submit" id="invite-send">
+                  <button class="btn flex-none" type="submit" id="invite-send">
                     {gettext("Send the link")}
                   </button>
                 </span>
