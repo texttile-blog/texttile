@@ -1976,13 +1976,13 @@
   /* the reader gallery: the tile grid, and the lightbox behind it */
   .gal { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
   /* Four and more on a phone: two to a row. An odd count opens with one
-     picture across the width, so the last row is never half empty. */
-  .gal.gal-odd > a:first-child { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+     picture across the width, so the last row is never half empty. Every
+     tile is a square, at every width (AGENTS.md). */
+  .gal.gal-odd > a:first-child { grid-column: 1 / -1; aspect-ratio: 1; }
   /* Four and more on a wide screen: three to a row on a grid of six. The
      tiles left over after the rows of three open the gallery as a row of
-     two instead of standing alone at its end, so the first pictures are
-     the largest, as on a phone. A tile of a row of two is 3:2, so its row
-     stands about as high as a row of three squares. */
+     two larger squares instead of standing alone at its end, so the first
+     pictures are the largest, as on a phone. */
   @media (min-width: 900px) {
     .gal.gal-many { grid-template-columns: repeat(6, 1fr); gap: 16px; }
     .gal.gal-many > a { grid-column: span 2; aspect-ratio: 1; }
@@ -1990,7 +1990,7 @@
     .gal.gal-r1 > a:nth-child(-n + 4),
     .gal.gal-r2 > a:nth-child(-n + 2),
     .gal.gal-r1.gal-odd > a:first-child,
-    .gal.gal-r2.gal-odd > a:first-child { grid-column: span 3; aspect-ratio: 3 / 2; }
+    .gal.gal-r2.gal-odd > a:first-child { grid-column: span 3; aspect-ratio: 1; }
   }
   /* Four and more stand in the wide grid (see `gallery_wrap/1`). One
      fills the reading column, two halve it and three third it, at every
@@ -6461,12 +6461,10 @@ body.site .textnav {
 .btn.solid { font-size: 14.5px; font-weight: 600; }
 .btn.sm { font-size: 13.5px; }
 
-/* The reader's list on a phone: a cover is a picture, not a screen, so
-   it stands 3:2 and the next title comes up sooner; entries keep a
-   clear step between them. */
+/* The reader's list on a phone: entries keep a clear step between
+   them. Covers stay squares (AGENTS.md). */
 @media (max-width: 599px) {
   body.site .cards { row-gap: 36px; }
-  body.site .card .cimg:not(.empty) { aspect-ratio: 3 / 2; }
 }
 
 /* Entries on a desk: the search is as wide as a search term, as on the
@@ -6814,10 +6812,6 @@ body.site .searchrow select { background-color: transparent; border-color: var(-
 body.site .searchrow input[type=search]:hover,
 body.site .searchrow select:hover { border-color: var(--tt-fieldline); }
 
-/* The reader's cards on a desk: 4:3 covers, as on a phone, so two rows
-   stand in view */
-@media (min-width: 600px) { body.site .card .cimg:not(.empty) { aspect-ratio: 4 / 3; } }
-@media (max-width: 599px) { body.site .card .cimg:not(.empty) { aspect-ratio: 4 / 3; } }
 
 
 /* The entry list's state marks a size up */

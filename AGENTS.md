@@ -120,3 +120,7 @@ Walk this list before finishing a change and state which entries applied:
   nothing else reaches into it.
 - **E2E wait discipline:** Enter screens via `TexttileWeb.E2E` helpers and wait
   for live page and gallery `data-ready` before acting.
+- **Squares on the reader side:** A cover on the front page and tag archive
+  and every tile of an entry's gallery is a square (1:1), on a phone and on a
+  desk. A layout may make one tile a larger square, never a rectangle. A lone
+  picture under an entry keeps its own shape.
