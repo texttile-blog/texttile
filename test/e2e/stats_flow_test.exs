@@ -86,4 +86,29 @@ defmodule TexttileWeb.E2E.StatsFlowTest do
     |> open("/admin/texts/#{draft.id}?tab=stats")
     |> assert_visible_text("#tpStatsEmpty", "Drafts are invisible to readers")
   end
+
+  # DESIGN.md rule 5: the open tab's rule is as wide as its words, and a
+  # row of tabs stays one row on a phone.
+  test "the windows stand on one row of a phone, the open one's rule under its words",
+       %{conn: conn} do
+    conn
+    |> sign_in()
+    |> set_viewport_size(%{width: 390, height: 844})
+    |> open("/admin/stats")
+    |> assert_script(
+      """
+      () => {
+        const tabs = [...document.querySelectorAll('#statsWindows .seg-b')]
+        const rows = new Set(tabs.map(t => Math.round(t.getBoundingClientRect().top)))
+        const on = document.querySelector('#statsWindows .seg-b.on')
+        const range = document.createRange()
+        range.selectNodeContents(on)
+        const words = range.getBoundingClientRect()
+        const box = on.getBoundingClientRect()
+        return {rows: rows.size, overhang: Math.round(box.right - words.right)}
+      }
+      """,
+      &assert(&1 == %{"rows" => 1, "overhang" => 0}, "tabs: #{inspect(&1)}")
+    )
+  end
 end
