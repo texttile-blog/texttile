@@ -1974,15 +1974,18 @@
      picture across the width, so the last row is never half empty. */
   .gal.gal-odd > a:first-child { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
   /* Four and more on a wide screen: three to a row on a grid of six. The
-     tiles left over after the rows of three share a row of two instead
-     of standing alone. A tile of a row of two is 3:2, so its row stands
-     about as high as a row of three squares. */
+     tiles left over after the rows of three open the gallery as a row of
+     two instead of standing alone at its end, so the first pictures are
+     the largest, as on a phone. A tile of a row of two is 3:2, so its row
+     stands about as high as a row of three squares. */
   @media (min-width: 900px) {
     .gal.gal-many { grid-template-columns: repeat(6, 1fr); gap: 16px; }
     .gal.gal-many > a { grid-column: span 2; aspect-ratio: 1; }
     .gal.gal-many.gal-odd > a:first-child { grid-column: span 2; aspect-ratio: 1; }
-    .gal.gal-r1 > a:nth-last-child(-n + 4),
-    .gal.gal-r2 > a:nth-last-child(-n + 2) { grid-column: span 3; aspect-ratio: 3 / 2; }
+    .gal.gal-r1 > a:nth-child(-n + 4),
+    .gal.gal-r2 > a:nth-child(-n + 2),
+    .gal.gal-r1.gal-odd > a:first-child,
+    .gal.gal-r2.gal-odd > a:first-child { grid-column: span 3; aspect-ratio: 3 / 2; }
   }
   /* Four and more stand in the wide grid (see `gallery_wrap/1`). One
      fills the reading column, two halve it and three third it, at every
@@ -4856,7 +4859,7 @@ body.site .searchrow select:focus {
    wide as a search term needs, so the blog's line and the pictures
    lead. */
 body.site .searchrow input[type=search],
-body.site .searchrow select { background-color: transparent; }
+body.site .searchrow select { background-color: var(--tt-paper); border-color: var(--tt-fieldline); }
 body.site .searchrow input[type=search]:hover,
 body.site .searchrow select:hover { border-color: var(--tt-fieldline); }
 @media (min-width: 640px) {
@@ -6376,21 +6379,16 @@ body.site .textnav {
    design review of December 2026. Each states what it replaces.
    ================================================================== */
 
-/* A comment row's foot: the entry it is on, and the actions on the same
-   line, so a short comment takes three lines instead of four. On a phone
-   the actions close the line at the right edge; on a desk they follow
-   the entry, so they stand next to the comment they act on instead of
-   half a screen away. */
+/* A comment row's foot: the entry it is on, and the actions closing the
+   same line at the right edge, so a short comment takes three lines
+   instead of four and the actions of every row form one column. */
 .cmt-foot { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
-.cmt-foot > .cmt-sub { flex: 0 1 auto; min-width: 0; margin-top: 0; }
+.cmt-foot > .cmt-sub { flex: 1 1 auto; min-width: 0; margin-top: 0; }
 .cmt .cmt-foot > .cmt-acts,
 .cmt.sel .cmt-foot > .cmt-acts { position: static; flex: none; margin: 0 -10px 0 auto; gap: 2px; }
 .cmt .cmt-acts .btn { font-size: 13.5px; }
 .cmt .cmt-top { padding-right: 0; }
-@media (min-width: 640px) {
-  .cmt .cmt-foot > .cmt-acts,
-  .cmt.sel .cmt-foot > .cmt-acts { margin: 0 0 0 14px; }
-}
+
 @media (max-width: 639px) {
   .cmt.sel .cmt-foot { margin-left: -28px; }
   .cmt.sel .cmt-foot > .cmt-sub { margin-left: 0; }
@@ -6416,8 +6414,14 @@ body.site .textnav {
 /* Settings: every field of a section stands the same step from the
    next one, and the help under a field is a size under its label. On a
    desk the saved state closes the heading's row at the right edge. */
-@media (min-width: 1000px) {
-  .admin-col.setgrid > .set-head > div { justify-content: space-between; }
+.admin-col.setgrid > .set-head > div { justify-content: space-between; }
+/* the last field of a section ends where its words end, so every
+   section stands the same step above the rule of the next one */
+.admin-col.setgrid .setbody form > .drow:last-child { padding-bottom: 0; }
+/* on a phone the section picker is the way through the screen: as wide
+   as the screen, with no rule of its own under it */
+@media (max-width: 999px) {
+  .admin-col.setgrid .setnav { border-bottom: 0 !important; padding-bottom: 0 !important; }
 }
 .admin-col.setgrid .setbody .drow { padding-top: 10px; padding-bottom: 10px; }
 .admin-col.setgrid .setbody .drow .hint { margin-top: 6px; font-size: 13px; line-height: 1.5; }
@@ -6427,7 +6431,13 @@ body.site .textnav {
    one baseline. The space between tabs is a margin, so no padding
    stretches the rule past the words. */
 #entriesFilter .seg-b, #commentFilter .seg-b, #statsWindows .seg-b {
-  padding-left: 0; padding-right: 0; margin: 0 22px -1px 0;
+  padding-left: 0; padding-right: 0; margin: 0 18px -1px 0;
+}
+#entriesFilter .seg-b, #commentFilter .seg-b, #statsWindows .seg-b { flex: none; white-space: nowrap; }
+#entriesFilter, #commentFilter, #statsWindows { column-gap: 0; }
+@media (max-width: 639px) {
+  #entriesFilter, #commentFilter, #statsWindows { flex-wrap: nowrap; justify-content: flex-start; }
+  #entriesFilter .seg-b, #commentFilter .seg-b, #statsWindows .seg-b { margin-right: 15px; font-size: 14.5px; }
 }
 #entriesFilter .seg-b:last-child, #commentFilter .seg-b:last-child, #statsWindows .seg-b:last-child { margin-right: 0; }
 #entriesFilter .seg-b.on, #commentFilter .seg-b.on, #statsWindows .seg-b.on { margin-bottom: -1px; }
@@ -6448,16 +6458,9 @@ body.site .textnav {
   body.site .card .cimg:not(.empty) { aspect-ratio: 3 / 2; }
 }
 
-/* Entries on a desk: the cover stands at the left of its title, where
-   the eye that reads the title finds it. A row without a cover keeps
-   the column, so every title starts on one line. The search is as wide
-   as a search term, as on the reader's list. */
+/* Entries on a desk: the search is as wide as a search term, as on the
+   reader's list, and the facts of a row stand centred beside its cover */
 @media (min-width: 640px) {
-  #cards .card, #cards .card.has-cover { grid-template-columns: 52px minmax(0, 1fr); column-gap: 16px; }
-  #cards .card .ct, #cards .card .cm { grid-column: 2; }
-  #cards .card .cimg { grid-column: 1; grid-row: 1 / span 2; }
-  #cards .card-get, #cards .card-slot:not(:has(.has-cover)) .card-get { right: 6px; }
-  #cards .card .cimg.empty { background: color-mix(in srgb, var(--tt-field) 60%, var(--tt-page)); box-shadow: none; }
   .entries-tools { grid-template-columns: minmax(0, 340px) auto; justify-content: start; }
 }
 
@@ -6474,7 +6477,7 @@ body.site .textnav {
 
 /* The editor's side column is a panel next to the writing: its headings
    are labels, not chapter titles, so the manuscript leads */
-#sideCol .set-h { font-family: var(--tt-font-sans); font-size: 15px; font-weight: 600; letter-spacing: 0; }
+#sideCol .set-h, #sideCol .side-h { font-family: var(--tt-font-serif); font-size: 18px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; color: var(--tt-ink); }
 
 /* The saved state in a bar is a quiet fact */
 #topbar.wide .edstat .saved { font-weight: 400; color: var(--tt-dim); }
@@ -6489,7 +6492,15 @@ body.site .foot-band input::placeholder { color: color-mix(in srgb, var(--tt-ink
 
 /* Stats: the day picker is a way in, not a field to fill: it wears no
    frame until the pointer is on it, and the chart's heading leads */
-#dayPick { background-color: transparent; border-color: transparent; box-shadow: none; color: var(--tt-dim); font-weight: 500; padding-left: 8px; }
-#dayPick:hover, #dayPick:focus { border-color: var(--tt-fieldline); color: var(--tt-ink); }
+#dayPick { height: 32px !important; min-height: 32px !important; padding: 0 28px 0 10px; background-position: right 9px center; font-size: 13px; }
 
-@media (max-width: 639px) { #cards .card .cimg.empty { display: none; } }
+/* The editor's quotation hangs its mark, the way a list hangs its
+   bullet: a wrapped line starts under the words, not under the ">" */
+.ed-cm .cm-line.cm-mdquote:has(.cm-mdqmark) { padding-left: calc(18px + 1.02em) !important; text-indent: calc(-4px - 1.02em); }
+
+/* The reader's cards on a desk: the title carries the card under its
+   picture */
+@media (min-width: 840px) { body.site .cards .card .ct { font-size: 19px; line-height: 1.3; } }
+
+/* The way to the entry before: a quiet label over the title it leads to */
+.textnav .lab { font-size: 13px; font-weight: 400; color: var(--tt-dim); }

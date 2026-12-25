@@ -633,7 +633,7 @@ defmodule TexttileWeb.SettingsLive do
           <div class="flex items-baseline gap-3.5">
             <h1 class="page-h">{gettext("Settings")}</h1>
             <span
-              class="saved num hidden lg:inline-flex items-center whitespace-nowrap flex-none !text-[13px] !m-0 !p-0 !border-0"
+              class="saved num inline-flex items-center whitespace-nowrap flex-none !text-[13px] !m-0 !p-0 !border-0"
               id="savedSettings"
               phx-hook="SavedTicker"
               data-at={@saved_at}
@@ -657,9 +657,6 @@ defmodule TexttileWeb.SettingsLive do
             >
               <option :for={{id, label} <- sections()} value={id}>{label}</option>
             </select>
-            <span class="saved num setnav-saved inline-flex items-center whitespace-nowrap flex-none !text-[12.5px]">
-              {gettext("Autosaved")}
-            </span>
           </div>
           <a
             :for={{id, label} <- sections()}

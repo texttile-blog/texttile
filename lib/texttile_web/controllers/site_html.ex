@@ -388,11 +388,10 @@ defmodule TexttileWeb.SiteHTML do
   The shape of the tile grid, see `gallery_wrap/1`.
 
   Four and more stand three to a row on a wide screen and two to a row
-  on a phone. The count decides how the last row closes, so no tile
-  stands alone beside an empty space: `gal-r1` and `gal-r2` name what
-  is left over after the rows of three (the last tiles then share a
-  row of two), and `gal-odd` lets the first tile take the whole width
-  of a phone.
+  on a phone. The count decides the rows, so no tile stands alone beside
+  an empty space: `gal-r1` and `gal-r2` name what is left over after the
+  rows of three (the first tiles then share rows of two), and `gal-odd`
+  lets the first tile take the whole width of a phone.
   """
   def gallery_shape(gallery) when length(gallery) < 4, do: "gal-#{length(gallery)}"
 

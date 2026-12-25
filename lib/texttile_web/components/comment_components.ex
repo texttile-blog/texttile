@@ -41,7 +41,7 @@ defmodule TexttileWeb.CommentComponents do
           </span>
           <%!-- a comment that stands needs nothing, so its row names no
                state: only one that waits for its reader says so --%>
-          <span :if={@waiting} class="cmt-dot" aria-hidden="true">·</span>
+          <span class="cmt-dot" aria-hidden="true">·</span>
           <span class="cmt-when num" phx-no-format><time
               id={"cmt-at-#{@comment.id}"}
               datetime={DateTime.to_iso8601(@comment.inserted_at)}

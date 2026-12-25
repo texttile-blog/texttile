@@ -3098,7 +3098,7 @@ defmodule TexttileWeb.EditorLive do
                      pane still owes: whether this kind of entry mails
                      anybody at all. --%>
             <div class="mt-5 pt-4 border-t border-hair" id="notifyOpt">
-              <span class="lab block mb-1">{gettext("Newsletter")}</span>
+              <h2 class="side-h mb-1.5">{gettext("Newsletter")}</h2>
               <p :if={@article.type == "page"} class="text-[13px] leading-[1.5] text-dim">
                 {gettext("Pages never email anyone.")}
               </p>

@@ -297,8 +297,14 @@ defmodule TexttileWeb.CommentsLive do
             </div>
             <%!-- The rule the list follows, at its foot: the comments come
                  first, and the rule is there for whoever wonders why one
-                 waits. --%>
-            <p class="note !text-[13px] mt-5 max-w-[72ch]" id="commentsRule">
+                 waits. With confirmation on, it speaks of a button that
+                 only a waiting comment has, so it stands while one waits
+                 or while the list is empty and the rule is all there is. --%>
+            <p
+              :if={not @require? or @comments == [] or @counts["waiting"] > 0}
+              class="note !text-[13px] mt-5 max-w-[72ch]"
+              id="commentsRule"
+            >
               <%= if @require? do %>
                 {gettext(
                   "Readers confirm their own comments by email. Approve to publish sooner; unconfirmed comments expire after 3 days."
