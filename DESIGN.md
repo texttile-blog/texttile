@@ -34,6 +34,15 @@ an entry is fine; an entry without a rule or a guard is not finished.
 6. **A field keeps all four sides.** Never recolour one side of a field's
    frame to match the ground behind it. On a tinted band the frame stays the
    field's own colour, or the field reads as cut off.
+7. **A menu opens toward its room.** A menu whose button closes a row at
+   the right edge opens leftward (`right: 0`), so it stays on a phone's
+   screen.
+8. **A label leaves with its control.** When a breakpoint swaps one way
+   through a screen for another, hide the wrapper that holds the label and
+   the control, never the control alone.
+9. **The warning outlives the word.** When a bar runs short of room, drop
+   the state word, never the save warning. On a phone the editor keeps
+   `#stateOffline` and hides only `.ed-pubstate`.
 
 ## Verifying a screen
 
@@ -68,6 +77,40 @@ an entry is fine; an entry without a rule or a guard is not finished.
 
 Newest first. One entry per regression: what a person saw, why, why nobody
 saw it before, and what guards it now.
+
+### 2026-12-25: The phone editor lost its offline warning
+
+- **Seen:** in review of this pass, on a phone with the line gone, the
+  bar showed no "Not saved · offline"; a writer could type on unwarned.
+- **Cause:** the save state moved into the phone's bar, inside
+  `#stateWord` (`.st`). The phone rule that drops the state word while
+  the line is gone hid the whole `.st`, warning and all.
+- **Missed because:** the offline test ran at desktop width only.
+- **Rule:** 9.
+- **Guard:** the browser test "says so on a phone too" in
+  `test/e2e/transport_flow_test.exs`.
+
+### 2026-12-25: A comment's more menu ran off a phone's screen
+
+- **Seen:** in review, the menu opened rightward from a button that now
+  closes the row at the right edge.
+- **Cause:** `.cmt-more-pop` kept `left: 0` from when the actions started
+  at the left of the row.
+- **Missed because:** the screenshots show the menu closed.
+- **Rule:** 7.
+- **Guard:** the browser test "a comment's more menu opens inside a
+  phone's screen" in `test/e2e/comments_flow_test.exs`.
+
+### 2026-12-25: "Section" stood alone from 1000 to 1023px
+
+- **Seen:** in review, between 1000 and 1023px the phone picker's label
+  showed beside the sidebar while the picker itself was hidden.
+- **Cause:** the CSS hid `.setpick` from 1000px, and the wrapper's
+  `lg:hidden` only took effect from 1024px.
+- **Missed because:** screens were judged at 390px and 1280px.
+- **Rule:** 8.
+- **Guard:** the browser test "the section picker and its label leave
+  together for the sidebar" in `test/e2e/settings_flow_test.exs`.
 
 ### 2026-12-25: The open tab's rule ran past its label
 

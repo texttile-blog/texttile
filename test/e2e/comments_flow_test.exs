@@ -241,4 +241,20 @@ defmodule TexttileWeb.E2E.CommentsFlowTest do
     |> assert_has(by_css("#comment-name[value='Grandma Christel']"))
     |> assert_has(by_css("#comment-email[value='christel@example.org']"))
   end
+
+  # DESIGN.md rule 7: the actions close the row at its right edge, so
+  # their menu opens leftward and stays on a phone's screen.
+  test "a comment's more menu opens inside a phone's screen", %{conn: conn} do
+    Texttile.CommentsFixtures.wave!(published_post(), 1)
+
+    conn
+    |> sign_in()
+    |> set_viewport_size(%{width: 390, height: 844})
+    |> open("/admin/comments")
+    |> click(by_css(".cmt-more summary"))
+    |> assert_script(
+      "() => { const r = document.querySelector('.cmt-more[open] .cmt-more-pop').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth }",
+      &assert(&1 == true, "the menu leaves the screen")
+    )
+  end
 end
