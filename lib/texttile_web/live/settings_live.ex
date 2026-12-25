@@ -649,7 +649,7 @@ defmodule TexttileWeb.SettingsLive do
         <%!-- Sticky section switcher + autosave status on phones/tablets; sticky sidebar rail on desktop. --%>
         <nav class="setnav" id="setNav" phx-hook=".SetNav" aria-label={gettext("Sections")}>
           <div class="setnav-mobile lg:hidden flex items-center justify-between gap-2.5 w-full">
-            <label for="setPick" class="sr">{gettext("Section")}</label>
+            <label for="setPick" class="setnav-lab">{gettext("Section")}</label>
             <select
               id="setPick"
               class="setpick flex-1 min-w-0"
