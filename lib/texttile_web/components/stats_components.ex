@@ -147,12 +147,14 @@ defmodule TexttileWeb.StatsComponents do
   defp peak_index(series, max), do: Enum.find_index(series, &(&1.views == max))
 
   # The peak's date stands under its bar when there is a peak and it is
-  # far enough from both ends that the three dates never touch.
+  # far enough from both ends that the three dates never touch, on a
+  # phone's narrow axis too. The last date is right-aligned and wider
+  # than the first ("Dec 2026"), so the bound at the end is the tighter.
   defp peak_shown?(series, max) do
     count = length(series)
     index = max > 0 && peak_index(series, max)
 
-    count > 4 and is_integer(index) and index / count > 0.2 and index / count < 0.8
+    count > 4 and is_integer(index) and index / count > 0.2 and index / count < 0.65
   end
 
   # Where the middle of a bar stands across the chart, in percent: every

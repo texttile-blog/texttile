@@ -211,11 +211,16 @@
   .phx-late .save-on { display: none; }
   /* A phone bar cannot hold the warning and the state word and still
      leave a letter of the title, and of those three the state word is
-     the one nobody needs while the connection is gone. */
+     the one nobody needs while the connection is gone. In the editor
+     the warning stands inside the state group (#stateWord), so the
+     group stays and only its word goes. */
   @media (max-width: 639px) {
-    .phx-client-error .st,
-    .phx-server-error .st,
-    .phx-late .st { display: none; }
+    .phx-client-error .st:not(#stateWord),
+    .phx-server-error .st:not(#stateWord),
+    .phx-late .st:not(#stateWord),
+    .phx-client-error #stateWord .ed-pubstate,
+    .phx-server-error #stateWord .ed-pubstate,
+    .phx-late #stateWord .ed-pubstate { display: none; }
   }
 
   /* THE ADMIN COLUMN · every screen of the admin area stands in one
@@ -6829,3 +6834,17 @@ body.site .searchrow select:hover { border-color: var(--tt-fieldline); }
 
 /* Help under a choice keeps one line height everywhere */
 .note, .hint, .optnote, .opt .note { line-height: 1.5; }
+
+/* the "more" menu of a comment opens leftward from its button, which
+   now closes the row at the right edge */
+.cmt-foot .cmt-more-pop { left: auto; right: 0; }
+/* the phone's section picker and its label leave together where the
+   sidebar takes over */
+@media (min-width: 1000px) { .setnav .setnav-mobile { display: none !important; } }
+/* on a phone with the line gone, the editor's state word gives its room
+   to the warning (the layered rule above cannot beat the utility) */
+@media (max-width: 639px) {
+  .phx-client-error #stateWord .ed-pubstate,
+  .phx-server-error #stateWord .ed-pubstate,
+  .phx-late #stateWord .ed-pubstate { display: none; }
+}
