@@ -231,7 +231,7 @@ defmodule TexttileWeb.CoreComponents do
         title={gettext("Italic (Ctrl or Cmd + I)")}
         aria-label={gettext("Italic")}
       >
-        <span class="g font-sans italic font-medium text-[15.5px] leading-none">I</span>
+        <span class="g font-sans italic font-semibold text-[15.5px] leading-none">I</span>
       </button>
       <button
         type="button"
@@ -272,8 +272,8 @@ defmodule TexttileWeb.CoreComponents do
           stroke-linejoin="round"
           aria-hidden="true"
         >
-          <path d="M6.6 4.8C4.8 5.6 3.8 7 3.8 9v2a.7.7 0 0 0 .7.7h1.8a.7.7 0 0 0 .7-.7V9a.7.7 0 0 0-.7-.7H5.1c.1-1.2.6-2 1.6-2.7" />
-          <path d="M12.4 4.8C10.6 5.6 9.6 7 9.6 9v2a.7.7 0 0 0 .7.7h1.8a.7.7 0 0 0 .7-.7V9a.7.7 0 0 0-.7-.7h-1.2c.1-1.2.6-2 1.6-2.7" />
+          <path d="M3.5 3.5v9" />
+          <path d="M6.5 5h6M6.5 8h6M6.5 11h4" />
         </svg>
       </button>
       <button

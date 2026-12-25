@@ -332,7 +332,7 @@ defmodule TexttileWeb.StatsLive do
                       <%= if row.path == "/" do %>
                         {gettext("Front page")}
                       <% else %>
-                        <span class="font-mono text-[13px]">{row.path}</span>
+                        <span class="text-[14px]">{row.path}</span>
                       <% end %>
                     </td>
                     <td class="text-right num">{number(row.views)}</td>

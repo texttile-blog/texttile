@@ -6598,3 +6598,58 @@ body.site .foot-band input::placeholder { color: color-mix(in srgb, var(--tt-ink
 
 /* The way to the entry before, on a phone, is a strip, not a section */
 @media (max-width: 619px) { .textnav > * { padding: 8px 0 9px; } }
+
+/* An entry without a cover on a desk: a flat tile in the footer's tint
+   with a small page drawn in it, in the cover column */
+#cards .card .cimg.empty {
+  display: grid; place-items: center; color: var(--tt-faint);
+  background: color-mix(in srgb, var(--tt-field) 70%, var(--tt-page));
+  box-shadow: inset 0 0 0 1px var(--tt-hair);
+}
+#cards .card .cimg.empty svg { opacity: .7; }
+@media (max-width: 639px) { #cards .card .cimg.empty { display: none; } }
+
+/* The comment row's actions on a desk follow the entry they answer;
+   the "more" mark is a clear target in the ink of the words */
+@media (min-width: 640px) {
+  .cmt .cmt-foot > .cmt-sub { flex: 0 1 auto; }
+  .cmt .cmt-foot > .cmt-acts, .cmt.sel .cmt-foot > .cmt-acts { margin: 0 0 0 14px; }
+}
+.cmt-more-btn { width: 36px; height: 36px; padding: 0 !important; color: var(--tt-ink) !important; }
+.cmt-more-btn svg { width: 18px; height: 18px; }
+.cmt .cmt-ent { color: var(--tt-inksoft); }
+
+/* Settings: one rule between sections, in the colour of every rule.
+   On a phone the section picker is the screen's way through, a full
+   field over a hairline, with the step of a section before the first
+   heading */
+.admin-col.setgrid .setbody > .set-h:not(:first-child) { border-top-color: var(--tt-rule) !important; }
+@media (max-width: 999px) {
+  .setnav .setnav-lab { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .setnav .setpick { height: 44px !important; min-height: 44px !important; padding-right: 36px; background-position: right 14px center; }
+  .admin-col.setgrid .setnav { border-bottom: 1px solid var(--tt-rule) !important; padding-bottom: 16px !important; }
+}
+
+/* Stats: a tick over each named day; both tables hang at one distance
+   under their headings */
+.axis-tick { position: absolute; top: 0; width: 1px; height: 4px; background: var(--tt-faint); }
+#statsTop + * , #otherPages { margin-top: 0; }
+
+/* Every field wears one frame: the comment form's fields as well */
+.cform input[type=text], .cform input[type=email], .cform input[type=url], .cform textarea { border-color: var(--tt-fieldline); }
+
+/* Short explanations wrap without a lonely last word */
+.note, .hint, .f-note, .cf-lead { text-wrap: pretty; }
+
+/* Phone spacing: the reader's search row stands clear of the first
+   picture; an entry's title has room under the bar; the editor's title
+   stands clear of the tabs */
+@media (max-width: 639px) {
+  body.site .searchrow { margin-bottom: 24px !important; }
+}
+@media (max-width: 767px) {
+  #tp-text .ed-title { margin-top: 12px; }
+  #tp-text .mdbar:not(.is-compact) { margin-top: 10px; }
+}
+/* the About box's bar starts on the edge of the words under it */
+@media (pointer: coarse), (max-width: 639px) { #aboutBar { margin-left: -12px; } }

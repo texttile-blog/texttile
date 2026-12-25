@@ -112,16 +112,39 @@ defmodule TexttileWeb.StatsComponents do
           <% end %>
         </div>
       </div>
-      <div class="flex justify-between text-[12px] text-dim pt-[7px] pb-2 border-t border-faint">
-        <span>{axis_label(List.first(@series).from, @step)}</span>
-        <span :if={length(@series) > 4}>
+      <%!-- the dates under the chart: each named day has a tick on the
+           baseline over the middle of its own bar, so a date points at
+           the day it names; the middle one stands centred on its bar --%>
+      <div class="axis relative h-[31px] text-[12px] text-dim border-t border-faint">
+        <i class="axis-tick" style={"left:#{slot_centre(0, @series)}%"} aria-hidden="true"></i>
+        <i
+          :if={length(@series) > 4}
+          class="axis-tick"
+          style={"left:#{slot_centre(div(length(@series), 2), @series)}%"}
+          aria-hidden="true"
+        ></i>
+        <i
+          class="axis-tick"
+          style={"left:#{slot_centre(length(@series) - 1, @series)}%"}
+          aria-hidden="true"
+        ></i>
+        <span class="absolute left-0 top-[8px]">{axis_label(List.first(@series).from, @step)}</span>
+        <span
+          :if={length(@series) > 4}
+          class="absolute top-[8px] -translate-x-1/2 whitespace-nowrap"
+          style={"left:#{slot_centre(div(length(@series), 2), @series)}%"}
+        >
           {axis_label(Enum.at(@series, div(length(@series), 2)).from, @step)}
         </span>
-        <span>{axis_label(List.last(@series).to, @step)}</span>
+        <span class="absolute right-0 top-[8px]">{axis_label(List.last(@series).to, @step)}</span>
       </div>
     </div>
     """
   end
+
+  # Where the middle of a bar stands across the chart, in percent: every
+  # bar takes an equal share of the width.
+  defp slot_centre(index, series), do: Float.round((index + 0.5) / length(series) * 100, 3)
 
   # A series in months reaches over a year or more, so its ends carry
   # the year.
