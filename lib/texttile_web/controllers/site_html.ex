@@ -384,13 +384,50 @@ defmodule TexttileWeb.SiteHTML do
   def gallery_wrap(gallery) when length(gallery) < 4, do: "wrap narrow"
   def gallery_wrap(_gallery), do: "wrap"
 
-  @doc "The shape of the tile grid, see `gallery_wrap/1`."
+  @doc """
+  The shape of the tile grid, see `gallery_wrap/1`.
+
+  Four and more stand three to a row on a wide screen and two to a row
+  on a phone. The count decides the rows, so no tile stands alone beside
+  an empty space: `gal-r1` and `gal-r2` name what is left over after the
+  rows of three (the first tiles then share rows of two), and `gal-odd`
+  lets the first tile take the whole width of a phone.
+  """
   def gallery_shape(gallery) when length(gallery) < 4, do: "gal-#{length(gallery)}"
-  def gallery_shape(_gallery), do: nil
+
+  def gallery_shape(gallery) do
+    count = length(gallery)
+
+    [
+      "gal-many",
+      rem(count, 3) != 0 && "gal-r#{rem(count, 3)}",
+      rem(count, 2) == 1 && "gal-odd"
+    ]
+    |> Enum.filter(& &1)
+    |> Enum.join(" ")
+  end
 
   @doc "Which use a tile fetches its picture at: a picture alone fills the column."
   def gallery_size([_one]), do: :reading
   def gallery_size(_gallery), do: :card
+
+  @doc """
+  The size one tile of the grid fetches, by its place: a tile that takes
+  a whole row on a phone or half a row on a desk (see `gallery_shape/1`)
+  is two or three times a card wide, so it comes at the reading size and
+  stays sharp. Every other tile is a card.
+  """
+  def gallery_size(gallery, index) do
+    count = length(gallery)
+
+    wide? =
+      count >= 4 and
+        ((rem(count, 2) == 1 and index == 0) or
+           (rem(count, 3) == 1 and index < 4) or
+           (rem(count, 3) == 2 and index < 2))
+
+    if wide?, do: :reading, else: gallery_size(gallery)
+  end
 
   @doc """
   The heading over the reader's list: the site description from

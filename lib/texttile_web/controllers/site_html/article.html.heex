@@ -22,7 +22,7 @@
     <a href={~p"/admin/texts/#{@article.id}"}>{gettext("Back to the editor")}</a>
   </p>
   <article id="text" class="pb-[var(--tt-sec)]">
-    <div class="wrap narrow pt-[20px] sm:pt-[44px]">
+    <div class="wrap narrow pt-[32px] sm:pt-[44px]">
       <h1 class="f-h1">{Articles.display_title(@article)}</h1>
       <%!-- the line under the title: the day, who wrote it, the tags.
            Date and author stay together; tags sit in their own group so
@@ -62,7 +62,7 @@
     <figure :if={@gallery != []} class={[gallery_wrap(@gallery), "mt-[36px]"]} id="gallery">
       <div class={["gal", gallery_shape(@gallery)]} id="gal">
         <a
-          :for={tile <- @gallery}
+          :for={{tile, index} <- Enum.with_index(@gallery)}
           id={"tile-#{tile.id}"}
           href={Images.url(tile.film || tile.original, :original)}
           data-full={Images.url(tile.still, :max)}
@@ -78,7 +78,7 @@
                size a picture in the text gets; a tile of a grid is a
                square and needs the card size and no more --%>
           <img
-            src={Images.url(tile.still, gallery_size(@gallery))}
+            src={Images.url(tile.still, gallery_size(@gallery, index))}
             alt={tile.description}
             loading="lazy"
           />

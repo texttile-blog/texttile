@@ -213,7 +213,7 @@ defmodule TexttileWeb.CoreComponents do
         title={gettext("Heading. Click again for the next size.")}
         aria-label={gettext("Heading")}
       >
-        <span class="g font-serif font-semibold text-[15px] leading-none">H</span>
+        <span class="g font-sans font-semibold text-[16px] leading-none">H</span>
       </button>
       <button
         type="button"
@@ -222,7 +222,7 @@ defmodule TexttileWeb.CoreComponents do
         title={gettext("Bold (Ctrl or Cmd + B)")}
         aria-label={gettext("Bold")}
       >
-        <span class="g font-serif font-bold text-[15px] leading-none">B</span>
+        <span class="g font-sans font-semibold text-[16px] leading-none">B</span>
       </button>
       <button
         type="button"
@@ -231,7 +231,7 @@ defmodule TexttileWeb.CoreComponents do
         title={gettext("Italic (Ctrl or Cmd + I)")}
         aria-label={gettext("Italic")}
       >
-        <span class="g font-serif italic font-semibold text-[15px] leading-none">I</span>
+        <span class="g font-sans italic font-semibold text-[16.5px] leading-none">I</span>
       </button>
       <button
         type="button"
@@ -262,19 +262,7 @@ defmodule TexttileWeb.CoreComponents do
         title={gettext("Quote")}
         aria-label={gettext("Quote")}
       >
-        <svg
-          class="g"
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.4"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M6.6 4.8C4.8 5.6 3.8 7 3.8 9v2a.7.7 0 0 0 .7.7h1.8a.7.7 0 0 0 .7-.7V9a.7.7 0 0 0-.7-.7H5.1c.1-1.2.6-2 1.6-2.7" />
-          <path d="M12.4 4.8C10.6 5.6 9.6 7 9.6 9v2a.7.7 0 0 0 .7.7h1.8a.7.7 0 0 0 .7-.7V9a.7.7 0 0 0-.7-.7h-1.2c.1-1.2.6-2 1.6-2.7" />
-        </svg>
+        <span class="g font-sans font-semibold text-[26px] leading-none translate-y-[6px]">&ldquo;</span>
       </button>
       <button
         :if={!@compact}

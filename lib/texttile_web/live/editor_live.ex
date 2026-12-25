@@ -1580,9 +1580,7 @@ defmodule TexttileWeb.EditorLive do
                 data-saved-label={
                   if @pending, do: gettext("Working copy saved"), else: gettext("Saved")
                 }
-                data-saved-short={
-                  if @pending, do: gettext("Working copy saved"), else: gettext("Saved")
-                }
+                data-saved-short={gettext("Saved")}
               >
                 <span data-words>{if @pending,
                   do: gettext("Working copy saved"),
@@ -1591,7 +1589,7 @@ defmodule TexttileWeb.EditorLive do
               <span class="saved warn whitespace-nowrap save-off !m-0 !p-0" id="stateOffline">
                 {gettext("Not saved · offline")}
               </span>
-              <span :if={!@pending} class="ed-pubstate hidden md:inline-flex items-center">
+              <span :if={!@pending} class="ed-pubstate inline-flex items-center">
                 <span class="text-faint mx-[5px]" aria-hidden="true">·</span>
                 <b class="font-normal text-dim">{status_word(@article.status)}</b>
               </span>
@@ -1974,10 +1972,11 @@ defmodule TexttileWeb.EditorLive do
                   phx-click={!@holds_lock && "ask_takeover"}
                 >{@article.title}</textarea>
               </form>
-              <%!-- Quiet borderless mobile presence + save line below the title,
-                   keeping only two sleek bars above the writing surface on phones. --%>
-              <div class="ed-mobile-meta md:hidden">
-                <span :if={@holds_lock && watchers(assigns) != []} class="ed-mm-pres">
+              <%!-- On a phone the bar has no room for who reads along, so
+                   the line under the title says it while somebody does.
+                   The save state and the entry's state stand in the bar. --%>
+              <div :if={@holds_lock && watchers(assigns) != []} class="ed-mobile-meta md:hidden">
+                <span class="ed-mm-pres">
                   <span class="font-medium text-ink">{gettext("You're editing")}</span>
                   <span class="text-faint">·</span>
                   <span class="inline-flex items-center gap-[5px]">
@@ -1993,17 +1992,6 @@ defmodule TexttileWeb.EditorLive do
                       names: named(watchers(assigns))
                     )}</span>
                   </span>
-                </span>
-                <span :if={!(@holds_lock && watchers(assigns) != [])} class="text-dim">
-                  {status_word(@article.status)}
-                </span>
-                <span class="ed-mm-saved save-on">
-                  <span class="text-faint">&#x2713;</span> {if @pending,
-                    do: gettext("Working copy saved"),
-                    else: gettext("Saved")}
-                </span>
-                <span class="ed-mm-saved warn save-off">
-                  {gettext("Not saved · offline")}
                 </span>
               </div>
               <script :type={Phoenix.LiveView.ColocatedHook} name=".TitleGrow">
@@ -2619,7 +2607,7 @@ defmodule TexttileWeb.EditorLive do
                 </div>
                 <div
                   class={
-                    if(Visibility.live?(@article) && slug_hint(@article) == "",
+                    if(Visibility.live?(@article) && slug_hint(@article) in [nil, ""],
                       do: "sr",
                       else: "hint"
                     )
@@ -3110,7 +3098,7 @@ defmodule TexttileWeb.EditorLive do
                      pane still owes: whether this kind of entry mails
                      anybody at all. --%>
             <div class="mt-5 pt-4 border-t border-hair" id="notifyOpt">
-              <span class="lab block mb-1">{gettext("Newsletter")}</span>
+              <h2 class="side-h mb-1.5">{gettext("Newsletter")}</h2>
               <p :if={@article.type == "page"} class="text-[13px] leading-[1.5] text-dim">
                 {gettext("Pages never email anyone.")}
               </p>

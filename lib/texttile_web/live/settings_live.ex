@@ -633,7 +633,7 @@ defmodule TexttileWeb.SettingsLive do
           <div class="flex items-baseline gap-3.5">
             <h1 class="page-h">{gettext("Settings")}</h1>
             <span
-              class="saved num hidden lg:inline-flex items-center whitespace-nowrap flex-none !text-[13px] !m-0 !p-0 !border-0"
+              class="saved num inline-flex items-center whitespace-nowrap flex-none !text-[13px] !m-0 !p-0 !border-0"
               id="savedSettings"
               phx-hook="SavedTicker"
               data-at={@saved_at}
@@ -649,17 +649,14 @@ defmodule TexttileWeb.SettingsLive do
         <%!-- Sticky section switcher + autosave status on phones/tablets; sticky sidebar rail on desktop. --%>
         <nav class="setnav" id="setNav" phx-hook=".SetNav" aria-label={gettext("Sections")}>
           <div class="setnav-mobile lg:hidden flex items-center justify-between gap-2.5 w-full">
-            <label for="setPick" class="sr">{gettext("Section")}</label>
+            <label for="setPick" class="setnav-lab">{gettext("Section")}</label>
             <select
               id="setPick"
-              class="setpick flex-1 min-w-0 max-w-[200px]"
+              class="setpick flex-1 min-w-0"
               aria-label={gettext("Jump to section")}
             >
               <option :for={{id, label} <- sections()} value={id}>{label}</option>
             </select>
-            <span class="saved num setnav-saved inline-flex items-center whitespace-nowrap flex-none !text-[12.5px]">
-              {gettext("Autosaved")}
-            </span>
           </div>
           <a
             :for={{id, label} <- sections()}
@@ -772,91 +769,95 @@ defmodule TexttileWeb.SettingsLive do
             </div>
           </.form>
 
-          <div class="drow" id="logoRow">
-            <span class="lab">{gettext("Logo")}</span>
-            <span class="val">
-              <div class="flex items-center gap-3">
-                <span
-                  class="w-[40px] h-[40px] flex-none grid place-items-center bg-paper border border-rule rounded"
-                  id="prev-logo"
-                >
-                  <img
+          <%!-- the two marks of the site share a row on a desk: each is a
+               picture and a button, far narrower than the column --%>
+          <div class="mark-pair">
+            <div class="drow" id="logoRow">
+              <span class="lab">{gettext("Logo")}</span>
+              <span class="val">
+                <div class="flex items-center gap-3">
+                  <span
+                    class="w-[40px] h-[40px] flex-none grid place-items-center bg-paper border border-rule rounded"
+                    id="prev-logo"
+                  >
+                    <img
+                      :if={@settings.logo}
+                      src={Images.url(@settings.logo, :original)}
+                      alt=""
+                      class="max-w-[28px] max-h-[28px]"
+                    />
+                    <Layouts.mark :if={!@settings.logo} size={20} ink="var(--tt-ink)" />
+                  </span>
+                  <form id="logo-form" phx-change="validate_upload">
+                    <label class="btn !h-[40px] cursor-pointer relative overflow-hidden">
+                      {gettext("Upload")}
+                      <.live_file_input
+                        upload={@uploads.logo}
+                        class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                        aria-label={gettext("Upload a logo")}
+                      />
+                    </label>
+                  </form>
+                  <button
                     :if={@settings.logo}
-                    src={Images.url(@settings.logo, :original)}
-                    alt=""
-                    class="max-w-[28px] max-h-[28px]"
-                  />
-                  <Layouts.mark :if={!@settings.logo} size={20} ink="var(--tt-ink)" />
-                </span>
-                <form id="logo-form" phx-change="validate_upload">
-                  <label class="btn !h-[40px] cursor-pointer relative overflow-hidden">
-                    {gettext("Upload")}
-                    <.live_file_input
-                      upload={@uploads.logo}
-                      class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                      aria-label={gettext("Upload a logo")}
+                    class="link text-[13.5px]"
+                    id="reset-logo"
+                    phx-click="reset_mark"
+                    phx-value-mark="logo"
+                  >
+                    {gettext("Use default")}
+                  </button>
+                </div>
+                <div class="hint">
+                  <span id="name-logo">{@settings.logo_name || gettext("Default: the Texttile mark")}</span>. {gettext(
+                    "SVG, PNG, JPG or WebP."
+                  )}
+                </div>
+              </span>
+            </div>
+            <div class="drow">
+              <span class="lab">{gettext("Favicon")}</span>
+              <span class="val">
+                <div class="flex items-center gap-3">
+                  <span
+                    class="w-[40px] h-[40px] flex-none grid place-items-center bg-paper border border-rule rounded"
+                    id="prev-favicon"
+                  >
+                    <img
+                      :if={@settings.favicon}
+                      src={Images.url(@settings.favicon, :original)}
+                      alt=""
+                      class="max-w-[28px] max-h-[28px]"
                     />
-                  </label>
-                </form>
-                <button
-                  :if={@settings.logo}
-                  class="link text-[13.5px]"
-                  id="reset-logo"
-                  phx-click="reset_mark"
-                  phx-value-mark="logo"
-                >
-                  {gettext("Use default")}
-                </button>
-              </div>
-              <div class="hint">
-                <span id="name-logo">{@settings.logo_name || gettext("Default: the Texttile mark")}</span>. {gettext(
-                  "SVG, PNG, JPG or WebP."
-                )}
-              </div>
-            </span>
-          </div>
-          <div class="drow mt-3">
-            <span class="lab">{gettext("Favicon")}</span>
-            <span class="val">
-              <div class="flex items-center gap-3">
-                <span
-                  class="w-[40px] h-[40px] flex-none grid place-items-center bg-paper border border-rule rounded"
-                  id="prev-favicon"
-                >
-                  <img
+                    <Layouts.mark :if={!@settings.favicon} size={16} ink="var(--tt-ink)" />
+                  </span>
+                  <form id="favicon-form" phx-change="validate_upload">
+                    <label class="btn !h-[40px] cursor-pointer relative overflow-hidden">
+                      {gettext("Upload")}
+                      <.live_file_input
+                        upload={@uploads.favicon}
+                        class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                        aria-label={gettext("Upload a favicon")}
+                      />
+                    </label>
+                  </form>
+                  <button
                     :if={@settings.favicon}
-                    src={Images.url(@settings.favicon, :original)}
-                    alt=""
-                    class="max-w-[28px] max-h-[28px]"
-                  />
-                  <Layouts.mark :if={!@settings.favicon} size={16} ink="var(--tt-ink)" />
-                </span>
-                <form id="favicon-form" phx-change="validate_upload">
-                  <label class="btn !h-[40px] cursor-pointer relative overflow-hidden">
-                    {gettext("Upload")}
-                    <.live_file_input
-                      upload={@uploads.favicon}
-                      class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                      aria-label={gettext("Upload a favicon")}
-                    />
-                  </label>
-                </form>
-                <button
-                  :if={@settings.favicon}
-                  class="link text-[13.5px]"
-                  id="reset-favicon"
-                  phx-click="reset_mark"
-                  phx-value-mark="favicon"
-                >
-                  {gettext("Use default")}
-                </button>
-              </div>
-              <div class="hint">
-                <span :if={@settings.favicon_name} id="name-favicon">{@settings.favicon_name}.</span> {gettext(
-                  "A square picture for the browser tab. SVG or PNG."
-                )}
-              </div>
-            </span>
+                    class="link text-[13.5px]"
+                    id="reset-favicon"
+                    phx-click="reset_mark"
+                    phx-value-mark="favicon"
+                  >
+                    {gettext("Use default")}
+                  </button>
+                </div>
+                <div class="hint">
+                  <span :if={@settings.favicon_name} id="name-favicon">{@settings.favicon_name}.</span> {gettext(
+                    "A square picture for the browser tab. SVG or PNG."
+                  )}
+                </div>
+              </span>
+            </div>
           </div>
 
           <div class="set-h-row" id="set-about">
@@ -1162,8 +1163,8 @@ defmodule TexttileWeb.SettingsLive do
             <div class="drow">
               <label class="lab" for="invite-email">{gettext("Invite an admin")}</label>
               <span class="val">
-                <span class="flex flex-col sm:flex-row sm:items-center gap-2">
-                  <span class="w-full sm:flex-1 min-w-0">
+                <span class="flex flex-row items-center gap-2">
+                  <span class="flex-1 min-w-0">
                     <input
                       type="email"
                       id="invite-email"
@@ -1175,7 +1176,7 @@ defmodule TexttileWeb.SettingsLive do
                       placeholder={gettext("name@example.org")}
                     />
                   </span>
-                  <button class="btn w-full sm:w-auto flex-none" type="submit" id="invite-send">
+                  <button class="btn flex-none" type="submit" id="invite-send">
                     {gettext("Send the link")}
                   </button>
                 </span>

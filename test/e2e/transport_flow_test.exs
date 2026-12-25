@@ -115,6 +115,22 @@ defmodule TexttileWeb.E2E.TransportFlowTest do
       |> assert_has(by_css("html.phx-late"), timeout: 5_000)
       |> refute_has(by_css("#state"))
     end
+
+    # On a phone the save state stands in the top bar, inside the
+    # entry's state word; the bar drops the word for the warning, never
+    # the warning with it.
+    test "says so on a phone too", %{conn: conn, kb: kb} do
+      article = draft!(kb, "A text that loses the line")
+
+      conn
+      |> fast_clocks()
+      |> sign_in()
+      |> set_viewport_size(%{width: 390, height: 844})
+      |> open_editor(article.id)
+      |> run_script("() => window.liveSocket.disconnect()")
+      |> assert_has(by_css("html.phx-late"), timeout: 5_000)
+      |> assert_visible_text("#topbar #stateOffline", "Not saved", timeout: 5_000)
+    end
   end
 
   describe "a line that looks fine" do

@@ -110,6 +110,19 @@ defmodule TexttileWeb.E2E.SettingsFlowTest do
   end
 
   describe "the look of the settings screen" do
+    # DESIGN.md rule 8: where the sidebar takes over, the phone's section
+    # picker leaves with its label, so no "Section" stands alone.
+    test "the section picker and its label leave together for the sidebar", %{conn: conn} do
+      conn
+      |> sign_in()
+      |> set_viewport_size(%{width: 1010, height: 800})
+      |> open("/admin/settings")
+      |> assert_script(
+        "() => [!!document.querySelector('.setnav-lab').offsetParent, !!document.querySelector('.setnav > a').offsetParent]",
+        &assert(&1 == [false, true], "label and sidebar: #{inspect(&1)}")
+      )
+    end
+
     # The arrow that marks a link to another tab took its size from
     # `.out`, and the IMPORT.md link is a `.link`. An SVG with no size
     # of its own fills the box it lands in, so the arrow stood as tall

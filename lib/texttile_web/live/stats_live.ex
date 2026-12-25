@@ -149,9 +149,7 @@ defmodule TexttileWeb.StatsLive do
             <div class="n" id="figBusiest">{busiest_number(@summary.busiest)}</div>
             <div class="l">
               <span id="figBusiestDay" class="peak-day-label">
-                <i :if={@summary.busiest} class="peak-swatch" aria-hidden="true"></i>{gettext(
-                  "peak day"
-                )}<span :if={@summary.busiest}> · {busiest_day(@summary.busiest)}</span>
+                {gettext("peak day")}<span :if={@summary.busiest}> · {busiest_day(@summary.busiest)}</span>
               </span>
             </div>
           </div>
@@ -334,7 +332,7 @@ defmodule TexttileWeb.StatsLive do
                       <%= if row.path == "/" do %>
                         {gettext("Front page")}
                       <% else %>
-                        <span class="font-mono text-[13px]">{row.path}</span>
+                        <span class="text-[14px]">{row.path}</span>
                       <% end %>
                     </td>
                     <td class="text-right num">{number(row.views)}</td>

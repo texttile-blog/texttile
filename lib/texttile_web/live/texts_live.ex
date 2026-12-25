@@ -242,6 +242,23 @@ defmodule TexttileWeb.TextsLive do
                 <span :if={article.user} class="by" phx-no-format>{admin_name(article.user)}</span>
               </span>
               <span :if={cover = @covers[article.id]} class="cimg" style={cover_bg(cover)}></span>
+              <%!-- on a desk the covers stand in a column at the left; an
+                   entry without one shows a quiet page in its place, so
+                   the column never reads as a picture that did not load --%>
+              <span :if={!@covers[article.id]} class="cimg empty" aria-hidden="true">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 18 18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.3"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4.5 2.5h6l3 3v10h-9z" />
+                  <path d="M7 9h4.5M7 11.5h4.5" stroke-linecap="round" />
+                </svg>
+              </span>
             </.link>
             <a
               class="card-get"

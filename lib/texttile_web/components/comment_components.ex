@@ -39,7 +39,8 @@ defmodule TexttileWeb.CommentComponents do
           <span :if={@waiting} class="cmt-st wait">
             <i class="cmt-dot-st" aria-hidden="true"></i>{gettext("Unconfirmed")}
           </span>
-          <span :if={!@waiting} class="cmt-st ok">{gettext("Approved")}</span>
+          <%!-- a comment that stands needs nothing, so its row names no
+               state: only one that waits for its reader says so --%>
           <span class="cmt-dot" aria-hidden="true">·</span>
           <span class="cmt-when num" phx-no-format><time
               id={"cmt-at-#{@comment.id}"}
@@ -83,72 +84,75 @@ defmodule TexttileWeb.CommentComponents do
         phx-no-format
       >{String.trim(@comment.body)}</p>
 
-      <%!-- unified provenance line below the body: entry title, with optional website
-           on desktop (tucked into row overflow on phones so actions stay close). --%>
-      <div class="cmt-sub">
-        <span :if={@article} class="cmt-on">{gettext("on")} <.link
-          navigate={"/admin/texts/#{@article.id}?tab=comments"}
-          class="cmt-ent"
-          phx-no-format
-        >{Texttile.Articles.display_title(@article)}</.link></span>
-        <span :if={@comment.website} class="hidden sm:inline cmt-tail">
-          <span class="cmt-web-sep" aria-hidden="true">·</span><.website comment={@comment} />
-        </span>
-      </div>
+      <%!-- The foot of the row: the entry the comment is on, and the
+           actions at the right end of the same line, a column down the
+           list at every width. --%>
+      <div class="cmt-foot">
+        <div class="cmt-sub">
+          <span :if={@article} class="cmt-on">{gettext("on")} <.link
+            navigate={"/admin/texts/#{@article.id}?tab=comments"}
+            class="cmt-ent"
+            phx-no-format
+          >{Texttile.Articles.display_title(@article)}</.link></span>
+          <span :if={@comment.website} class="hidden sm:inline cmt-tail">
+            <span class="cmt-web-sep" aria-hidden="true">·</span><.website comment={@comment} />
+          </span>
+        </div>
 
-      <%!-- Pure action bar: Approve (when waiting), Reply, and overflow --%>
-      <div :if={!@editing} class="cmt-acts">
-        <button
-          :if={@waiting}
-          class="btn quiet sm rel flex-none"
-          title={gettext("Show the comment now, before its reader confirms")}
-          phx-click="release_comment"
-          phx-value-id={@comment.id}
-        >
-          {gettext("Approve")}
-        </button>
-        <.write_link comment={@comment} />
-        <details class="cmt-more" id={"cmt-more-#{@comment.id}"}>
-          <summary
-            class="btn quiet sm cmt-more-btn"
-            aria-label={gettext("More actions for %{name}'s comment", name: @comment.name)}
-            title={gettext("More actions")}
+        <%!-- Pure action bar: Approve (when waiting), Reply, and overflow --%>
+        <div :if={!@editing} class="cmt-acts">
+          <button
+            :if={@waiting}
+            class="btn quiet sm rel flex-none"
+            title={gettext("Show the comment now, before its reader confirms")}
+            phx-click="release_comment"
+            phx-value-id={@comment.id}
           >
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <circle cx="3.2" cy="8" r="1.25" />
-              <circle cx="8" cy="8" r="1.25" />
-              <circle cx="12.8" cy="8" r="1.25" />
-            </svg>
-          </summary>
-          <div class="cmt-more-pop">
-            <a
-              :if={@comment.website}
-              class="cmt-more-row sm:hidden"
-              href={@comment.website}
-              title={@comment.website}
-              rel="nofollow noopener ugc"
-              target="_blank"
+            {gettext("Approve")}
+          </button>
+          <.write_link comment={@comment} />
+          <details class="cmt-more" id={"cmt-more-#{@comment.id}"}>
+            <summary
+              class="btn quiet sm cmt-more-btn"
+              aria-label={gettext("More actions for %{name}'s comment", name: @comment.name)}
+              title={gettext("More actions")}
             >
-              {host_of(@comment.website)} &nearr;
-            </a>
-            <button
-              type="button"
-              class="cmt-more-row"
-              phx-click="start_edit"
-              phx-value-id={@comment.id}
-            >
-              {gettext("Edit")}
-            </button>
-            <button
-              type="button"
-              class="cmt-more-row danger"
-              phx-click="delete_comment"
-              phx-value-id={@comment.id}
-            >
-              {gettext("Delete")}
-            </button>
-          </div>
-        </details>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <circle cx="3.2" cy="8" r="1.25" />
+                <circle cx="8" cy="8" r="1.25" />
+                <circle cx="12.8" cy="8" r="1.25" />
+              </svg>
+            </summary>
+            <div class="cmt-more-pop">
+              <a
+                :if={@comment.website}
+                class="cmt-more-row sm:hidden"
+                href={@comment.website}
+                title={@comment.website}
+                rel="nofollow noopener ugc"
+                target="_blank"
+              >
+                {host_of(@comment.website)} &nearr;
+              </a>
+              <button
+                type="button"
+                class="cmt-more-row"
+                phx-click="start_edit"
+                phx-value-id={@comment.id}
+              >
+                {gettext("Edit")}
+              </button>
+              <button
+                type="button"
+                class="cmt-more-row danger"
+                phx-click="delete_comment"
+                phx-value-id={@comment.id}
+              >
+                {gettext("Delete")}
+              </button>
+            </div>
+          </details>
+        </div>
       </div>
     </div>
     """

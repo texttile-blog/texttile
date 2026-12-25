@@ -91,7 +91,8 @@ defmodule TexttileWeb.StatsComponents do
             >
               <i
                 class={[
-                  "block w-full min-h-[2px] rounded-t-[1px] sm:rounded-t-[2px]",
+                  "block w-full rounded-t-[1px] sm:rounded-t-[2px]",
+                  bar.views > 0 && "min-h-[2px]",
                   bar_colour(bar.views, @max),
                   @open && @open.from == bar.from && "!bg-accent"
                 ]}
@@ -101,7 +102,8 @@ defmodule TexttileWeb.StatsComponents do
             <i
               :if={is_nil(@pick)}
               class={[
-                "flex-1 min-h-[2px] rounded-t-[1px] sm:rounded-t-[2px]",
+                "flex-1 rounded-t-[1px] sm:rounded-t-[2px]",
+                bar.views > 0 && "min-h-[2px]",
                 bar_colour(bar.views, @max)
               ]}
               style={"height:#{height(bar.views, @top)}%"}
@@ -110,16 +112,54 @@ defmodule TexttileWeb.StatsComponents do
           <% end %>
         </div>
       </div>
-      <div class="flex justify-between text-[12px] text-dim pt-[7px] pb-2 border-t border-faint">
-        <span>{axis_label(List.first(@series).from, @step)}</span>
-        <span :if={length(@series) > 4}>
-          {axis_label(Enum.at(@series, div(length(@series), 2)).from, @step)}
+      <%!-- the dates under the chart: the first, the last, and the peak
+           day in the accent of its bar. Each has a tick on the baseline
+           over the middle of its own bar, so a date points at the day it
+           names. The peak's date stays out when it would crowd an end. --%>
+      <div class="axis relative h-[31px] text-[12px] text-dim border-t border-faint">
+        <i class="axis-tick" style={"left:#{slot_centre(0, @series)}%"} aria-hidden="true"></i>
+        <i
+          :if={peak_shown?(@series, @max)}
+          class="axis-tick peak"
+          style={"left:#{slot_centre(peak_index(@series, @max), @series)}%"}
+          aria-hidden="true"
+        ></i>
+        <i
+          class="axis-tick"
+          style={"left:#{slot_centre(length(@series) - 1, @series)}%"}
+          aria-hidden="true"
+        ></i>
+        <span class="absolute left-0 top-[8px]">{axis_label(List.first(@series).from, @step)}</span>
+        <span
+          :if={peak_shown?(@series, @max)}
+          class="absolute top-[8px] -translate-x-1/2 whitespace-nowrap text-accent font-medium"
+          style={"left:#{slot_centre(peak_index(@series, @max), @series)}%"}
+        >
+          {axis_label(Enum.at(@series, peak_index(@series, @max)).from, @step)}
         </span>
-        <span>{axis_label(List.last(@series).to, @step)}</span>
+        <span class="absolute right-0 top-[8px]">{axis_label(List.last(@series).to, @step)}</span>
       </div>
     </div>
     """
   end
+
+  # The first bar with the most views: the peak the accent marks.
+  defp peak_index(series, max), do: Enum.find_index(series, &(&1.views == max))
+
+  # The peak's date stands under its bar when there is a peak and it is
+  # far enough from both ends that the three dates never touch, on a
+  # phone's narrow axis too. The last date is right-aligned and wider
+  # than the first ("Dec 2026"), so the bound at the end is the tighter.
+  defp peak_shown?(series, max) do
+    count = length(series)
+    index = max > 0 && peak_index(series, max)
+
+    count > 4 and is_integer(index) and index / count > 0.2 and index / count < 0.65
+  end
+
+  # Where the middle of a bar stands across the chart, in percent: every
+  # bar takes an equal share of the width.
+  defp slot_centre(index, series), do: Float.round((index + 0.5) / length(series) * 100, 3)
 
   # A series in months reaches over a year or more, so its ends carry
   # the year.
@@ -204,6 +244,9 @@ defmodule TexttileWeb.StatsComponents do
   defp bar_colour(_views, _max), do: "barc"
 
   defp height(_views, 0), do: 0
+  # a day without a view stands at nothing, so the empty days read as
+  # the baseline and not as a row of stubs over it
+  defp height(0, _max), do: 0
   defp height(views, max), do: max(round(views / max * 100), 1)
 
   # The top of the scale: round ceiling with headroom for the peak label

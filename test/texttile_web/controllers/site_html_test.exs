@@ -138,8 +138,27 @@ defmodule TexttileWeb.SiteHTMLTest do
     test "four and more leave the column for the wide grid" do
       for count <- 4..6 do
         assert SiteHTML.gallery_wrap(tiles(count)) == "wrap"
-        assert SiteHTML.gallery_shape(tiles(count)) == nil
       end
+    end
+
+    test "the wide grid names how its last row closes, so no tile stands alone" do
+      assert SiteHTML.gallery_shape(tiles(4)) == "gal-many gal-r1"
+      assert SiteHTML.gallery_shape(tiles(5)) == "gal-many gal-r2 gal-odd"
+      assert SiteHTML.gallery_shape(tiles(6)) == "gal-many"
+      assert SiteHTML.gallery_shape(tiles(7)) == "gal-many gal-r1 gal-odd"
+    end
+
+    test "a tile that takes a whole or half row comes at the reading size" do
+      # five: the first two share a row on a desk, the first fills a phone's row
+      assert Enum.map(0..4, &SiteHTML.gallery_size(tiles(5), &1)) ==
+               [:reading, :reading, :card, :card, :card]
+
+      # four: two rows of two on a desk
+      assert Enum.map(0..3, &SiteHTML.gallery_size(tiles(4), &1)) ==
+               [:reading, :reading, :reading, :reading]
+
+      # six: rows of three, an even count on a phone
+      assert Enum.uniq(Enum.map(0..5, &SiteHTML.gallery_size(tiles(6), &1))) == [:card]
     end
 
     test "a picture alone fills the column, so it comes at the reading size" do

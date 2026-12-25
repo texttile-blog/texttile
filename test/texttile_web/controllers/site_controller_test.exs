@@ -261,10 +261,12 @@ defmodule TexttileWeb.SiteControllerTest do
     # The chosen preview stands once more at the head of the post, as
     # a square the size of a tile, and its link is the tile's link, so
     # the lightbox can open on that tile.
+    # Six make two rows of three squares: every tile is a card. A tile
+    # that takes half a row or more is `SiteHTML.gallery_size/2`'s case.
     test "a tile of the wide grid fetches the card size", %{conn: conn} do
       article = published_post(title: "Grid", slug: "grid", publish_date: ~D[2026-03-01])
 
-      for index <- 1..4 do
+      for index <- 1..6 do
         {:ok, _} = Texttile.Gallery.add_file(article, jpg_fixture(), "pier-#{index}.jpg")
       end
 
@@ -300,7 +302,7 @@ defmodule TexttileWeb.SiteControllerTest do
       html = conn |> get(~p"/2026/03/01/many") |> html_response(200)
 
       refute "narrow" in classes(html, "#gallery")
-      assert classes(html, "#gal") == ["gal"]
+      assert classes(html, "#gal") == ["gal", "gal-many", "gal-r1"]
     end
 
     test "a picture in the text links its original and opens in the lightbox", %{conn: conn} do
