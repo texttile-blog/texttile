@@ -6814,10 +6814,6 @@ body.site .searchrow select:hover { border-color: var(--tt-fieldline); }
 @media (min-width: 600px) { body.site .card .cimg:not(.empty) { aspect-ratio: 4 / 3; } }
 @media (max-width: 599px) { body.site .card .cimg:not(.empty) { aspect-ratio: 4 / 3; } }
 
-/* Referrers on a desk: a bar as long as a share needs */
-@media (min-width: 640px) {
-  .reftab tr { grid-template-columns: 150px minmax(0, 320px) 48px; justify-content: start; }
-}
 
 /* The entry list's state marks a size up */
 .card .cm .st { width: 10px; height: 10px; }
