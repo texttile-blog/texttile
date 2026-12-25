@@ -112,15 +112,16 @@ defmodule TexttileWeb.StatsComponents do
           <% end %>
         </div>
       </div>
-      <%!-- the dates under the chart: each named day has a tick on the
-           baseline over the middle of its own bar, so a date points at
-           the day it names; the middle one stands centred on its bar --%>
+      <%!-- the dates under the chart: the first, the last, and the peak
+           day in the accent of its bar. Each has a tick on the baseline
+           over the middle of its own bar, so a date points at the day it
+           names. The peak's date stays out when it would crowd an end. --%>
       <div class="axis relative h-[31px] text-[12px] text-dim border-t border-faint">
         <i class="axis-tick" style={"left:#{slot_centre(0, @series)}%"} aria-hidden="true"></i>
         <i
-          :if={length(@series) > 4}
-          class="axis-tick"
-          style={"left:#{slot_centre(div(length(@series), 2), @series)}%"}
+          :if={peak_shown?(@series, @max)}
+          class="axis-tick peak"
+          style={"left:#{slot_centre(peak_index(@series, @max), @series)}%"}
           aria-hidden="true"
         ></i>
         <i
@@ -130,16 +131,28 @@ defmodule TexttileWeb.StatsComponents do
         ></i>
         <span class="absolute left-0 top-[8px]">{axis_label(List.first(@series).from, @step)}</span>
         <span
-          :if={length(@series) > 4}
-          class="absolute top-[8px] -translate-x-1/2 whitespace-nowrap"
-          style={"left:#{slot_centre(div(length(@series), 2), @series)}%"}
+          :if={peak_shown?(@series, @max)}
+          class="absolute top-[8px] -translate-x-1/2 whitespace-nowrap text-accent font-medium"
+          style={"left:#{slot_centre(peak_index(@series, @max), @series)}%"}
         >
-          {axis_label(Enum.at(@series, div(length(@series), 2)).from, @step)}
+          {axis_label(Enum.at(@series, peak_index(@series, @max)).from, @step)}
         </span>
         <span class="absolute right-0 top-[8px]">{axis_label(List.last(@series).to, @step)}</span>
       </div>
     </div>
     """
+  end
+
+  # The first bar with the most views: the peak the accent marks.
+  defp peak_index(series, max), do: Enum.find_index(series, &(&1.views == max))
+
+  # The peak's date stands under its bar when there is a peak and it is
+  # far enough from both ends that the three dates never touch.
+  defp peak_shown?(series, max) do
+    count = length(series)
+    index = max > 0 && peak_index(series, max)
+
+    count > 4 and is_integer(index) and index / count > 0.2 and index / count < 0.8
   end
 
   # Where the middle of a bar stands across the chart, in percent: every

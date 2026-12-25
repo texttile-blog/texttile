@@ -6444,7 +6444,9 @@ body.site .textnav {
   #entriesFilter .seg-b, #commentFilter .seg-b, #statsWindows .seg-b { margin-right: 15px; font-size: 14.5px; }
 }
 #entriesFilter .seg-b:last-child, #commentFilter .seg-b:last-child, #statsWindows .seg-b:last-child { margin-right: 0; }
-#entriesFilter .seg-b.on, #commentFilter .seg-b.on, #statsWindows .seg-b.on { margin-bottom: -1px; }
+#entriesFilter .seg-b, #commentFilter .seg-b, #statsWindows .seg-b,
+#entriesFilter .seg-b.on, #commentFilter .seg-b.on, #statsWindows .seg-b.on { margin-bottom: 0; font-weight: 500; }
+#entriesFilter .seg-b.on, #commentFilter .seg-b.on, #statsWindows .seg-b.on { font-weight: 600; }
 .tab { padding-left: 0; padding-right: 0; margin-right: 24px; }
 .tab:last-child { margin-right: 0; }
 .ptab { padding-right: 0; margin-right: 20px; }
@@ -6609,11 +6611,12 @@ body.site .foot-band input::placeholder { color: color-mix(in srgb, var(--tt-ink
 #cards .card .cimg.empty svg { opacity: .7; }
 @media (max-width: 639px) { #cards .card .cimg.empty { display: none; } }
 
-/* The comment row's actions on a desk follow the entry they answer;
-   the "more" mark is a clear target in the ink of the words */
+/* The comment row's actions close its last line at the right edge on
+   every width, a column down the list; the "more" mark is a clear
+   target in the ink of the words. On a desk the row stands compact. */
 @media (min-width: 640px) {
-  .cmt .cmt-foot > .cmt-sub { flex: 0 1 auto; }
-  .cmt .cmt-foot > .cmt-acts, .cmt.sel .cmt-foot > .cmt-acts { margin: 0 0 0 14px; }
+  .cmt .cmt-acts .btn { height: 32px; min-height: 32px; }
+  .cmt .cmt-foot { margin-top: 2px; }
 }
 .cmt-more-btn { width: 36px; height: 36px; padding: 0 !important; color: var(--tt-ink) !important; }
 .cmt-more-btn svg { width: 18px; height: 18px; }
@@ -6625,9 +6628,22 @@ body.site .foot-band input::placeholder { color: color-mix(in srgb, var(--tt-ink
    heading */
 .admin-col.setgrid .setbody > .set-h:not(:first-child) { border-top-color: var(--tt-rule) !important; }
 @media (max-width: 999px) {
-  .setnav .setnav-lab { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .setnav .setpick { height: 44px !important; min-height: 44px !important; padding-right: 36px; background-position: right 14px center; }
-  .admin-col.setgrid .setnav { border-bottom: 1px solid var(--tt-rule) !important; padding-bottom: 16px !important; }
+  .setnav .setnav-mobile { gap: 10px; justify-content: flex-start; }
+  .setnav .setnav-lab { position: static; width: auto; height: auto; clip: auto; font-size: 13px; font-weight: 400; color: var(--tt-dim); }
+  .setnav .setpick {
+    flex: 0 1 auto; width: auto; height: 44px !important; min-height: 44px !important;
+    border-color: transparent; background-color: transparent; box-shadow: none;
+    padding: 0 26px 0 0; background-position: right 4px center;
+    font-size: 16px; font-weight: 600; color: var(--tt-ink);
+  }
+  .admin-col.setgrid .setnav { border-bottom: 1px solid var(--tt-rule) !important; padding-bottom: 0 !important; }
+  /* the picker names the first section, so its heading stays for the
+     jump and the screen reader alone */
+  .admin-col.setgrid .setbody > .set-h:first-child {
+    position: absolute; width: 1px; height: 1px; margin: 0 !important; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .admin-col.setgrid .setbody > .set-h:first-child + * { margin-top: 18px; }
 }
 
 /* Stats: a tick over each named day; both tables hang at one distance
@@ -6653,3 +6669,71 @@ body.site .foot-band input::placeholder { color: color-mix(in srgb, var(--tt-ink
 }
 /* the About box's bar starts on the edge of the words under it */
 @media (pointer: coarse), (max-width: 639px) { #aboutBar { margin-left: -12px; } }
+
+/* ONE CONTROL HEIGHT: every field, select and button of a row is 40px
+   on a desk and 44px on a phone */
+input:not(:is([type=checkbox], [type=radio], [type=file], [type=hidden], [type=submit], [type=reset], [type=button], [type=image], [type=range], [type=color], .sr)), select {
+  min-height: 40px;
+}
+.btn:not(.sm):not(.quiet), #new-text, #toggleSelect, #dayPick, body.site .searchrow input[type=search], body.site .searchrow select,
+.entries-tools input[type=search], .entries-tools select, #newsletter-form .btn, #newsletter-form input {
+  height: 40px !important; min-height: 40px !important;
+}
+@media (max-width: 639px) {
+  input:not(:is([type=checkbox], [type=radio], [type=file], [type=hidden], [type=submit], [type=reset], [type=button], [type=image], [type=range], [type=color], .sr)), select { min-height: 44px; }
+  .btn:not(.sm):not(.quiet), #new-text, #toggleSelect, #dayPick, body.site .searchrow input[type=search], body.site .searchrow select,
+  .entries-tools input[type=search], .entries-tools select, #newsletter-form .btn, #newsletter-form input {
+    height: 44px !important; min-height: 44px !important; font-size: 16px;
+  }
+}
+
+/* ONE PLACEHOLDER: a hint in any field is a readable muted grey */
+input::placeholder, textarea::placeholder,
+body.site .searchrow input[type=search]::placeholder, body.site .foot-band input::placeholder {
+  color: color-mix(in srgb, var(--tt-ink) 62%, var(--tt-paper)) !important; opacity: 1;
+}
+
+/* Settings: every section ends the same step above the next rule */
+.admin-col.setgrid .setbody > form:has(+ .set-h),
+.admin-col.setgrid .setbody > div:has(+ .set-h) { padding-bottom: 8px; margin-bottom: 0; }
+.admin-col.setgrid .setbody > :has(+ .set-h) > :last-child { margin-bottom: 0; padding-bottom: 0; }
+/* the site's two marks share a row on a desk */
+@media (min-width: 1000px) {
+  .mark-pair { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+}
+
+/* Markdown marks: muted, still readable */
+.ed-cm .cm-mdhmark, .ed-cm .cm-mdqmark, .ed-cm .cm-mdlmark { color: #8a8378 !important; }
+
+/* Referrers wear the colour of the chart's bars */
+.track.share i, .reftab .track.share i { background: #8a8378; }
+
+/* Draft and Scheduled marks in a muted stone */
+.card .cm .st.scheduled {
+  background: linear-gradient(90deg, #8c867c 50%, transparent 50%);
+  box-shadow: inset 0 0 0 1.5px #8c867c;
+}
+.card .cm .st.draft { box-shadow: inset 0 0 0 1.5px #8c867c; }
+
+/* Cover placeholders: a flat tile and a faint page, no frame */
+#cards .card .cimg.empty { box-shadow: none; background: color-mix(in srgb, var(--tt-field) 45%, var(--tt-page)); }
+#cards .card .cimg.empty svg { opacity: .55; }
+
+/* The comment form: its note runs the column, its checkbox label is ink */
+.cform .cf-lead { max-width: none; }
+.cf-remem .opt { color: var(--tt-ink); }
+
+/* The phone's formatting bar spreads over the width of the text */
+@media (max-width: 767px) {
+  #tp-text .mdbar:not(.is-compact) { justify-content: space-between; }
+}
+/* The editor bar on a phone stands as tall as every other bar, its
+   button as tall as a tap */
+@media (max-width: 767px) {
+  #topbar.wide { height: 52px; min-height: 52px; }
+  #topbar.wide .split, #topbar.wide .split .main, #topbar.wide .split .chev { height: 38px; }
+}
+.axis-tick.peak { background: var(--tt-accent); }
+.admin-col.setgrid .setbody .mark-pair > .drow { padding-top: 10px; padding-bottom: 10px; margin: 0; }
+.mark-pair > #logoRow { margin-top: 0; }
+.mark-pair { margin-top: 14px; }

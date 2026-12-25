@@ -262,19 +262,7 @@ defmodule TexttileWeb.CoreComponents do
         title={gettext("Quote")}
         aria-label={gettext("Quote")}
       >
-        <svg
-          class="g"
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.4"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M3.5 3.5v9" />
-          <path d="M6.5 5h6M6.5 8h6M6.5 11h4" />
-        </svg>
+        <span class="g font-sans font-bold text-[21px] leading-none translate-y-[4px]">&ldquo;</span>
       </button>
       <button
         :if={!@compact}
