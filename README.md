@@ -737,6 +737,7 @@ python3 scripts/deploy-bunny.py --image-tag <full-commit-sha>
 The script refuses unexpected replicas, regions, volume sizes, or volume identities.
 It waits for the replacement pod and checks the blog and login pages over HTTPS.
 It preserves the existing account, mail, and signing-key environment variables.
+It removes every other variable that `bunny.json` does not name.
 `scripts/start-bunny.sh` retains the volume's group for uploads and tolerates
 unsupported I/O priority when converting video.
 
