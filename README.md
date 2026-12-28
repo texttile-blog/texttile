@@ -163,6 +163,7 @@ variable stops the app at boot with a message that names it.
 | `MAIL_ADAPTER`     | no               | local preview mailbox       | `lettermint`, `resend`, `postmark`, `brevo`, `smtp`, or `ses` |
 | `MAIL_FROM`        | no               | `texttile@PHX_HOST`         | sender address for outgoing mail                    |
 | `CLIENT_IP_HEADER` | no               | none, the socket address    | header a trusted proxy writes, e.g. `x-real-ip`     |
+| `RELEASE_MODE`     | no               | `interactive`               | `embedded` loads all code at start; uses more memory |
 
 ### Mail
 
