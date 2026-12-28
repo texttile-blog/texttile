@@ -14,19 +14,23 @@ import urllib.error
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "bunny.json"
 MAIL_SECRETS = ("MAIL_ADAPTER", "MAIL_FROM", "LETTERMINT_API_TOKEN")
+# Values that live only on the Bunny app and survive a deployment.
+KEPT_ON_HOST = ("SECRET_KEY_BASE", "ADMIN_USERS") + MAIL_SECRETS
 
 
 def merge_environment(existing, config_env, process_env=None):
-    """Apply tracked config and explicit mail secrets while keeping runtime secrets."""
+    """Build the environment from tracked config, explicit mail secrets and kept host values.
+
+    Any other variable on the app is dropped, so a value set by hand cannot
+    outlive its purpose and make staging run differently from other sites.
+    """
     source = os.environ if process_env is None else process_env
-    environment = dict(existing)
-    environment.update(config_env)
     # Missing GitHub secrets preserve existing mail settings and the signing key.
+    environment = {name: existing[name] for name in KEPT_ON_HOST if name in existing}
+    environment.update(config_env)
     for name in MAIL_SECRETS:
         if source.get(name):
             environment[name] = source[name]
-    if environment.get("MAIL_ADAPTER") == "lettermint":
-        environment.pop("RESEND_API_KEY", None)
     return environment
 
 
@@ -138,6 +142,9 @@ def deploy(config, check_only=False):
     existing_env = {item["name"]: item["value"] for item in container["environmentVariables"]}
     environment = merge_environment(existing_env, config["environment"])
     require(bool(environment.get("SECRET_KEY_BASE")), "Missing SECRET_KEY_BASE on the Bunny app.")
+    dropped = sorted(existing_env.keys() - environment.keys())
+    if dropped:
+        print(f"Removing variables that bunny.json does not name: {', '.join(dropped)}.", flush=True)
     patch = {
         "imageTag": config["image_tag"], "imageDigest": image["digest"], "imagePullPolicy": "always",
         "environmentVariables": [{"name": key, "value": value} for key, value in sorted(environment.items())],

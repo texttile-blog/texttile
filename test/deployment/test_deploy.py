@@ -98,6 +98,19 @@ class EnvironmentMergeTest(unittest.TestCase):
         self.assertEqual(merged["MAIL_FROM"], "blog@texttile.blog")
         self.assertEqual(merged["LETTERMINT_API_TOKEN"], "lm_existing")
 
+    def test_unlisted_host_variables_are_dropped_and_accounts_are_kept(self):
+        existing = {
+            "SECRET_KEY_BASE": "keep",
+            "ADMIN_USERS": "one@example.org",
+            "PORT": "4000",
+            "ERL_FLAGS": "+S 2:2",
+            "MALLOC_ARENA_MAX": "2",
+        }
+        merged = deploy.merge_environment(existing, {"PORT": "4000"}, {})
+        self.assertEqual(merged, {
+            "SECRET_KEY_BASE": "keep", "ADMIN_USERS": "one@example.org", "PORT": "4000",
+        })
+
 
 if __name__ == "__main__":
     unittest.main()
