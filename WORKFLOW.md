@@ -1,4 +1,4 @@
-# Workflow 1
+# Workflow 6
 
 Read-only copy of `~/skills/WORKFLOW.md`. The project's `AGENTS.md` takes
 precedence for project-specific rules and overrides. Treat this workflow as
@@ -54,10 +54,8 @@ commit on `main`. Work in a task worktree at
 
 - Use `feature/<slug>` for a user-facing feature or work across multiple
   modules. Use a short English slug for smaller changes.
-- Keep at most 10 registered worktrees per repository. Check `git worktree list`
-  first, reuse an existing worktree for the task, and ask which to remove if
-  you cannot stay under the limit safely. Never force-remove a dirty or
-  unmerged worktree.
+- Reuse an existing worktree for the task. Never force-remove a dirty or unmerged
+  worktree.
 - Before editing: fetch `origin/main`, fast-forward `main` in the primary
   checkout (`git pull --ff-only origin main`), then create the worktree from
   `origin/main` (or rebase an existing task worktree onto `origin/main`).
@@ -86,8 +84,13 @@ commit on `main`. Work in a task worktree at
 - Prefer a small local implementation over a new dependency. Keep unrelated
   refactors out. Update affected docs and config examples in the same change.
 - Never write secrets, tokens, passwords or sensitive user data to logs,
-  background job arguments or client bundles. Manage runtime secrets and config
-  through GitHub secrets and variables, not directly in a hosting dashboard.
+  background job arguments or client bundles.
+- Keep runtime secrets only in GitHub secrets, and other runtime config in GitHub
+  variables or in the repository. Never set or change them directly in Bunny or
+  on another hosting platform, neither in the dashboard nor with the CLI or API.
+  The deploy workflow writes them to the platform on each deploy. To rotate a
+  secret, run `gh secret set` and then the deploy workflow. If a project still
+  keeps secrets only on the platform, move them to GitHub first.
 - For external APIs, paid services, uploads and background jobs, set explicit
   timeouts, retry limits, size limits and idempotent behavior. Add structured
   error logs with enough context to diagnose failures quickly.
@@ -140,6 +143,13 @@ Apply only when working on an iOS, mobile or macOS app (or its backend):
   all views and states (including loading, empty, error and purchase or
   subscription states where applicable), with matching screens across every
   device and language series. Update the screenshot run on every UI change.
+- **Local iOS tests with a development server:** Start the server the
+  installed build uses. Verify that the app can reach it from the target
+  device or simulator and authenticate if required. Test the main workflow
+  there before you report the build ready. If the app saves data, reopen
+  the saved result after restarting the app. Keep the server available
+  throughout the user’s test. If a check is blocked, report what remains
+  unverified.
 - **macOS UI:** Prefer native macOS controls, menus, dialogs, typography and
   interaction patterns, with restrained branding.
 
@@ -245,3 +255,8 @@ controls. Delete temporary probes afterwards.
   uncertain, decisions to revisit, clickable PR and preview links, and the
   exact release version (distinguishing publication from a verified live
   deployment).
+- **App Store Connect steps:** When the user must do something in App Store
+  Connect, give the direct URL and the exact menu path with the German labels
+  shown in the interface (for example: Zugriffsrechte → Integration → App Store
+  Connect-API → Teamschlüssel). Name every button to click and say what the
+  user should send back.
