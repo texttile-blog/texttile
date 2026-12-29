@@ -13,22 +13,23 @@ import urllib.error
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "bunny.json"
-MAIL_SECRETS = ("MAIL_ADAPTER", "MAIL_FROM", "LETTERMINT_API_TOKEN")
-# Values that live only on the Bunny app and survive a deployment.
-KEPT_ON_HOST = ("SECRET_KEY_BASE", "ADMIN_USERS") + MAIL_SECRETS
+# GitHub secrets are the source of these values. A run without them, such as a
+# local one, keeps the values already on the Bunny app.
+GITHUB_SECRETS = ("SECRET_KEY_BASE", "ADMIN_USERS", "MAIL_ADAPTER", "MAIL_FROM", "LETTERMINT_API_TOKEN")
+# Bunny can report "inactive" for a moment while it replaces the pod.
+INACTIVE_GRACE_SECONDS = 60
 
 
 def merge_environment(existing, config_env, process_env=None):
-    """Build the environment from tracked config, explicit mail secrets and kept host values.
+    """Build the environment from tracked config and GitHub secrets.
 
     Any other variable on the app is dropped, so a value set by hand cannot
     outlive its purpose and make staging run differently from other sites.
     """
     source = os.environ if process_env is None else process_env
-    # Missing GitHub secrets preserve existing mail settings and the signing key.
-    environment = {name: existing[name] for name in KEPT_ON_HOST if name in existing}
+    environment = {name: existing[name] for name in GITHUB_SECRETS if name in existing}
     environment.update(config_env)
-    for name in MAIL_SECRETS:
+    for name in GITHUB_SECRETS:
         if source.get(name):
             environment[name] = source[name]
     return environment
@@ -173,12 +174,20 @@ def deploy(config, check_only=False):
     # Wait for a replacement pod, not the still-healthy old pod just after the API call.
     deadline = time.monotonic() + 900
     last_status = None
+    inactive_since = None
     while time.monotonic() < deadline:
         overview = api("GET", base + "/overview")
         if overview["status"] != last_status:
             last_status = overview["status"]
             print(f"Bunny status: {last_status}", flush=True)
-        require(last_status not in ("suspended", "inactive"), "App stopped during deployment.")
+        require(last_status != "suspended", "App stopped during deployment.")
+        if last_status != "inactive":
+            inactive_since = None
+        elif inactive_since is None:
+            inactive_since = time.monotonic()
+        else:
+            require(time.monotonic() - inactive_since < INACTIVE_GRACE_SECONDS,
+                    "App stopped during deployment.")
         pod = ready_pod(overview)
         if pod and pod != old_pod:
             current = api("GET", base)

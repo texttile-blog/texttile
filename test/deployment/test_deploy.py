@@ -44,6 +44,61 @@ class DeploymentGuardsTest(unittest.TestCase):
                                             "volume_instance_id": "original", "volume_size_gb": 4})
 
 
+class RolloutStatusTest(unittest.TestCase):
+    CONFIG = {"app_id": "app", "image_tag": "latest", "environment": {}, "url": "https://demo.test"}
+
+    def roll_out(self, statuses):
+        """Deploy a new image while Bunny reports the given statuses, one per poll."""
+        def overview(status, pod):
+            return {"status": status, "regions": [{"pods": [{"name": pod, "status": "ready"}]}]}
+
+        # The last status repeats, so a stuck app stays stuck.
+        polls = iter([overview("active", "old")] + [
+            overview(status, "new" if status == "active" else "old") for status in statuses])
+        last = overview(statuses[-1], "old")
+        container = {"id": "container", "imageRegistryId": "registry", "imageDigest": "new-digest",
+                     "environmentVariables": [{"name": "SECRET_KEY_BASE", "value": "test"}],
+                     "entryPoint": {}}
+
+        def api(method, path, body=None):
+            if path.endswith("/overview"):
+                return next(polls, last)
+            return {"digest": "new-digest"} if path.endswith("/digest") else {}
+
+        clock = [0.0]
+
+        def sleep(seconds):
+            clock[0] += seconds
+
+        with patch.object(deploy, "api", side_effect=api), \
+                patch.object(deploy, "validate_app", return_value=container), \
+                patch.object(deploy, "volume_identity", return_value="volume"), \
+                patch.object(deploy, "check_http") as check_http, \
+                patch.object(deploy.time, "monotonic", side_effect=lambda: clock[0]), \
+                patch.object(deploy.time, "sleep", side_effect=sleep):
+            try:
+                deploy.deploy(self.CONFIG)
+                check_http.assert_called_once()
+            finally:
+                self.elapsed = clock[0]
+
+    def test_brief_inactive_status_does_not_fail_the_rollout(self):
+        self.roll_out(["inactive", "progressing", "active"])
+
+    def test_separate_inactive_moments_do_not_add_up(self):
+        self.roll_out((["inactive"] * 8 + ["progressing"]) * 2 + ["active"])
+
+    def test_app_that_stays_inactive_fails_after_the_grace_period(self):
+        with self.assertRaisesRegex(RuntimeError, "App stopped"):
+            self.roll_out(["inactive"])
+        self.assertEqual(self.elapsed, 60)
+
+    def test_suspended_app_fails_at_once(self):
+        with self.assertRaisesRegex(RuntimeError, "App stopped"):
+            self.roll_out(["suspended"])
+        self.assertEqual(self.elapsed, 0)
+
+
 class HttpReadinessTest(unittest.TestCase):
     def test_temporary_cdn_503_does_not_fail_a_healthy_rollout(self):
         response = MagicMock()
@@ -97,6 +152,11 @@ class EnvironmentMergeTest(unittest.TestCase):
         self.assertEqual(merged["MAIL_ADAPTER"], "lettermint")
         self.assertEqual(merged["MAIL_FROM"], "blog@texttile.blog")
         self.assertEqual(merged["LETTERMINT_API_TOKEN"], "lm_existing")
+
+    def test_github_secrets_replace_the_signing_key_and_accounts(self):
+        existing = {"SECRET_KEY_BASE": "old-key", "ADMIN_USERS": "one@example.org,two@example.org"}
+        secrets = {"SECRET_KEY_BASE": "new-key", "ADMIN_USERS": "one@example.org"}
+        self.assertEqual(deploy.merge_environment(existing, {}, secrets), secrets)
 
     def test_unlisted_host_variables_are_dropped_and_accounts_are_kept(self):
         existing = {

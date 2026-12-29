@@ -722,6 +722,11 @@ The image publication workflow deploys staging after it publishes a tested commi
 It uses that commit's immutable image tag. Deployments finish before the next
 one starts. GitHub Actions uses the `BUNNYNET_API_KEY` repository secret.
 
+These repository secrets hold the runtime values of staging: `SECRET_KEY_BASE`,
+`ADMIN_USERS`, `MAIL_ADAPTER`, `MAIL_FROM` and `LETTERMINT_API_TOKEN`. Change them
+only in GitHub. The next deployment writes them to Bunny. `ADMIN_USERS` is a secret,
+not a variable, because the workflow logs of this repository are public.
+
 For a read-only check with an authenticated Bunny CLI:
 
 ```sh
@@ -736,7 +741,9 @@ python3 scripts/deploy-bunny.py --image-tag <full-commit-sha>
 
 The script refuses unexpected replicas, regions, volume sizes, or volume identities.
 It waits for the replacement pod and checks the blog and login pages over HTTPS.
-It preserves the existing account, mail, and signing-key environment variables.
+Bunny can report `inactive` for a moment during the pod change. The deployment
+fails only if that status lasts 60 seconds.
+A run without the GitHub secrets, such as a local one, keeps the values on Bunny.
 It removes every other variable that `bunny.json` does not name.
 `scripts/start-bunny.sh` retains the volume's group for uploads and tolerates
 unsupported I/O priority when converting video.
