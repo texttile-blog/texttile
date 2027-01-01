@@ -1,4 +1,4 @@
-# Workflow 6
+# Workflow 7
 
 Read-only copy of `~/skills/WORKFLOW.md`. The project's `AGENTS.md` takes
 precedence for project-specific rules and overrides. Treat this workflow as
@@ -34,8 +34,9 @@ the project copy as read-only.
 - Treat questions and review requests as read-only. Answer first and wait for
   approval before editing.
 - Identify the requested outcome and how to verify it. Read `AGENTS.md`,
-  `Makefile` and `README.md` (when present), relevant code, tests and current
-  Git state.
+  `PROPERTIES.md`, `Makefile` and `README.md` (when present), relevant code,
+  tests and current Git state. Name the properties that the change touches
+  before you edit.
 - Permission to edit does not authorize a push, merge, deployment or
   destructive action on shared systems. Ask when an action falls outside the
   approved scope.
@@ -201,6 +202,39 @@ controls. Delete temporary probes afterwards.
 - Report results in chat. Never create verification summary files or commit
   temporary test output.
 
+## Escapes and properties
+
+A property is a statement about the system that must stay true after every
+change. An escape is a defect that no check caught before merge.
+
+- Keep the project's properties in `PROPERTIES.md`: one line for each property
+  and its checks. Write `unchecked` when no automatic check exists.
+- If the project has no `PROPERTIES.md`, do not create one for a small change.
+  Create it with the first feature or the first escape fix, and start with the
+  properties that this change touches.
+- A new feature adds or changes properties. Write them down before the code
+  and give each one a check.
+- In each PR that fixes an escape, add the label `escape` and a section
+  `## Escape` with these five lines:
+  - **Introduced by:** PR or commit.
+  - **Found:** in review, in CI, by the user or in production.
+  - **Property:** the ID from `PROPERTIES.md`, or the new property.
+  - **Missed because:** why the checks did not catch the defect.
+  - **Guard:** the new check.
+- Select the strongest guard that is practical: first a design that makes the
+  defect impossible (one choke point, a type), then a test, lint rule or CI
+  check, then a hook, then a workflow rule. Add a prose rule only when nothing
+  mechanical is possible.
+- Show that the guard fails on the commit before the fix. Record the result in
+  the PR.
+- When the user corrects the same kind of mistake a second time, propose a
+  mechanical guard instead of one more correction.
+- Never rewrite or delete the introducing commit or its PR branch. They are the
+  test material for reviewers and checks.
+- On request, review the escapes: list the PRs with the label `escape`, count
+  them by property and by where they were found, and propose a guard for each
+  group of two or more.
+
 ## Code review and pull requests
 
 - Inspect the full diff and untracked files for unrelated edits, secrets,
@@ -215,9 +249,9 @@ controls. Delete temporary probes afterwards.
   rebase the task branch onto `origin/main` and re-run affected checks.
 - Keep one PR per conversation, opened ready for review (never draft). Use
   English for branches, commits and PRs (Conventional Commit titles when the
-  repo uses them). Describe the problem, the change and verification. End
-  commits and PR descriptions with the model and harness. Never add a
-  `Co-authored-by` trailer.
+  repo uses them). Describe the problem, the change, the touched properties
+  and verification. End commits and PR descriptions with the model and
+  harness. Never add a `Co-authored-by` trailer.
 - Always reference PRs as clickable Markdown links (`[PR #82](url)`), never
   bare numbers.
 
