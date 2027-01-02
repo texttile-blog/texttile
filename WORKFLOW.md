@@ -1,4 +1,4 @@
-# Workflow 7
+# Workflow 9
 
 Read-only copy of `~/skills/WORKFLOW.md`. The project's `AGENTS.md` takes
 precedence for project-specific rules and overrides. Treat this workflow as
@@ -128,9 +128,9 @@ Start with the project's surface checklist in `AGENTS.md`, then check for gaps:
   `og:type`, `og:url`, `og:image` and `og:image:alt` in the initial HTML for
   each language, using absolute HTTPS URLs and checking wide and square crops.
 
-## Native apps (iOS and macOS)
+## Native apps (iOS, Android and macOS)
 
-Apply only when working on an iOS, mobile or macOS app (or its backend):
+Apply only when working on an iOS, Android or macOS app (or its backend):
 
 - **Mobile API compatibility:** Shipped app versions must keep working without
   an update. Extend existing APIs backward-compatibly (preserve field types,
@@ -151,6 +151,12 @@ Apply only when working on an iOS, mobile or macOS app (or its backend):
   the saved result after restarting the app. Keep the server available
   throughout the user’s test. If a check is blocked, report what remains
   unverified.
+- **Android emulators and Gradle:** You can run several emulators at the same
+  time. After the last test, shut down each emulator that you started, also when
+  a test fails. Confirm that its process has ended. Keep the virtual devices for
+  the next test. Set `org.gradle.daemon.idletimeout=600000` (10 minutes) in the
+  `gradle.properties` of the project. Without this line, the Gradle daemon stays
+  in memory for 3 hours after a build.
 - **macOS UI:** Prefer native macOS controls, menus, dialogs, typography and
   interaction patterns, with restrained branding.
 
@@ -160,20 +166,19 @@ Apply only when working on an iOS, mobile or macOS app (or its backend):
   shared database or opening a browser). The project's default dev port belongs
   to the user: never bind it and never run `make start` without an explicit
   `PORT` if it uses or stops the default port.
-- Pick a random free port from `10001` through `29999` that is neither bound
-  locally nor listed in host proxies (such as `tailscale serve status`), and
-  pass it explicitly (`PORT=<port>` or `--port <port>`). Leave `TEST_PORT` and
-  `E2E_PORT` to the `Makefile` unless running parallel test suites.
+- Pick a random free port from `10001` through `29999` that is not bound
+  locally, and pass it explicitly (`PORT=<port>` or `--port <port>`). Leave
+  `TEST_PORT` and `E2E_PORT` to the `Makefile` unless running parallel test
+  suites.
 - Start servers and watchers as managed foreground processes and record each
   PID at startup. Stop only your own PIDs. Never kill by process name or path
   (`pkill -f`, `pgrep | kill`).
 - Run the user preview with the normal project config (including the primary
   checkout's `.env`). Keep test overrides on a separate server and stop test
   servers after tests.
-- Follow the host's access and preview rules. Leave the verified worktree
-  preview running for web or UI changes. End every reply with one line per
-  running server: clickable URL, port, PID and sign-in credentials when
-  required.
+- Leave the verified worktree preview running for web or UI changes. End every
+  reply with one line per running server: clickable URL, port, PID and sign-in
+  credentials when required.
 
 ## Verification
 
